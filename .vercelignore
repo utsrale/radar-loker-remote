@@ -1,0 +1,7 @@
+__pycache__/
+*.py
+*.pyc
+PROMPT-ANTIGRAVITY.md
+README.md
+.gitignore
+.github/

@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Loker Remote: Latest Remote Jobs from Indeed, LinkedIn &amp; Upwork</title>
+<meta name="description" content="Browse 428+ latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required, filter by region and salary, updated regularly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://radar-loker-remote.vercel.app/">
+<meta property="og:title" content="Radar Loker Remote: Latest Remote Jobs">
+<meta property="og:description" content="428+ latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.">
+<meta property="og:image" content="https://radar-loker-remote.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radar Loker Remote: Latest Remote Jobs">
+<meta name="twitter:description" content="428+ latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.">
+<meta name="twitter:image" content="https://radar-loker-remote.vercel.app/og-image.png">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1117'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%230F766E' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%232DD4BF' stroke-width='3'/%3E%3Cpath d='M32 32 L32 10 A22 22 0 0 1 48 16 Z' fill='%232DD4BF' fill-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%232DD4BF'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem("rlr_theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+  } catch (e) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<style>
+  :root,
+  [data-theme="light"] {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-2: #F1EFEA;
+    --text: #111827;
+    --muted: #4B5563;
+    --border: #DCD9D0;
+    --border-strong: #C2BEB2;
+    --accent: #0F766E;
+    --accent-hover: #0D5E58;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E6F4F1;
+    --accent-soft-text: #0A4F4A;
+    --salary-bg: #ECFDF5;
+    --salary-text: #065F46;
+    --salary-border: #A7F3D0;
+    --src-indeed-bg: #E0F2FE;
+    --src-indeed-text: #0C4A6E;
+    --src-indeed-border: #BAE6FD;
+    --src-linkedin-bg: #DBEAFE;
+    --src-linkedin-text: #1E3A8A;
+    --src-linkedin-border: #BFDBFE;
+    --src-upwork-bg: #DCFCE7;
+    --src-upwork-text: #14532D;
+    --src-upwork-border: #BBF7D0;
+    --skill-bg: #F3F2EE;
+    --skill-text: #374151;
+    --focus: #0F766E;
+    --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+    --shadow-md: 0 6px 18px rgba(17, 24, 39, 0.08);
+    --toast-bg: #111827;
+    --toast-text: #F9FAFB;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface-2: #1F2630;
+    --text: #F0F6FC;
+    --muted: #9DA7B3;
+    --border: #30363D;
+    --border-strong: #484F58;
+    --accent: #2DD4BF;
+    --accent-hover: #5EEAD4;
+    --accent-ink: #042F2E;
+    --accent-soft: #0F2E2B;
+    --accent-soft-text: #99F6E4;
+    --salary-bg: #062E25;
+    --salary-text: #6EE7B7;
+    --salary-border: #0F5132;
+    --src-indeed-bg: #082F49;
+    --src-indeed-text: #7DD3FC;
+    --src-indeed-border: #0369A1;
+    --src-linkedin-bg: #172554;
+    --src-linkedin-text: #93C5FD;
+    --src-linkedin-border: #1D4ED8;
+    --src-upwork-bg: #052E16;
+    --src-upwork-text: #86EFAC;
+    --src-upwork-border: #15803D;
+    --skill-bg: #1F2630;
+    --skill-text: #C9D1D9;
+    --focus: #2DD4BF;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --toast-bg: #F0F6FC;
+    --toast-text: #0D1117;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Base cursor & focus affordances */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  .toggle-pill,
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding-inline: 1rem;
+  }
+
+  /* Top utility bar + header */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    min-height: 44px;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .util-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.85rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .util-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg);
+  }
+
+  .hero {
+    padding-block: 1.4rem 1.35rem;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 5vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+
+  .hero h1 .accent-word {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    max-width: 44rem;
+  }
+
+  .meta-line {
+    margin: 0.7rem 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+  }
+
+  .meta-dot {
+    color: var(--border-strong);
+    user-select: none;
+  }
+
+  /* Main content & controls */
+  main {
+    padding-block: 1rem 2.5rem;
+  }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: 0.9rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.65rem 0.9rem 0.65rem 2.55rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.98rem;
+    font-family: inherit;
+  }
+
+  input[type="search"]::placeholder {
+    color: var(--muted);
+  }
+
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 46px;
+    padding: 0 1rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .share-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-soft-text);
+  }
+
+  /* Quick region + bookmark chips */
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+    align-items: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .chip-count {
+    font-size: 0.78rem;
+    opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chip-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    margin-inline: 0.15rem;
+  }
+
+  @media (max-width: 520px) {
+    .chip-divider {
+      display: none;
+    }
+  }
+
+  /* Filter selects grid */
+  .filters-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 780px) {
+    .filters-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      align-items: end;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+
+  select:hover {
+    border-color: var(--border-strong);
+  }
+
+  .salary-toggle-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  @media (min-width: 780px) {
+    .salary-toggle-wrap {
+      grid-column: auto;
+    }
+  }
+
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    width: 100%;
+    padding: 0 0.85rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 500;
+    user-select: none;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .toggle-pill:hover {
+    border-color: var(--border-strong);
+  }
+
+  .toggle-pill input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    margin: 0;
+  }
+
+  .toggle-pill.active {
+    background: var(--salary-bg);
+    border-color: var(--salary-border);
+    color: var(--salary-text);
+    font-weight: 600;
+  }
+
+  /* Status bar above grid */
+  .results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin: 1.1rem 0 0.75rem;
+  }
+
+  .count-text {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .salary-note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Job grid & compact editorial cards */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    font-weight: 700;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .bookmark-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -0.35rem -0.35rem 0 0;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .bookmark-btn:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .bookmark-btn[aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: transparent;
+  }
+
+  .card-meta {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 0.24rem 0.55rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .badge.src-indeed {
+    background: var(--src-indeed-bg);
+    color: var(--src-indeed-text);
+    border-color: var(--src-indeed-border);
+  }
+
+  .badge.src-linkedin {
+    background: var(--src-linkedin-bg);
+    color: var(--src-linkedin-text);
+    border-color: var(--src-linkedin-border);
+  }
+
+  .badge.src-upwork {
+    background: var(--src-upwork-bg);
+    color: var(--src-upwork-text);
+    border-color: var(--src-upwork-border);
+  }
+
+  .badge.salary {
+    background: var(--salary-bg);
+    color: var(--salary-text);
+    border-color: var(--salary-border);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .skill {
+    font-size: 0.74rem;
+    color: var(--skill-text);
+    background: var(--skill-bg);
+    padding: 0.16rem 0.48rem;
+    border-radius: 0.35rem;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .posted {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 0.55rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+  }
+
+  .apply-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  /* States: loading, empty, error */
+  .state-box {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: 2.5rem 1.25rem;
+    text-align: center;
+  }
+
+  .state-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 0.75rem;
+    color: var(--muted);
+  }
+
+  .state-box h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+
+  .state-box p {
+    margin: 0 auto 1.1rem;
+    max-width: 28rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 1.2rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+  }
+
+  .reset-btn:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .state-box code {
+    background: var(--surface-2);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    font-size: 0.88em;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.35rem 1rem 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .footer-inner {
+    max-width: 68rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+
+  .site-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .site-footer a:hover {
+    color: var(--accent-hover);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translate(-50%, 160%);
+    background: var(--toast-bg);
+    color: var(--toast-text);
+    padding: 0.65rem 1.15rem;
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    max-width: calc(100vw - 2rem);
+    text-align: center;
+  }
+
+  .toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding-block: 1.1rem 1rem;
+    }
+    .share-label {
+      display: none;
+    }
+    .share-btn {
+      min-width: 46px;
+      padding: 0 0.75rem;
+    }
+    .card {
+      padding: 0.85rem 0.9rem;
+    }
+    .util-label {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0D1117"/>
+          <circle cx="16" cy="16" r="11" stroke="#0F766E" stroke-width="2"/>
+          <circle cx="16" cy="16" r="6" stroke="#2DD4BF" stroke-width="2"/>
+          <circle cx="16" cy="16" r="2.2" fill="#2DD4BF"/>
+        </svg>
+        <span>Radar Loker Remote</span>
+      </a>
+      <div class="header-actions">
+        <button id="lang-toggle" class="util-btn" type="button" aria-label="Ganti bahasa antarmuka ke Bahasa Indonesia">
+          <span id="lang-toggle-text">ID</span>
+        </button>
+        <button id="theme-toggle" class="util-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-toggle-text" class="util-label">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 id="hero-title">Radar <span class="accent-word">Loker Remote</span></h1>
+      <p id="hero-lead" class="hero-lead">Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.</p>
+      <p id="meta" class="meta-line" aria-live="polite">Loading job data...</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="controls" aria-label="Search and filter jobs" id="controls-section">
+    <div class="search-row">
+      <div class="search-wrap">
+        <label for="q" class="sr-only" id="label-q">Search jobs</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="q" placeholder="Search title, company, location, or skill..." autocomplete="off">
+      </div>
+      <button id="share" class="share-btn" type="button" aria-label="Copy link to current search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <span id="share-label" class="share-label">Share</span>
+      </button>
+    </div>
+
+    <div class="chips-row" role="group" aria-label="Quick region filter" id="region-group">
+      <button type="button" class="chip" data-region="all" aria-pressed="true">
+        <span data-i18n="region_all">All</span>
+        <span class="chip-count" id="rc-all"></span>
+      </button>
+      <button type="button" class="chip" data-region="id" aria-pressed="false">
+        <span data-i18n="region_id">Indonesia</span>
+        <span class="chip-count" id="rc-id"></span>
+      </button>
+      <button type="button" class="chip" data-region="global" aria-pressed="false">
+        <span data-i18n="region_global">Global / Upwork</span>
+        <span class="chip-count" id="rc-global"></span>
+      </button>
+      <button type="button" class="chip" data-region="us" aria-pressed="false">
+        <span data-i18n="region_us">United States</span>
+        <span class="chip-count" id="rc-us"></span>
+      </button>
+      <span class="chip-divider" aria-hidden="true"></span>
+      <button type="button" class="chip" id="f-saved" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span id="saved-chip-label">Saved</span>
+        <span class="chip-count" id="rc-saved">(0)</span>
+      </button>
+    </div>
+
+    <div class="filters-grid">
+      <div class="field">
+        <label for="f-category" id="label-category">Category</label>
+        <select id="f-category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-source" id="label-source">Source</label>
+        <select id="f-source">
+          <option value="">All sources</option>
+          <option value="indeed">Indeed</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="upwork">Upwork</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-type" id="label-type">Job type</label>
+        <select id="f-type">
+          <option value="">All types</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-sort" id="label-sort">Sort by</label>
+        <select id="f-sort">
+          <option value="newest">Newest</option>
+          <option value="salary_desc">Highest salary (est.)</option>
+          <option value="oldest">Oldest</option>
+          <option value="title">Title (A-Z)</option>
+        </select>
+      </div>
+      <div class="salary-toggle-wrap">
+        <label class="toggle-pill" id="salary-pill" for="f-has-salary">
+          <input type="checkbox" id="f-has-salary">
+          <span id="label-has-salary">Salary listed</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div class="results-bar">
+    <p id="count" class="count-text" aria-live="polite"></p>
+    <p id="salary-note" class="salary-note" hidden></p>
+  </div>
+
+  <section id="grid" class="grid" aria-label="Remote job listings">
+    <div class="state-box">
+      <p id="loading-text">Loading job listings...</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p id="footer-attribution">Job data is fetched via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, and Upwork).</p>
+    <p id="footer-disclaimer">Locations and regional eligibility are shown verbatim from the source. This site does not claim every job accepts applicants from Indonesia unless stated by the source.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const IDR_PER_USD = 16000;
+  const SAVED_KEY = "rlr_saved_ids";
+  const LANG_KEY = "rlr_lang";
+  const THEME_KEY = "rlr_theme";
+
+  // Opsional: tempel Website ID dari https://cloud.umami.is bila ingin dual-tracking
+  const UMAMI_WEBSITE_ID = "";
+  const UMAMI_SCRIPT_URL = "https://cloud.umami.is/script.js";
+
+  function initAnalytics(){
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+
+    // Vercel Web Analytics
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const vaScript = document.createElement("script");
+    vaScript.defer = true;
+    vaScript.src = "/_vercel/insights/script.js";
+    document.head.appendChild(vaScript);
+
+    // Optional Umami Cloud
+    const id = UMAMI_WEBSITE_ID.trim();
+    if (!id) return;
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = UMAMI_SCRIPT_URL;
+    s.setAttribute("data-website-id", id);
+    document.head.appendChild(s);
+  }
+
+  function track(eventName, props){
+    try {
+      if (typeof window.va === "function") {
+        window.va("event", { name: eventName, data: props });
+      }
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName, props);
+      }
+    } catch (e) {}
+  }
+
+  let LAST_SHOWN_COUNT = 0;
+  let searchTrackTimer = null;
+
+  const SOURCE_LABELS = { indeed: "Indeed", linkedin: "LinkedIn", upwork: "Upwork" };
+
+  const I18N = {
+    id: {
+      docTitle: "Radar Loker Remote: Loker Remote Terbaru dari Indeed, LinkedIn & Upwork",
+      heroLead: "Loker remote terbaru dari Indeed, LinkedIn, dan Upwork dalam satu halaman. Tanpa login, langsung lamar di sumbernya.",
+      controlsAria: "Pencarian dan filter loker",
+      regionGroupAria: "Filter wilayah cepat",
+      gridAria: "Daftar loker remote",
+      labelQ: "Cari loker",
+      searchPlaceholder: "Cari jabatan, perusahaan, lokasi, atau skill...",
+      shareLabel: "Bagikan",
+      shareAria: "Salin tautan hasil pencarian",
+      shareToast: "Tautan pencarian disalin.",
+      regionAll: "Semua",
+      regionId: "Indonesia",
+      regionGlobal: "Global / Upwork",
+      regionUs: "Amerika (US)",
+      savedLabel: "Tersimpan",
+      labelCategory: "Kategori",
+      allCategories: "Semua kategori",
+      labelSource: "Sumber",
+      allSources: "Semua sumber",
+      labelType: "Tipe kerja",
+      allTypes: "Semua tipe",
+      labelSort: "Urutkan",
+      sortNewest: "Terbaru",
+      sortSalaryDesc: "Gaji tertinggi (estimasi)",
+      sortOldest: "Terlama",
+      sortTitle: "Judul (A-Z)",
+      hasSalaryLabel: "Ada info gaji",
+      salaryNote: "Urutan gaji memakai estimasi konversi bulanan USD (kurs referensi Rp16.000/USD). Angka gaji di kartu tetap apa adanya dari sumber.",
+      loading: "Memuat daftar loker...",
+      metaLoading: "Memuat data loker...",
+      metaLoaded: (n, when) => `${n} loker remote`,
+      metaUpdated: (when) => `Diperbarui ${when} WIB`,
+      metaSource: "Sumber: Mindcase APIs",
+      metaError: "Gagal memuat data loker.",
+      countResult: (shown, total) => shown === total
+        ? `${shown} loker ditampilkan`
+        : `${shown} dari ${total} loker ditampilkan`,
+      apply: "Lamar",
+      saveAddAria: (title) => `Simpan loker: ${title}`,
+      saveRemoveAria: (title) => `Hapus dari tersimpan: ${title}`,
+      savedAddedToast: "Loker disimpan.",
+      savedRemovedToast: "Loker dihapus dari tersimpan.",
+      postedEmpty: "Tanggal tidak dicantumkan",
+      postedToday: "Hari ini",
+      postedYesterday: "Kemarin",
+      postedDaysAgo: (d) => `${d} hari lalu`,
+      emptySavedTitle: "Belum ada loker tersimpan",
+      emptySavedDesc: "Klik ikon penanda di kartu loker untuk menyimpannya di perangkat ini agar mudah dilihat kembali nanti.",
+      emptyFilterTitle: "Tidak ada loker yang cocok",
+      emptyFilterDesc: "Coba ubah kata kunci pencarian atau longgarkan filter wilayah, kategori, maupun gaji.",
+      resetFilters: "Reset semua filter",
+      errorTitle: "Data loker belum tersedia",
+      errorDesc: (msg) => `Terjadi masalah saat memuat file data (${msg}).`,
+      themeToDark: "Gelap",
+      themeToLight: "Terang",
+      themeAriaToDark: "Aktifkan mode gelap",
+      themeAriaToLight: "Aktifkan mode terang",
+      langToggleText: "EN",
+      langToggleAria: "Switch interface language to English",
+      footerAttributionHtml: `Data loker diambil melalui <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, dan Upwork).`,
+      footerDisclaimer: "Lokasi dan syarat wilayah ditampilkan apa adanya dari sumber. Situs ini tidak mengklaim semua loker dapat dilamar dari Indonesia bila sumber tidak menyatakannya.",
+      categories: {
+        "data-analyst": "Data Analyst",
+        "web-developer": "Web Developer",
+        "designer": "Desainer",
+        "customer-support": "Customer Support",
+        "virtual-assistant": "Asisten Virtual",
+        "content-writer": "Penulis Konten",
+        "digital-marketing": "Digital Marketing",
+        "video-editor": "Editor Video"
+      }
+    },
+    en: {
+      docTitle: "Radar Loker Remote: Latest Remote Jobs from Indeed, LinkedIn & Upwork",
+      heroLead: "Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.",
+      controlsAria: "Search and filter jobs",
+      regionGroupAria: "Quick region filter",
+      gridAria: "Remote job listings",
+      labelQ: "Search jobs",
+      searchPlaceholder: "Search title, company, location, or skill...",
+      shareLabel: "Share",
+      shareAria: "Copy link to current search",
+      shareToast: "Search link copied.",
+      regionAll: "All",
+      regionId: "Indonesia",
+      regionGlobal: "Global / Upwork",
+      regionUs: "United States",
+      savedLabel: "Saved",
+      labelCategory: "Category",
+      allCategories: "All categories",
+      labelSource: "Source",
+      allSources: "All sources",
+      labelType: "Job type",
+      allTypes: "All types",
+      labelSort: "Sort by",
+      sortNewest: "Newest",
+      sortSalaryDesc: "Highest salary (est.)",
+      sortOldest: "Oldest",
+      sortTitle: "Title (A-Z)",
+      hasSalaryLabel: "Salary listed",
+      salaryNote: "Salary sorting uses an estimated monthly USD conversion (reference rate Rp16,000/USD). Displayed salary text stays verbatim from the source.",
+      loading: "Loading job listings...",
+      metaLoading: "Loading job data...",
+      metaLoaded: (n) => `${n} remote jobs`,
+      metaUpdated: (when) => `Updated ${when} WIB`,
+      metaSource: "Source: Mindcase APIs",
+      metaError: "Failed to load job data.",
+      countResult: (shown, total) => shown === total
+        ? `Showing ${shown} jobs`
+        : `Showing ${shown} of ${total} jobs`,
+      apply: "Apply",
+      saveAddAria: (title) => `Save job: ${title}`,
+      saveRemoveAria: (title) => `Remove saved job: ${title}`,
+      savedAddedToast: "Job saved.",
+      savedRemovedToast: "Removed from saved.",
+      postedEmpty: "Date not listed",
+      postedToday: "Today",
+      postedYesterday: "Yesterday",
+      postedDaysAgo: (d) => `${d} days ago`,
+      emptySavedTitle: "No saved jobs yet",
+      emptySavedDesc: "Click the bookmark button on any job card to keep it on this device for later.",
+      emptyFilterTitle: "No matching jobs found",
+      emptyFilterDesc: "Try a different keyword or loosen the region, category, or salary filters.",
+      resetFilters: "Reset all filters",
+      errorTitle: "Job data is unavailable",
+      errorDesc: (msg) => `Could not load the dataset file (${msg}).`,
+      themeToDark: "Dark",
+      themeToLight: "Light",
+      themeAriaToDark: "Switch to dark mode",
+      themeAriaToLight: "Switch to light mode",
+      langToggleText: "ID",
+      langToggleAria: "Ganti bahasa antarmuka ke Bahasa Indonesia",
+      footerAttributionHtml: `Job data is fetched via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, and Upwork).`,
+      footerDisclaimer: "Locations and regional eligibility are shown verbatim from the source. This site does not claim every job accepts applicants from Indonesia unless stated by the source.",
+      categories: {
+        "data-analyst": "Data Analyst",
+        "web-developer": "Web Developer",
+        "designer": "Designer",
+        "customer-support": "Customer Support",
+        "virtual-assistant": "Virtual Assistant",
+        "content-writer": "Content Writer",
+        "digital-marketing": "Digital Marketing",
+        "video-editor": "Video Editor"
+      }
+    }
+  };
+
+  let ALL = [];
+  let META_FETCHED_AT = null;
+  let CURRENT_LANG = detectInitialLang();
+  let ACTIVE_REGION = "all";
+  let SAVED_ONLY = false;
+  let SAVED_IDS = loadSavedIds();
+  let toastTimer = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function detectInitialLang(){
+    const p = new URLSearchParams(location.search);
+    const qLang = (p.get("lang") || "").toLowerCase();
+    if (qLang === "id" || qLang === "en") return qLang;
+    try {
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === "id" || stored === "en") return stored;
+    } catch (e) {}
+    return "en";
+  }
+
+  function loadSavedIds(){
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function persistSavedIds(){
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify([...SAVED_IDS]));
+    } catch (e) {}
+  }
+
+  function esc(str){
+    return String(str == null ? "" : str).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function t(key){
+    return I18N[CURRENT_LANG][key];
+  }
+
+  function catLabel(cat){
+    return I18N[CURRENT_LANG].categories[cat] || cat;
+  }
+
+  function classifyRegion(job){
+    const loc = (job.location || "").trim();
+    if (/\bindonesia\b|\bjakarta\b|\bbali\b|\bbandung\b|\bsurabaya\b|\byogyakarta\b|\bdenpasar\b|\bubud\b/i.test(loc)) {
+      return "id";
+    }
+    if (job.source === "upwork" || /\b(worldwide|anywhere|global|upwork)\b/i.test(loc)) {
+      return "global";
+    }
+    if (/united states|\busa\b|\bremote,\s*us\b/i.test(loc)) {
+      return "us";
+    }
+    return "other";
+  }
+
+  function parseSalaryMonthlyUsd(text){
+    if (!text) return null;
+    const raw = String(text).trim();
+    if (!raw) return null;
+
+    const isIdr = /\b(rp|idr)\b/i.test(raw) || /^rp\s*\d/i.test(raw) || /dari\s+rp/i.test(raw);
+    const isUsd = /\$|\busd\b/i.test(raw);
+    if (!isIdr && !isUsd) return null;
+
+    const nums = [];
+    if (isIdr) {
+      const matches = raw.match(/\d[\d.]*/g) || [];
+      for (const m of matches) {
+        const val = parseFloat(m.replace(/\./g, ""));
+        if (Number.isFinite(val) && val > 0) nums.push(val);
+      }
+    } else {
+      const matches = raw.match(/\d[\d,]*(?:\.\d+)?/g) || [];
+      for (const m of matches) {
+        const val = parseFloat(m.replace(/,/g, ""));
+        if (Number.isFinite(val) && val > 0) nums.push(val);
+      }
+    }
+    if (!nums.length) return null;
+
+    let amount = nums.length >= 2 ? (nums[0] + nums[1]) / 2 : nums[0];
+    if (isIdr) amount = amount / IDR_PER_USD;
+
+    const lower = raw.toLowerCase();
+    if (/\b(year|tahun|yr|annum|annually)\b/.test(lower)) {
+      return amount / 12;
+    }
+    if (/\b(week|minggu|wk)\b/.test(lower)) {
+      return amount * 4.33;
+    }
+    if (/\b(day|hari)\b/.test(lower)) {
+      return amount * 22;
+    }
+    if (/\b(hour|jam|hr)\b/.test(lower)) {
+      return amount * 160;
+    }
+    // month / bulan / fixed budget fallback
+    return amount;
+  }
+
+  function parsePosted(s){
+    if (!s) return 0;
+    const d = Date.parse(s);
+    if (!isNaN(d)) return d;
+    const m = String(s).match(/(\d+)\s*(min|hour|jam|day|hari|week|minggu|month|bulan)/i);
+    if (!m) return 0;
+    const n = parseInt(m[1], 10);
+    const u = m[2].toLowerCase();
+    const mult = /min/.test(u) ? 60e3
+      : /hour|jam/.test(u) ? 3600e3
+      : /day|hari/.test(u) ? 86400e3
+      : /week|minggu/.test(u) ? 604800e3
+      : 2592000e3;
+    return Date.now() - n * mult;
+  }
+
+  function formatPosted(job){
+    const raw = (job.posted || "").trim();
+    if (!raw) return t("postedEmpty");
+    const ts = Date.parse(raw);
+    if (isNaN(ts)) return raw;
+    const now = new Date();
+    const postedDate = new Date(ts);
+    const diffDays = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) -
+      Date.UTC(postedDate.getUTCFullYear(), postedDate.getUTCMonth(), postedDate.getUTCDate())) / 86400000);
+
+    if (diffDays === 0) return t("postedToday");
+    if (diffDays === 1) return t("postedYesterday");
+    if (diffDays > 1 && diffDays <= 14) return t("postedDaysAgo")(diffDays);
+
+    return postedDate.toLocaleDateString(CURRENT_LANG === "id" ? "id-ID" : "en-US", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "Asia/Jakarta"
+    });
+  }
+
+  function formatWibTimestamp(iso){
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    if (CURRENT_LANG === "id") {
+      return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZone: "Asia/Jakarta"
+      }).format(d);
+    }
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Jakarta"
+    }).format(d);
+  }
+
+  function showToast(msg){
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function syncThemeUi(){
+    const isDark = document.documentElement.dataset.theme === "dark";
+    const btn = $("theme-toggle");
+    btn.setAttribute("aria-pressed", String(isDark));
+    btn.setAttribute("aria-label", isDark ? t("themeAriaToLight") : t("themeAriaToDark"));
+    $("theme-toggle-text").textContent = isDark ? t("themeToLight") : t("themeToDark");
+    const moon = $("theme-icon-moon");
+    const sun = $("theme-icon-sun");
+    moon.hidden = isDark;
+    sun.hidden = !isDark;
+    if (isDark) {
+      moon.setAttribute("hidden", "");
+      moon.style.display = "none";
+      sun.removeAttribute("hidden");
+      sun.style.display = "block";
+    } else {
+      sun.setAttribute("hidden", "");
+      sun.style.display = "none";
+      moon.removeAttribute("hidden");
+      moon.style.display = "block";
+    }
+  }
+
+  function applyI18n(){
+    document.documentElement.lang = CURRENT_LANG;
+    document.title = t("docTitle");
+    $("hero-lead").textContent = t("heroLead");
+    $("controls-section").setAttribute("aria-label", t("controlsAria"));
+    $("region-group").setAttribute("aria-label", t("regionGroupAria"));
+    $("grid").setAttribute("aria-label", t("gridAria"));
+    $("label-q").textContent = t("labelQ");
+    $("q").placeholder = t("searchPlaceholder");
+    $("share-label").textContent = t("shareLabel");
+    $("share").setAttribute("aria-label", t("shareAria"));
+    $("saved-chip-label").textContent = t("savedLabel");
+    $("label-category").textContent = t("labelCategory");
+    $("label-source").textContent = t("labelSource");
+    $("label-type").textContent = t("labelType");
+    $("label-sort").textContent = t("labelSort");
+    $("label-has-salary").textContent = t("hasSalaryLabel");
+    $("footer-attribution").innerHTML = t("footerAttributionHtml");
+    $("footer-disclaimer").textContent = t("footerDisclaimer");
+    $("lang-toggle-text").textContent = t("langToggleText");
+    $("lang-toggle").setAttribute("aria-label", t("langToggleAria"));
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      const map = {
+        region_all: "regionAll",
+        region_id: "regionId",
+        region_global: "regionGlobal",
+        region_us: "regionUs"
+      };
+      if (map[k]) el.textContent = t(map[k]);
+    });
+
+    // Update select placeholders while preserving current value
+    const curCat = $("f-category").value;
+    populateCategoryOptions();
+    $("f-category").value = curCat;
+
+    const curSrc = $("f-source").value;
+    $("f-source").options[0].textContent = t("allSources");
+    $("f-source").value = curSrc;
+
+    const curType = $("f-type").value;
+    $("f-type").options[0].textContent = t("allTypes");
+    $("f-type").value = curType;
+
+    const curSort = $("f-sort").value || "newest";
+    const sortEl = $("f-sort");
+    sortEl.options[0].textContent = t("sortNewest");
+    sortEl.options[1].textContent = t("sortSalaryDesc");
+    sortEl.options[2].textContent = t("sortOldest");
+    sortEl.options[3].textContent = t("sortTitle");
+    sortEl.value = curSort;
+
+    syncThemeUi();
+    updateMetaLine();
+  }
+
+  function updateMetaLine(){
+    if (!ALL.length) return;
+    const parts = [esc(t("metaLoaded")(ALL.length))];
+    const wib = formatWibTimestamp(META_FETCHED_AT);
+    if (wib) parts.push(esc(t("metaUpdated")(wib)));
+    parts.push(esc(t("metaSource")));
+    $("meta").innerHTML = parts.join(' <span class="meta-dot" aria-hidden="true">|</span> ');
+  }
+
+  function populateCategoryOptions(){
+    const cats = [...new Set(ALL.map((j) => j.category))].sort();
+    $("f-category").innerHTML = `<option value="">${esc(t("allCategories"))}</option>` +
+      cats.map((c) => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("");
+  }
+
+  function populateTypeOptions(){
+    const types = [...new Set(ALL.map((j) => (j.employment_type || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    $("f-type").innerHTML = `<option value="">${esc(t("allTypes"))}</option>` +
+      types.map((tp) => `<option value="${esc(tp.toLowerCase())}">${esc(tp)}</option>`).join("");
+  }
+
+  function updateChipCounts(){
+    const counts = { all: ALL.length, id: 0, global: 0, us: 0 };
+    for (const j of ALL) {
+      if (j._region === "id") counts.id++;
+      else if (j._region === "global") counts.global++;
+      else if (j._region === "us") counts.us++;
+    }
+    $("rc-all").textContent = `(${counts.all})`;
+    $("rc-id").textContent = `(${counts.id})`;
+    $("rc-global").textContent = `(${counts.global})`;
+    $("rc-us").textContent = `(${counts.us})`;
+    const validSaved = ALL.filter((j) => SAVED_IDS.has(j.id)).length;
+    $("rc-saved").textContent = `(${validSaved})`;
+  }
+
+  function syncChipPressed(){
+    document.querySelectorAll("[data-region]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(!SAVED_ONLY && btn.dataset.region === ACTIVE_REGION));
+    });
+    $("f-saved").setAttribute("aria-pressed", String(SAVED_ONLY));
+  }
+
+  function currentFilters(){
+    return {
+      q: $("q").value.trim().toLowerCase(),
+      region: ACTIVE_REGION,
+      saved: SAVED_ONLY,
+      category: $("f-category").value,
+      source: $("f-source").value,
+      type: $("f-type").value,
+      sort: $("f-sort").value || "newest",
+      hasSalary: $("f-has-salary").checked
+    };
+  }
+
+  function buildBookmarkSvg(saved){
+    return saved
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+  }
+
+  function applyFilters(pushUrl = true){
+    if (!ALL.length) return;
+    const f = currentFilters();
+
+    $("salary-pill").classList.toggle("active", f.hasSalary);
+
+    let jobs = ALL.filter((j) => {
+      if (f.saved && !SAVED_IDS.has(j.id)) return false;
+      if (!f.saved && f.region !== "all" && j._region !== f.region) return false;
+      if (f.category && j.category !== f.category) return false;
+      if (f.source && j.source !== f.source) return false;
+      if (f.type && (j.employment_type || "").toLowerCase() !== f.type) return false;
+      if (f.hasSalary && !j._hasSalary) return false;
+      if (f.q) {
+        const hay = [
+          j.title,
+          j.company,
+          j.location,
+          catLabel(j.category),
+          j.salary_text,
+          ...(j.skills || [])
+        ].join(" ").toLowerCase();
+        if (!f.q.split(/\s+/).every((w) => hay.includes(w))) return false;
+      }
+      return true;
+    });
+
+    if (f.sort === "newest") {
+      jobs.sort((a, b) => b._postedTs - a._postedTs);
+    } else if (f.sort === "oldest") {
+      jobs.sort((a, b) => a._postedTs - b._postedTs);
+    } else if (f.sort === "title") {
+      jobs.sort((a, b) => a.title.localeCompare(b.title));
+    } else if (f.sort === "salary_desc") {
+      jobs.sort((a, b) => {
+        const sa = a._salaryUsd;
+        const sb = b._salaryUsd;
+        if (sa === null && sb === null) return b._postedTs - a._postedTs;
+        if (sa === null) return 1;
+        if (sb === null) return -1;
+        if (sb !== sa) return sb - sa;
+        return b._postedTs - a._postedTs;
+      });
+    }
+
+    LAST_SHOWN_COUNT = jobs.length;
+    $("count").textContent = t("countResult")(jobs.length, ALL.length);
+    const noteEl = $("salary-note");
+    if (f.sort === "salary_desc") {
+      noteEl.textContent = t("salaryNote");
+      noteEl.hidden = false;
+    } else {
+      noteEl.hidden = true;
+    }
+
+    const grid = $("grid");
+    if (jobs.length) {
+      grid.innerHTML = jobs.map((j) => {
+        const isSaved = SAVED_IDS.has(j.id);
+        const metaParts = [j.company, j.location].filter(Boolean).map(esc).join(" &middot; ");
+        const salaryText = (j.salary_text || "").trim();
+        const skills = (j.skills || []).slice(0, 5);
+        return `
+        <article class="card">
+          <div class="card-head">
+            <h2>${esc(j.title)}</h2>
+            <button type="button" class="bookmark-btn" data-save-id="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t("saveRemoveAria")(j.title) : t("saveAddAria")(j.title))}">
+              ${buildBookmarkSvg(isSaved)}
+            </button>
+          </div>
+          ${metaParts ? `<p class="card-meta">${metaParts}</p>` : ""}
+          <div class="badges">
+            <span class="badge src-${esc(j.source)}">${esc(SOURCE_LABELS[j.source] || j.source)}</span>
+            <span class="badge">${esc(catLabel(j.category))}</span>
+            ${j.employment_type ? `<span class="badge">${esc(j.employment_type)}</span>` : ""}
+            ${salaryText ? `<span class="badge salary">${esc(salaryText)}</span>` : ""}
+          </div>
+          ${skills.length ? `<div class="skills">${skills.map((s) => `<span class="skill">${esc(s)}</span>`).join("")}</div>` : ""}
+          <div class="card-footer">
+            <span class="posted">${esc(formatPosted(j))}</span>
+            ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(t("apply"))}</a>` : ""}
+          </div>
+        </article>`;
+      }).join("");
+    } else {
+      const isSavedEmpty = f.saved && !f.q && !f.category && !f.source && !f.type && !f.hasSalary;
+      grid.innerHTML = `
+        <div class="state-box">
+          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            ${isSavedEmpty
+              ? '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
+              : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>'}
+          </svg>
+          <h2>${esc(isSavedEmpty ? t("emptySavedTitle") : t("emptyFilterTitle"))}</h2>
+          <p>${esc(isSavedEmpty ? t("emptySavedDesc") : t("emptyFilterDesc"))}</p>
+          <button type="button" class="reset-btn" id="reset-btn">${esc(t("resetFilters"))}</button>
+        </div>`;
+      const resetBtn = $("reset-btn");
+      if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+    }
+
+    if (pushUrl) {
+      const params = new URLSearchParams();
+      if ($("q").value.trim()) params.set("q", $("q").value.trim());
+      if (f.saved) params.set("tersimpan", "1");
+      else if (f.region !== "all") params.set("wilayah", f.region);
+      if (f.category) params.set("kategori", f.category);
+      if (f.source) params.set("sumber", f.source);
+      if (f.type) params.set("tipe", f.type);
+      if (f.hasSalary) params.set("gaji", "1");
+      if (f.sort !== "newest") params.set("urut", f.sort);
+      params.set("lang", CURRENT_LANG);
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? "?" + qs : location.pathname);
+    }
+  }
+
+  function resetFilters(){
+    $("q").value = "";
+    ACTIVE_REGION = "all";
+    SAVED_ONLY = false;
+    $("f-category").value = "";
+    $("f-source").value = "";
+    $("f-type").value = "";
+    $("f-sort").value = "newest";
+    $("f-has-salary").checked = false;
+    syncChipPressed();
+    applyFilters();
+  }
+
+  function initFromUrl(){
+    const p = new URLSearchParams(location.search);
+    if (p.get("q")) $("q").value = p.get("q");
+    if (p.get("tersimpan") === "1") {
+      SAVED_ONLY = true;
+    } else {
+      const w = (p.get("wilayah") || "").toLowerCase();
+      if (w === "id" || w === "global" || w === "us" || w === "all") ACTIVE_REGION = w;
+    }
+    if (p.get("kategori")) $("f-category").value = p.get("kategori");
+    if (p.get("sumber")) $("f-source").value = p.get("sumber");
+    if (p.get("tipe")) $("f-type").value = p.get("tipe");
+    if (p.get("gaji") === "1") $("f-has-salary").checked = true;
+    if (p.get("urut")) $("f-sort").value = p.get("urut");
+    syncChipPressed();
+  }
+
+  async function load(){
+    applyI18n();
+    try {
+      const res = await fetch("data/jobs.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      META_FETCHED_AT = data.meta && data.meta.fetched_at ? data.meta.fetched_at : null;
+      ALL = (data.jobs || []).map((j) => {
+        const s = (j.salary_text || "").trim();
+        return Object.assign({}, j, {
+          _region: classifyRegion(j),
+          _hasSalary: s.length > 0,
+          _salaryUsd: parseSalaryMonthlyUsd(s),
+          _postedTs: parsePosted(j.posted)
+        });
+      });
+
+      populateCategoryOptions();
+      populateTypeOptions();
+      updateMetaLine();
+      updateChipCounts();
+      initFromUrl();
+      applyFilters(false);
+    } catch (err) {
+      $("meta").textContent = t("metaError");
+      $("grid").innerHTML = `
+        <div class="state-box">
+          <h2>${esc(t("errorTitle"))}</h2>
+          <p>${esc(t("errorDesc")(err.message))}</p>
+        </div>`;
+    }
+  }
+
+  // Event listeners
+  ["q", "f-category", "f-source", "f-type", "f-sort", "f-has-salary"].forEach((id) => {
+    $(id).addEventListener("input", () => applyFilters());
+    $(id).addEventListener("change", () => applyFilters());
+  });
+
+  $("q").addEventListener("input", () => {
+    clearTimeout(searchTrackTimer);
+    searchTrackTimer = setTimeout(() => {
+      const qLen = $("q").value.trim().length;
+      if (qLen > 0) {
+        track("search_query", { q_len: qLen, results: LAST_SHOWN_COUNT, region: ACTIVE_REGION });
+      }
+    }, 900);
+  });
+
+  $("f-has-salary").addEventListener("change", (ev) => {
+    track("salary_filter", { enabled: ev.target.checked });
+  });
+
+  $("f-sort").addEventListener("change", (ev) => {
+    track("sort_change", { sort: ev.target.value });
+  });
+
+  document.querySelectorAll("[data-region]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      SAVED_ONLY = false;
+      ACTIVE_REGION = btn.dataset.region;
+      syncChipPressed();
+      applyFilters();
+      track("region_filter", { region: ACTIVE_REGION });
+    });
+  });
+
+  $("f-saved").addEventListener("click", () => {
+    SAVED_ONLY = !SAVED_ONLY;
+    syncChipPressed();
+    applyFilters();
+    track("saved_filter", { enabled: SAVED_ONLY });
+  });
+
+  $("grid").addEventListener("click", (ev) => {
+    const applyLink = ev.target.closest("[data-apply-id]");
+    if (applyLink) {
+      const applyJob = ALL.find((j) => j.id === applyLink.getAttribute("data-apply-id"));
+      if (applyJob) {
+        track("apply_click", {
+          source: applyJob.source,
+          category: applyJob.category,
+          region: applyJob._region,
+          has_salary: applyJob._hasSalary
+        });
+      }
+      return;
+    }
+    const btn = ev.target.closest("[data-save-id]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-save-id");
+    const job = ALL.find((j) => j.id === id);
+    const wasSaved = SAVED_IDS.has(id);
+    if (wasSaved) {
+      SAVED_IDS.delete(id);
+      showToast(t("savedRemovedToast"));
+    } else {
+      SAVED_IDS.add(id);
+      showToast(t("savedAddedToast"));
+    }
+    track("bookmark_toggle", {
+      action: wasSaved ? "remove" : "save",
+      source: job ? job.source : "",
+      category: job ? job.category : ""
+    });
+    persistSavedIds();
+    updateChipCounts();
+
+    if (SAVED_ONLY) {
+      applyFilters();
+    } else {
+      const nowSaved = !wasSaved;
+      btn.setAttribute("aria-pressed", String(nowSaved));
+      btn.innerHTML = buildBookmarkSvg(nowSaved);
+      if (job) {
+        btn.setAttribute("aria-label", nowSaved ? t("saveRemoveAria")(job.title) : t("saveAddAria")(job.title));
+      }
+    }
+  });
+
+  $("theme-toggle").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    syncThemeUi();
+    track("theme_toggle", { theme: next });
+  });
+
+  $("lang-toggle").addEventListener("click", () => {
+    CURRENT_LANG = CURRENT_LANG === "id" ? "en" : "id";
+    try { localStorage.setItem(LANG_KEY, CURRENT_LANG); } catch (e) {}
+    applyI18n();
+    applyFilters(true);
+    track("lang_toggle", { lang: CURRENT_LANG });
+  });
+
+  $("share").addEventListener("click", async () => {
+    applyFilters(true);
+    track("share_click", {
+      lang: CURRENT_LANG,
+      region: ACTIVE_REGION,
+      has_query: Boolean($("q").value.trim())
+    });
+    const url = location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: t("docTitle"), url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      try {
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      } catch (e2) {
+        return;
+      }
+    }
+    showToast(t("shareToast"));
+  });
+
+  initAnalytics();
+  load();
+})();
+</script>
+</body>
+</html>

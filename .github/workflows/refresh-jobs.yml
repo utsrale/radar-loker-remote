@@ -1,0 +1,48 @@
+name: Refresh Remote Jobs
+
+on:
+  schedule:
+    # 23:00 UTC = 06:00 WIB setiap hari
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest remote jobs from Mindcase
+        env:
+          MINDCASE_API_KEY: ${{ secrets.MINDCASE_API_KEY }}
+        run: |
+          if [ -z "$MINDCASE_API_KEY" ]; then
+            echo "::error::Secret MINDCASE_API_KEY belum diatur di GitHub Secrets."
+            exit 1
+          fi
+          python fetch_jobs.py
+
+      - name: Commit and push updated data/jobs.json
+        run: |
+          if git diff --quiet data/jobs.json; then
+            echo "Tidak ada perubahan pada data/jobs.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          git commit -m "chore(data): refresh remote jobs"
+          git push
