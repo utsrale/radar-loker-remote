@@ -14,8 +14,9 @@ Upwork. Dibuat untuk kontes **Mindcase Break the Feed**.
 - Filter cepat wilayah (Semua / Indonesia / Global–Upwork / Amerika Serikat),
   kategori (8 kategori), sumber, tipe kerja, dan "ada info gaji".
 - Urutan: terbaru, terlama, judul (A–Z), dan estimasi gaji bulanan tertinggi
-  dalam USD. Teks gaji di kartu tetap apa adanya dari sumber; urutan gaji memakai
-  estimasi konversi (kurs referensi Rp16.000/USD) dan menampilkan catatannya.
+  dalam USD. Teks gaji di setiap loker tetap apa adanya dari sumber; urutan gaji
+  memakai estimasi konversi (kurs referensi Rp16.000/USD) dan menampilkan
+  catatannya.
 - Simpan loker (bookmark) di `localStorage` perangkat; ada chip "Tersimpan".
 - Tombol **Bagikan** menyalin (atau `navigator.share`) URL yang membawa state
   pencarian: `q`, `wilayah`, `kategori`, `sumber`, `tipe`, `gaji`, `urut`, `lang`.
@@ -24,8 +25,10 @@ Upwork. Dibuat untuk kontes **Mindcase Break the Feed**.
   bisa dipaksa lewat `?lang=id` atau `?lang=en`. Judul dan isi loker tidak
   diterjemahkan.
 - Waktu refresh ditampilkan dalam WIB dari `meta.fetched_at`.
-- Tema terang, mobile-first, aksesibel, tanpa build step. 30 kartu per halaman
-  dengan tombol "tampilkan lebih banyak".
+- Tema terang dengan identitas "instrumen radar": panel radar hijau-pinus
+  beranimasi (nonaktif otomatis bila `prefers-reduced-motion`), tipografi Archivo
+  + Instrument Sans, dan daftar loker bergaya ledger. Mobile-first, aksesibel,
+  tanpa build step. 30 loker per halaman dengan tombol "tampilkan lebih banyak".
 - Analitik Vercel Web Analytics (`/_vercel/insights/script.js`), plus slot Umami
   opsional lewat `UMAMI_WEBSITE_ID` di `index.html`.
 
