@@ -7,9 +7,12 @@ jadi API key tidak pernah terekspos ke browser publik.
 
 Biaya maksimum sekali jalan (bila semua kuota penuh):
   Indeed   8 kategori x 2 negara x 25 job x $0.00005 = $0.020
-  LinkedIn 8 kategori x (15 job x $0.001 + $0.001)   = $0.128
+  LinkedIn 8 kategori x (20 job x $0.001 + $0.001)   = $0.168
   Upwork   8 kategori x 10 job x $0.003              = $0.240
-  Total maksimum                                     ~ $0.39  (< $0.50)
+  Total maksimum                                     ~ $0.43  (< $0.50)
+
+Autentikasi: MINDCASE_API_KEY (mis. GitHub Actions secret), atau fallback ke
+helper lokal custom.mindcase. API key tidak pernah ditulis di repo.
 
 Usage: python3 fetch_jobs.py
 """
