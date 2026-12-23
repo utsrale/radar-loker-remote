@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,20 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>
-(function(){
-  try {
-    var saved = localStorage.getItem("rlr_theme");
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
-  } catch (e) {
-    document.documentElement.dataset.theme = "light";
-  }
-})();
-</script>
 <style>
-  :root,
-  [data-theme="light"] {
+  :root {
     --bg: #F6F5F1;
     --surface: #FFFFFF;
     --surface-2: #EFECE6;
@@ -74,48 +62,6 @@
     --toast-text: #F8FAFC;
     --radar-stroke: #0F766E;
     color-scheme: light;
-  }
-
-  [data-theme="dark"] {
-    --bg: #0B0F14;
-    --surface: #131922;
-    --surface-2: #1B2330;
-    --surface-hover: #171F2B;
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-    --border: #263140;
-    --border-strong: #3B4A5E;
-    --accent: #2DD4BF;
-    --accent-hover: #5EEAD4;
-    --accent-ink: #042F2E;
-    --accent-soft: #0C2B28;
-    --accent-soft-text: #99F6E4;
-    --accent-soft-border: #134E4A;
-    --salary-bg: #052B22;
-    --salary-text: #6EE7B7;
-    --salary-border: #0F5132;
-    --new-bg: #0C2B28;
-    --new-text: #5EEAD4;
-    --new-border: #134E4A;
-    --src-indeed-bg: #082F49;
-    --src-indeed-text: #7DD3FC;
-    --src-indeed-border: #0369A1;
-    --src-linkedin-bg: #172554;
-    --src-linkedin-text: #93C5FD;
-    --src-linkedin-border: #1D4ED8;
-    --src-upwork-bg: #052E16;
-    --src-upwork-text: #86EFAC;
-    --src-upwork-border: #15803D;
-    --skill-bg: #1B2330;
-    --skill-text: #CBD5E1;
-    --mono-bg: #1B2330;
-    --focus: #2DD4BF;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
-    --toast-bg: #F1F5F9;
-    --toast-text: #0B0F14;
-    --radar-stroke: #2DD4BF;
-    color-scheme: dark;
   }
 
   *, *::before, *::after {
@@ -1089,23 +1035,6 @@
         <button id="lang-toggle" class="util-btn" type="button" aria-label="Ganti bahasa antarmuka ke Bahasa Indonesia">
           <span id="lang-toggle-text">ID</span>
         </button>
-        <button id="theme-toggle" class="util-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode">
-          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <span id="theme-toggle-text" class="util-label">Dark</span>
-        </button>
       </div>
     </div>
 
@@ -1278,7 +1207,6 @@
   const NEW_THRESHOLD_MS = 3 * 86400e3;
   const SAVED_KEY = "rlr_saved_ids";
   const LANG_KEY = "rlr_lang";
-  const THEME_KEY = "rlr_theme";
 
   // Opsional: tempel Website ID dari https://cloud.umami.is bila ingin dual-tracking
   const UMAMI_WEBSITE_ID = "";
@@ -1382,10 +1310,6 @@
       resetFilters: "Reset semua filter",
       errorTitle: "Data loker belum tersedia",
       errorDesc: (msg) => `Terjadi masalah saat memuat file data (${msg}).`,
-      themeToDark: "Gelap",
-      themeToLight: "Terang",
-      themeAriaToDark: "Aktifkan mode gelap",
-      themeAriaToLight: "Aktifkan mode terang",
       langToggleText: "EN",
       langToggleAria: "Switch interface language to English",
       footerAttributionHtml: `Data loker diambil melalui <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, dan Upwork).`,
@@ -1460,10 +1384,6 @@
       resetFilters: "Reset all filters",
       errorTitle: "Job data is unavailable",
       errorDesc: (msg) => `Could not load the dataset file (${msg}).`,
-      themeToDark: "Dark",
-      themeToLight: "Light",
-      themeAriaToDark: "Switch to dark mode",
-      themeAriaToLight: "Switch to light mode",
       langToggleText: "ID",
       langToggleAria: "Ganti bahasa antarmuka ke Bahasa Indonesia",
       footerAttributionHtml: `Job data is fetched via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, and Upwork).`,
@@ -1654,29 +1574,6 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
-  function syncThemeUi(){
-    const isDark = document.documentElement.dataset.theme === "dark";
-    const btn = $("theme-toggle");
-    btn.setAttribute("aria-pressed", String(isDark));
-    btn.setAttribute("aria-label", isDark ? t("themeAriaToLight") : t("themeAriaToDark"));
-    $("theme-toggle-text").textContent = isDark ? t("themeToLight") : t("themeToDark");
-    const moon = $("theme-icon-moon");
-    const sun = $("theme-icon-sun");
-    moon.hidden = isDark;
-    sun.hidden = !isDark;
-    if (isDark) {
-      moon.setAttribute("hidden", "");
-      moon.style.display = "none";
-      sun.removeAttribute("hidden");
-      sun.style.display = "block";
-    } else {
-      sun.setAttribute("hidden", "");
-      sun.style.display = "none";
-      moon.removeAttribute("hidden");
-      moon.style.display = "block";
-    }
-  }
-
   function updateStatsStrip(){
     if (!ALL.length) return;
     const salaryCount = ALL.filter((j) => j._hasSalary).length;
@@ -1744,7 +1641,6 @@
     sortEl.options[3].textContent = t("sortTitle");
     sortEl.value = curSort;
 
-    syncThemeUi();
     updateMetaLine();
     updateStatsStrip();
   }
@@ -2136,14 +2032,6 @@
         btn.setAttribute("aria-label", nowSaved ? t("saveRemoveAria")(job.title) : t("saveAddAria")(job.title));
       }
     }
-  });
-
-  $("theme-toggle").addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-    syncThemeUi();
-    track("theme_toggle", { theme: next });
   });
 
   $("lang-toggle").addEventListener("click", () => {
