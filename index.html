@@ -18,6 +18,9 @@
 <meta name="twitter:image" content="https://getremotejobradar.vercel.app/og-image.png">
 <meta name="theme-color" content="#0F766E">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1117'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%230F766E' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%232DD4BF' stroke-width='3'/%3E%3Cpath d='M32 32 L32 10 A22 22 0 0 1 48 16 Z' fill='%232DD4BF' fill-opacity='0.35'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%232DD4BF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 (function(){
   try {
@@ -32,21 +35,26 @@
 <style>
   :root,
   [data-theme="light"] {
-    --bg: #F8F7F4;
+    --bg: #F6F5F1;
     --surface: #FFFFFF;
-    --surface-2: #F1EFEA;
-    --text: #111827;
-    --muted: #4B5563;
-    --border: #DCD9D0;
-    --border-strong: #C2BEB2;
+    --surface-2: #EFECE6;
+    --surface-hover: #FAF9F6;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #DDD9CE;
+    --border-strong: #C2BCB0;
     --accent: #0F766E;
-    --accent-hover: #0D5E58;
+    --accent-hover: #0B5E58;
     --accent-ink: #FFFFFF;
     --accent-soft: #E6F4F1;
     --accent-soft-text: #0A4F4A;
+    --accent-soft-border: #B5DFD7;
     --salary-bg: #ECFDF5;
     --salary-text: #065F46;
     --salary-border: #A7F3D0;
+    --new-bg: #F0FDFA;
+    --new-text: #0F766E;
+    --new-border: #99F6E4;
     --src-indeed-bg: #E0F2FE;
     --src-indeed-text: #0C4A6E;
     --src-indeed-border: #BAE6FD;
@@ -56,32 +64,39 @@
     --src-upwork-bg: #DCFCE7;
     --src-upwork-text: #14532D;
     --src-upwork-border: #BBF7D0;
-    --skill-bg: #F3F2EE;
-    --skill-text: #374151;
+    --skill-bg: #F3F1EC;
+    --skill-text: #334155;
+    --mono-bg: #F3F1EC;
     --focus: #0F766E;
-    --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
-    --shadow-md: 0 6px 18px rgba(17, 24, 39, 0.08);
-    --toast-bg: #111827;
-    --toast-text: #F9FAFB;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --toast-bg: #0F172A;
+    --toast-text: #F8FAFC;
+    --radar-stroke: #0F766E;
     color-scheme: light;
   }
 
   [data-theme="dark"] {
-    --bg: #0D1117;
-    --surface: #161B22;
-    --surface-2: #1F2630;
-    --text: #F0F6FC;
-    --muted: #9DA7B3;
-    --border: #30363D;
-    --border-strong: #484F58;
+    --bg: #0B0F14;
+    --surface: #131922;
+    --surface-2: #1B2330;
+    --surface-hover: #171F2B;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #263140;
+    --border-strong: #3B4A5E;
     --accent: #2DD4BF;
     --accent-hover: #5EEAD4;
     --accent-ink: #042F2E;
-    --accent-soft: #0F2E2B;
+    --accent-soft: #0C2B28;
     --accent-soft-text: #99F6E4;
-    --salary-bg: #062E25;
+    --accent-soft-border: #134E4A;
+    --salary-bg: #052B22;
     --salary-text: #6EE7B7;
     --salary-border: #0F5132;
+    --new-bg: #0C2B28;
+    --new-text: #5EEAD4;
+    --new-border: #134E4A;
     --src-indeed-bg: #082F49;
     --src-indeed-text: #7DD3FC;
     --src-indeed-border: #0369A1;
@@ -91,13 +106,15 @@
     --src-upwork-bg: #052E16;
     --src-upwork-text: #86EFAC;
     --src-upwork-border: #15803D;
-    --skill-bg: #1F2630;
-    --skill-text: #C9D1D9;
+    --skill-bg: #1B2330;
+    --skill-text: #CBD5E1;
+    --mono-bg: #1B2330;
     --focus: #2DD4BF;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-    --toast-bg: #F0F6FC;
-    --toast-text: #0D1117;
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --toast-bg: #F1F5F9;
+    --toast-text: #0B0F14;
+    --radar-stroke: #2DD4BF;
     color-scheme: dark;
   }
 
@@ -111,12 +128,24 @@
 
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
     overflow-x: clip;
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accent top rule */
+  .top-stripe {
+    height: 3px;
+    background: var(--accent);
+    width: 100%;
   }
 
   /* Base cursor & focus affordances */
@@ -159,15 +188,16 @@
   }
 
   .container {
-    max-width: 68rem;
+    max-width: 70rem;
     margin: 0 auto;
     padding-inline: 1rem;
   }
 
-  /* Top utility bar + header */
+  /* Header & Radar Hero */
   .site-header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
+    overflow: hidden;
   }
 
   .topbar {
@@ -175,32 +205,32 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-block: 0.75rem;
+    padding-block: 0.7rem;
     border-bottom: 1px solid var(--border);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-weight: 700;
-    font-size: 0.95rem;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 0.98rem;
     color: var(--text);
     text-decoration: none;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     min-height: 44px;
   }
 
   .brand-mark {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     flex-shrink: 0;
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .util-btn {
@@ -215,7 +245,7 @@
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
     font-family: inherit;
     transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -227,14 +257,42 @@
   }
 
   .hero {
-    padding-block: 1.4rem 1.35rem;
+    position: relative;
+    padding-block: 1.55rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 43rem;
+  }
+
+  .hero-radar {
+    position: absolute;
+    right: -36px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.45;
+  }
+
+  @media (max-width: 760px) {
+    .hero-radar {
+      display: none;
+    }
   }
 
   .hero h1 {
     margin: 0;
-    font-size: clamp(1.65rem, 5vw, 2.35rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.9rem, 5vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     font-weight: 800;
   }
 
@@ -243,20 +301,37 @@
   }
 
   .hero-lead {
-    margin: 0.45rem 0 0;
+    margin: 0.5rem 0 0;
     color: var(--muted);
-    font-size: 0.98rem;
-    max-width: 44rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 40rem;
   }
 
   .meta-line {
     margin: 0.7rem 0 0;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: var(--muted);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.6rem;
+    gap: 0.35rem 0.55rem;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    display: inline-block;
+    flex-shrink: 0;
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.92); }
   }
 
   .meta-dot {
@@ -264,16 +339,47 @@
     user-select: none;
   }
 
-  /* Main content & controls */
+  /* Live 3-stat strip */
+  .stats-strip {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.48rem 0.82rem;
+    border-radius: 0.55rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .stat-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Main content & controls dock */
   main {
-    padding-block: 1rem 2.5rem;
+    padding-block: 1.15rem 2.75rem;
   }
 
   .controls {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 0.85rem;
-    padding: 0.9rem;
+    border-radius: 0.9rem;
+    padding: 0.95rem;
     box-shadow: var(--shadow-sm);
   }
 
@@ -291,7 +397,7 @@
 
   .search-icon {
     position: absolute;
-    left: 0.85rem;
+    left: 0.9rem;
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted);
@@ -302,18 +408,23 @@
 
   input[type="search"] {
     width: 100%;
-    min-height: 46px;
-    padding: 0.65rem 0.9rem 0.65rem 2.55rem;
-    border-radius: 0.6rem;
+    min-height: 48px;
+    padding: 0.65rem 0.9rem 0.65rem 2.65rem;
+    border-radius: 0.65rem;
     border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--text);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   input[type="search"]::placeholder {
     color: var(--muted);
+  }
+
+  input[type="search"]:focus {
+    border-color: var(--accent);
   }
 
   .share-btn {
@@ -321,17 +432,17 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    min-height: 46px;
-    padding: 0 1rem;
-    border-radius: 0.6rem;
+    min-height: 48px;
+    padding: 0 1.05rem;
+    border-radius: 0.65rem;
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     font-family: inherit;
     white-space: nowrap;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .share-btn:hover {
@@ -340,12 +451,12 @@
     color: var(--accent-soft-text);
   }
 
-  /* Quick region + bookmark chips */
+  /* Quick region + bookmark + mobile filters toggle */
   .chips-row {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin-top: 0.8rem;
+    margin-top: 0.85rem;
     align-items: center;
   }
 
@@ -359,8 +470,8 @@
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
-    font-size: 0.88rem;
-    font-weight: 500;
+    font-size: 0.86rem;
+    font-weight: 600;
     font-family: inherit;
     transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
@@ -374,24 +485,56 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
-    font-weight: 600;
   }
 
   .chip-count {
-    font-size: 0.78rem;
-    opacity: 0.85;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.76rem;
+    font-weight: 500;
+    opacity: 0.82;
     font-variant-numeric: tabular-nums;
   }
 
   .chip-divider {
     width: 1px;
-    height: 24px;
+    height: 22px;
     background: var(--border);
     margin-inline: 0.15rem;
   }
 
-  @media (max-width: 520px) {
+  .mobile-filters-toggle {
+    display: none;
+    margin-left: auto;
+  }
+
+  .filter-badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .chip[aria-pressed="true"] .filter-badge-count {
+    background: var(--accent-ink);
+    color: var(--accent);
+  }
+
+  @media (max-width: 639px) {
     .chip-divider {
+      display: none;
+    }
+    .mobile-filters-toggle {
+      display: inline-flex;
+      margin-left: 0;
+    }
+    .filters-grid.mobile-collapsed {
       display: none;
     }
   }
@@ -406,7 +549,7 @@
     border-top: 1px solid var(--border);
   }
 
-  @media (min-width: 780px) {
+  @media (min-width: 820px) {
     .filters-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
       align-items: end;
@@ -421,9 +564,10 @@
   }
 
   .field label {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.76rem;
+    font-weight: 700;
     color: var(--muted);
+    letter-spacing: 0.01em;
   }
 
   select {
@@ -434,7 +578,8 @@
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 500;
     font-family: inherit;
   }
 
@@ -448,7 +593,7 @@
     align-items: flex-end;
   }
 
-  @media (min-width: 780px) {
+  @media (min-width: 820px) {
     .salary-toggle-wrap {
       grid-column: auto;
     }
@@ -460,16 +605,16 @@
     gap: 0.5rem;
     min-height: 44px;
     width: 100%;
-    padding: 0 0.85rem;
+    padding: 0 0.9rem;
     border-radius: 0.55rem;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
     font-size: 0.88rem;
-    font-weight: 500;
+    font-weight: 600;
     user-select: none;
     white-space: nowrap;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .toggle-pill:hover {
@@ -477,8 +622,8 @@
   }
 
   .toggle-pill input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     accent-color: var(--accent);
     margin: 0;
   }
@@ -487,61 +632,62 @@
     background: var(--salary-bg);
     border-color: var(--salary-border);
     color: var(--salary-text);
-    font-weight: 600;
   }
 
-  /* Status bar above grid */
+  /* Results bar */
   .results-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.4rem 1rem;
-    margin: 1.1rem 0 0.75rem;
+    margin: 1.25rem 0 0.85rem;
   }
 
   .count-text {
     margin: 0;
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text);
     font-variant-numeric: tabular-nums;
   }
 
   .salary-note {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     color: var(--muted);
+    max-width: 44rem;
   }
 
-  /* Job grid & compact editorial cards */
+  /* Job grid & elevated editorial cards */
   .grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 740px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      gap: 0.95rem;
     }
   }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    padding: 0.95rem 1rem;
+    border-radius: 0.85rem;
+    padding: 1.05rem 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.65rem;
     min-width: 0;
     box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
   }
 
   .card:hover {
+    transform: translateY(-2px);
     border-color: var(--border-strong);
     box-shadow: var(--shadow-md);
   }
@@ -549,16 +695,63 @@
   .card-head {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  .monogram {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.55rem;
+    background: var(--mono-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .monogram.src-indeed {
+    background: var(--src-indeed-bg);
+    color: var(--src-indeed-text);
+    border-color: var(--src-indeed-border);
+  }
+
+  .monogram.src-linkedin {
+    background: var(--src-linkedin-bg);
+    color: var(--src-linkedin-text);
+    border-color: var(--src-linkedin-border);
+  }
+
+  .monogram.src-upwork {
+    background: var(--src-upwork-bg);
+    color: var(--src-upwork-text);
+    border-color: var(--src-upwork-border);
+  }
+
+  .card-title-group {
+    flex: 1;
+    min-width: 0;
   }
 
   .card h2 {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 1.01rem;
     line-height: 1.32;
     font-weight: 700;
     color: var(--text);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .card-meta {
+    margin: 0.22rem 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
     overflow-wrap: anywhere;
   }
 
@@ -570,11 +763,11 @@
     width: 44px;
     height: 44px;
     margin: -0.35rem -0.35rem 0 0;
-    border-radius: 0.5rem;
+    border-radius: 0.55rem;
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .bookmark-btn:hover {
@@ -585,13 +778,27 @@
   .bookmark-btn[aria-pressed="true"] {
     color: var(--accent);
     background: var(--accent-soft);
-    border-color: transparent;
   }
 
-  .card-meta {
-    margin: 0;
-    font-size: 0.87rem;
-    color: var(--muted);
+  .salary-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .salary-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.45rem;
+    background: var(--salary-bg);
+    color: var(--salary-text);
+    border: 1px solid var(--salary-border);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
     overflow-wrap: anywhere;
   }
 
@@ -605,10 +812,10 @@
   .badge {
     display: inline-flex;
     align-items: center;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.25;
-    padding: 0.24rem 0.55rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 0.4rem;
     border: 1px solid var(--border);
     background: var(--surface-2);
@@ -633,11 +840,10 @@
     border-color: var(--src-upwork-border);
   }
 
-  .badge.salary {
-    background: var(--salary-bg);
-    color: var(--salary-text);
-    border-color: var(--salary-border);
-    font-variant-numeric: tabular-nums;
+  .badge.new-tag {
+    background: var(--new-bg);
+    color: var(--new-text);
+    border-color: var(--new-border);
   }
 
   .skills {
@@ -647,16 +853,17 @@
   }
 
   .skill {
-    font-size: 0.74rem;
+    font-size: 0.73rem;
+    font-weight: 500;
     color: var(--skill-text);
     background: var(--skill-bg);
-    padding: 0.16rem 0.48rem;
+    padding: 0.17rem 0.48rem;
     border-radius: 0.35rem;
   }
 
   .card-footer {
     margin-top: auto;
-    padding-top: 0.55rem;
+    padding-top: 0.65rem;
     border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -666,6 +873,7 @@
 
   .posted {
     font-size: 0.8rem;
+    font-weight: 500;
     color: var(--muted);
   }
 
@@ -673,13 +881,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
     min-height: 44px;
     padding: 0 1rem;
     border-radius: 0.55rem;
     background: var(--accent);
     color: var(--accent-ink);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -690,20 +898,53 @@
     background: var(--accent-hover);
   }
 
+  /* Load more */
+  .load-more-wrap {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.6rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .load-more-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-soft-text);
+  }
+
   /* States: loading, empty, error */
   .state-box {
     grid-column: 1 / -1;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 0.85rem;
-    padding: 2.5rem 1.25rem;
+    padding: 2.75rem 1.25rem;
     text-align: center;
   }
 
   .state-icon {
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 0.75rem;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 0.8rem;
     color: var(--muted);
   }
 
@@ -714,7 +955,7 @@
   }
 
   .state-box p {
-    margin: 0 auto 1.1rem;
+    margin: 0 auto 1.15rem;
     max-width: 28rem;
     color: var(--muted);
     font-size: 0.94rem;
@@ -725,13 +966,13 @@
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 0 1.2rem;
+    padding: 0 1.25rem;
     border-radius: 0.55rem;
     border: 1px solid var(--accent);
     background: var(--accent);
     color: var(--accent-ink);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     font-family: inherit;
   }
 
@@ -740,24 +981,17 @@
     border-color: var(--accent-hover);
   }
 
-  .state-box code {
-    background: var(--surface-2);
-    padding: 0.15rem 0.4rem;
-    border-radius: 0.3rem;
-    font-size: 0.88em;
-  }
-
   /* Footer */
   .site-footer {
     border-top: 1px solid var(--border);
     background: var(--surface);
-    padding: 1.35rem 1rem 2rem;
+    padding: 1.5rem 1rem 2.2rem;
     color: var(--muted);
     font-size: 0.85rem;
   }
 
   .footer-inner {
-    max-width: 68rem;
+    max-width: 70rem;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -789,7 +1023,7 @@
     color: var(--toast-text);
     padding: 0.65rem 1.15rem;
     border-radius: 0.6rem;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     box-shadow: var(--shadow-md);
     transition: transform 0.2s ease, opacity 0.2s ease;
@@ -807,17 +1041,17 @@
 
   @media (max-width: 480px) {
     .hero {
-      padding-block: 1.1rem 1rem;
+      padding-block: 1.2rem 1.15rem;
     }
     .share-label {
       display: none;
     }
     .share-btn {
-      min-width: 46px;
+      min-width: 48px;
       padding: 0 0.75rem;
     }
     .card {
-      padding: 0.85rem 0.9rem;
+      padding: 0.92rem 0.95rem;
     }
     .util-label {
       display: none;
@@ -830,10 +1064,15 @@
       animation-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+    .card:hover {
+      transform: none;
+    }
   }
 </style>
 </head>
 <body>
+<div class="top-stripe" aria-hidden="true"></div>
+
 <header class="site-header">
   <div class="container">
     <div class="topbar">
@@ -871,9 +1110,40 @@
     </div>
 
     <div class="hero">
-      <h1 id="hero-title">Remote<span class="accent-word">JobRadar</span></h1>
-      <p id="hero-lead" class="hero-lead">Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.</p>
-      <p id="meta" class="meta-line" aria-live="polite">Loading job data...</p>
+      <svg class="hero-radar" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <circle cx="150" cy="150" r="138" stroke="var(--radar-stroke)" stroke-opacity="0.24" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="102" stroke="var(--radar-stroke)" stroke-opacity="0.34" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="66" stroke="var(--radar-stroke)" stroke-opacity="0.45" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="32" stroke="var(--radar-stroke)" stroke-opacity="0.55" stroke-width="1.5"/>
+        <line x1="150" y1="12" x2="150" y2="288" stroke="var(--radar-stroke)" stroke-opacity="0.16" stroke-width="1"/>
+        <line x1="12" y1="150" x2="288" y2="150" stroke="var(--radar-stroke)" stroke-opacity="0.16" stroke-width="1"/>
+        <path d="M150 150 L150 12 A138 138 0 0 1 248 52 Z" fill="var(--radar-stroke)" fill-opacity="0.14"/>
+        <circle cx="150" cy="150" r="5" fill="var(--radar-stroke)"/>
+        <circle cx="108" cy="96" r="4" fill="var(--radar-stroke)"/>
+        <circle cx="204" cy="112" r="3.5" fill="var(--radar-stroke)" fill-opacity="0.75"/>
+        <circle cx="94" cy="196" r="3.5" fill="var(--radar-stroke)" fill-opacity="0.65"/>
+      </svg>
+
+      <div class="hero-copy">
+        <h1 id="hero-title">Remote<span class="accent-word">JobRadar</span></h1>
+        <p id="hero-lead" class="hero-lead">Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.</p>
+        <p id="meta" class="meta-line" aria-live="polite">Loading job data...</p>
+      </div>
+
+      <div class="stats-strip" id="stats-strip" aria-label="Live dataset summary" hidden>
+        <div class="stat-pill">
+          <span class="stat-value mono" id="stat-total">0</span>
+          <span class="stat-label" id="stat-total-label">remote jobs</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value mono" id="stat-salary">0</span>
+          <span class="stat-label" id="stat-salary-label">with salary</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value mono" id="stat-sources">3</span>
+          <span class="stat-label" id="stat-sources-label">sources</span>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -923,9 +1193,18 @@
         <span id="saved-chip-label">Saved</span>
         <span class="chip-count" id="rc-saved">(0)</span>
       </button>
+      <button type="button" class="chip mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="7" y1="12" x2="17" y2="12"/>
+          <line x1="10" y1="18" x2="14" y2="18"/>
+        </svg>
+        <span id="filters-toggle-label">Filters</span>
+        <span class="filter-badge-count mono" id="active-filter-badge" hidden>0</span>
+      </button>
     </div>
 
-    <div class="filters-grid">
+    <div class="filters-grid mobile-collapsed" id="filters-panel">
       <div class="field">
         <label for="f-category" id="label-category">Category</label>
         <select id="f-category">
@@ -975,6 +1254,10 @@
       <p id="loading-text">Loading job listings...</p>
     </div>
   </section>
+
+  <div class="load-more-wrap" id="load-more-wrap" hidden>
+    <button type="button" class="load-more-btn" id="load-more-btn">Show more jobs</button>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -991,6 +1274,8 @@
   "use strict";
 
   const IDR_PER_USD = 16000;
+  const PAGE_SIZE = 30;
+  const NEW_THRESHOLD_MS = 3 * 86400e3;
   const SAVED_KEY = "rlr_saved_ids";
   const LANG_KEY = "rlr_lang";
   const THEME_KEY = "rlr_theme";
@@ -1031,6 +1316,8 @@
   }
 
   let LAST_SHOWN_COUNT = 0;
+  let CURRENT_LIMIT = PAGE_SIZE;
+  let FILTERED_CACHE = [];
   let searchTrackTimer = null;
 
   const SOURCE_LABELS = { indeed: "Indeed", linkedin: "LinkedIn", upwork: "Upwork" };
@@ -1052,6 +1339,7 @@
       regionGlobal: "Global / Upwork",
       regionUs: "Amerika (US)",
       savedLabel: "Tersimpan",
+      filtersToggle: "Filter",
       labelCategory: "Kategori",
       allCategories: "Semua kategori",
       labelSource: "Sumber",
@@ -1067,13 +1355,17 @@
       salaryNote: "Urutan gaji memakai estimasi konversi bulanan USD (kurs referensi Rp16.000/USD). Angka gaji di kartu tetap apa adanya dari sumber.",
       loading: "Memuat daftar loker...",
       metaLoading: "Memuat data loker...",
-      metaLoaded: (n, when) => `${n} loker remote`,
       metaUpdated: (when) => `Diperbarui ${when} WIB`,
       metaSource: "Sumber: Mindcase APIs",
       metaError: "Gagal memuat data loker.",
+      statTotalLabel: "loker remote",
+      statSalaryLabel: "ada info gaji",
+      statSourcesLabel: "sumber",
       countResult: (shown, total) => shown === total
         ? `${shown} loker ditampilkan`
         : `${shown} dari ${total} loker ditampilkan`,
+      showMore: (rem) => `Tampilkan lebih banyak (${rem} tersisa)`,
+      newTag: "Baru",
       apply: "Lamar",
       saveAddAria: (title) => `Simpan loker: ${title}`,
       saveRemoveAria: (title) => `Hapus dari tersimpan: ${title}`,
@@ -1125,6 +1417,7 @@
       regionGlobal: "Global / Upwork",
       regionUs: "United States",
       savedLabel: "Saved",
+      filtersToggle: "Filters",
       labelCategory: "Category",
       allCategories: "All categories",
       labelSource: "Source",
@@ -1140,13 +1433,17 @@
       salaryNote: "Salary sorting uses an estimated monthly USD conversion (reference rate Rp16,000/USD). Displayed salary text stays verbatim from the source.",
       loading: "Loading job listings...",
       metaLoading: "Loading job data...",
-      metaLoaded: (n) => `${n} remote jobs`,
       metaUpdated: (when) => `Updated ${when} WIB`,
       metaSource: "Source: Mindcase APIs",
       metaError: "Failed to load job data.",
+      statTotalLabel: "remote jobs",
+      statSalaryLabel: "with salary",
+      statSourcesLabel: "sources",
       countResult: (shown, total) => shown === total
         ? `Showing ${shown} jobs`
         : `Showing ${shown} of ${total} jobs`,
+      showMore: (rem) => `Show more jobs (${rem} remaining)`,
+      newTag: "New",
       apply: "Apply",
       saveAddAria: (title) => `Save job: ${title}`,
       saveRemoveAria: (title) => `Remove saved job: ${title}`,
@@ -1235,6 +1532,17 @@
     return I18N[CURRENT_LANG].categories[cat] || cat;
   }
 
+  function makeInitials(company, source){
+    const cleaned = String(company || "").replace(/[^A-Za-z0-9\s]/g, " ").trim();
+    if (cleaned) {
+      const words = cleaned.split(/\s+/).filter(Boolean);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return words[0].slice(0, 2).toUpperCase();
+    }
+    const map = { indeed: "IN", linkedin: "LI", upwork: "UP" };
+    return map[source] || "RJ";
+  }
+
   function classifyRegion(job){
     const loc = (job.location || "").trim();
     if (/\bindonesia\b|\bjakarta\b|\bbali\b|\bbandung\b|\bsurabaya\b|\byogyakarta\b|\bdenpasar\b|\bubud\b/i.test(loc)) {
@@ -1278,19 +1586,10 @@
     if (isIdr) amount = amount / IDR_PER_USD;
 
     const lower = raw.toLowerCase();
-    if (/\b(year|tahun|yr|annum|annually)\b/.test(lower)) {
-      return amount / 12;
-    }
-    if (/\b(week|minggu|wk)\b/.test(lower)) {
-      return amount * 4.33;
-    }
-    if (/\b(day|hari)\b/.test(lower)) {
-      return amount * 22;
-    }
-    if (/\b(hour|jam|hr)\b/.test(lower)) {
-      return amount * 160;
-    }
-    // month / bulan / fixed budget fallback
+    if (/\b(year|tahun|yr|annum|annually)\b/.test(lower)) return amount / 12;
+    if (/\b(week|minggu|wk)\b/.test(lower)) return amount * 4.33;
+    if (/\b(day|hari)\b/.test(lower)) return amount * 22;
+    if (/\b(hour|jam|hr)\b/.test(lower)) return amount * 160;
     return amount;
   }
 
@@ -1336,18 +1635,7 @@
     if (!iso) return "";
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    if (CURRENT_LANG === "id") {
-      return new Intl.DateTimeFormat("id-ID", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-        timeZone: "Asia/Jakarta"
-      }).format(d);
-    }
-    return new Intl.DateTimeFormat("en-GB", {
+    return new Intl.DateTimeFormat(CURRENT_LANG === "id" ? "id-ID" : "en-GB", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -1389,6 +1677,19 @@
     }
   }
 
+  function updateStatsStrip(){
+    if (!ALL.length) return;
+    const salaryCount = ALL.filter((j) => j._hasSalary).length;
+    const sourcesCount = new Set(ALL.map((j) => j.source)).size;
+    $("stat-total").textContent = String(ALL.length);
+    $("stat-salary").textContent = String(salaryCount);
+    $("stat-sources").textContent = String(sourcesCount);
+    $("stat-total-label").textContent = t("statTotalLabel");
+    $("stat-salary-label").textContent = t("statSalaryLabel");
+    $("stat-sources-label").textContent = t("statSourcesLabel");
+    $("stats-strip").hidden = false;
+  }
+
   function applyI18n(){
     document.documentElement.lang = CURRENT_LANG;
     document.title = t("docTitle");
@@ -1401,6 +1702,7 @@
     $("share-label").textContent = t("shareLabel");
     $("share").setAttribute("aria-label", t("shareAria"));
     $("saved-chip-label").textContent = t("savedLabel");
+    $("filters-toggle-label").textContent = t("filtersToggle");
     $("label-category").textContent = t("labelCategory");
     $("label-source").textContent = t("labelSource");
     $("label-type").textContent = t("labelType");
@@ -1422,7 +1724,6 @@
       if (map[k]) el.textContent = t(map[k]);
     });
 
-    // Update select placeholders while preserving current value
     const curCat = $("f-category").value;
     populateCategoryOptions();
     $("f-category").value = curCat;
@@ -1445,14 +1746,17 @@
 
     syncThemeUi();
     updateMetaLine();
+    updateStatsStrip();
   }
 
   function updateMetaLine(){
     if (!ALL.length) return;
-    const parts = [esc(t("metaLoaded")(ALL.length))];
+    const parts = [];
     const wib = formatWibTimestamp(META_FETCHED_AT);
-    if (wib) parts.push(esc(t("metaUpdated")(wib)));
-    parts.push(esc(t("metaSource")));
+    if (wib) {
+      parts.push(`<span class="live-dot" aria-hidden="true"></span><span>${esc(t("metaUpdated")(wib))}</span>`);
+    }
+    parts.push(`<span>${esc(t("metaSource"))}</span>`);
     $("meta").innerHTML = parts.join(' <span class="meta-dot" aria-hidden="true">|</span> ');
   }
 
@@ -1483,6 +1787,22 @@
     $("rc-saved").textContent = `(${validSaved})`;
   }
 
+  function updateActiveFilterBadge(f){
+    let active = 0;
+    if (f.category) active++;
+    if (f.source) active++;
+    if (f.type) active++;
+    if (f.hasSalary) active++;
+    if (f.sort !== "newest") active++;
+    const badge = $("active-filter-badge");
+    if (active > 0) {
+      badge.textContent = String(active);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+
   function syncChipPressed(){
     document.querySelectorAll("[data-region]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(!SAVED_ONLY && btn.dataset.region === ACTIVE_REGION));
@@ -1509,11 +1829,82 @@
       : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
   }
 
-  function applyFilters(pushUrl = true){
-    if (!ALL.length) return;
-    const f = currentFilters();
+  function renderJobCard(j){
+    const isSaved = SAVED_IDS.has(j.id);
+    const metaParts = [j.company, j.location].filter(Boolean).map(esc).join(" &middot; ");
+    const salaryText = (j.salary_text || "").trim();
+    const skills = (j.skills || []).slice(0, 5);
+    const initials = makeInitials(j.company, j.source);
+    const isNew = j._postedTs > 0 && (Date.now() - j._postedTs) <= NEW_THRESHOLD_MS;
 
+    return `
+      <article class="card">
+        <div class="card-head">
+          <div class="monogram src-${esc(j.source)}" aria-hidden="true">${esc(initials)}</div>
+          <div class="card-title-group">
+            <h2>${esc(j.title)}</h2>
+            ${metaParts ? `<p class="card-meta">${metaParts}</p>` : ""}
+          </div>
+          <button type="button" class="bookmark-btn" data-save-id="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t("saveRemoveAria")(j.title) : t("saveAddAria")(j.title))}">
+            ${buildBookmarkSvg(isSaved)}
+          </button>
+        </div>
+        ${salaryText ? `<div class="salary-row"><span class="salary-pill">${esc(salaryText)}</span></div>` : ""}
+        <div class="badges">
+          ${isNew ? `<span class="badge new-tag">${esc(t("newTag"))}</span>` : ""}
+          <span class="badge src-${esc(j.source)}">${esc(SOURCE_LABELS[j.source] || j.source)}</span>
+          <span class="badge">${esc(catLabel(j.category))}</span>
+          ${j.employment_type ? `<span class="badge">${esc(j.employment_type)}</span>` : ""}
+        </div>
+        ${skills.length ? `<div class="skills">${skills.map((s) => `<span class="skill">${esc(s)}</span>`).join("")}</div>` : ""}
+        <div class="card-footer">
+          <span class="posted">${esc(formatPosted(j))}</span>
+          ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(t("apply"))}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>` : ""}
+        </div>
+      </article>`;
+  }
+
+  function renderGrid(jobs, f){
+    const grid = $("grid");
+    const wrap = $("load-more-wrap");
+    if (!jobs.length) {
+      wrap.hidden = true;
+      const isSavedEmpty = f.saved && !f.q && !f.category && !f.source && !f.type && !f.hasSalary;
+      grid.innerHTML = `
+        <div class="state-box">
+          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            ${isSavedEmpty
+              ? '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
+              : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>'}
+          </svg>
+          <h2>${esc(isSavedEmpty ? t("emptySavedTitle") : t("emptyFilterTitle"))}</h2>
+          <p>${esc(isSavedEmpty ? t("emptySavedDesc") : t("emptyFilterDesc"))}</p>
+          <button type="button" class="reset-btn" id="reset-btn">${esc(t("resetFilters"))}</button>
+        </div>`;
+      const resetBtn = $("reset-btn");
+      if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+      return;
+    }
+
+    const slice = jobs.slice(0, CURRENT_LIMIT);
+    grid.innerHTML = slice.map(renderJobCard).join("");
+
+    const remaining = jobs.length - slice.length;
+    if (remaining > 0) {
+      $("load-more-btn").textContent = t("showMore")(remaining);
+      wrap.hidden = false;
+    } else {
+      wrap.hidden = true;
+    }
+  }
+
+  function applyFilters(pushUrl = true, resetLimit = true){
+    if (!ALL.length) return;
+    if (resetLimit) CURRENT_LIMIT = PAGE_SIZE;
+
+    const f = currentFilters();
     $("salary-pill").classList.toggle("active", f.hasSalary);
+    updateActiveFilterBadge(f);
 
     let jobs = ALL.filter((j) => {
       if (f.saved && !SAVED_IDS.has(j.id)) return false;
@@ -1554,8 +1945,10 @@
       });
     }
 
+    FILTERED_CACHE = jobs;
     LAST_SHOWN_COUNT = jobs.length;
     $("count").textContent = t("countResult")(jobs.length, ALL.length);
+
     const noteEl = $("salary-note");
     if (f.sort === "salary_desc") {
       noteEl.textContent = t("salaryNote");
@@ -1564,51 +1957,7 @@
       noteEl.hidden = true;
     }
 
-    const grid = $("grid");
-    if (jobs.length) {
-      grid.innerHTML = jobs.map((j) => {
-        const isSaved = SAVED_IDS.has(j.id);
-        const metaParts = [j.company, j.location].filter(Boolean).map(esc).join(" &middot; ");
-        const salaryText = (j.salary_text || "").trim();
-        const skills = (j.skills || []).slice(0, 5);
-        return `
-        <article class="card">
-          <div class="card-head">
-            <h2>${esc(j.title)}</h2>
-            <button type="button" class="bookmark-btn" data-save-id="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t("saveRemoveAria")(j.title) : t("saveAddAria")(j.title))}">
-              ${buildBookmarkSvg(isSaved)}
-            </button>
-          </div>
-          ${metaParts ? `<p class="card-meta">${metaParts}</p>` : ""}
-          <div class="badges">
-            <span class="badge src-${esc(j.source)}">${esc(SOURCE_LABELS[j.source] || j.source)}</span>
-            <span class="badge">${esc(catLabel(j.category))}</span>
-            ${j.employment_type ? `<span class="badge">${esc(j.employment_type)}</span>` : ""}
-            ${salaryText ? `<span class="badge salary">${esc(salaryText)}</span>` : ""}
-          </div>
-          ${skills.length ? `<div class="skills">${skills.map((s) => `<span class="skill">${esc(s)}</span>`).join("")}</div>` : ""}
-          <div class="card-footer">
-            <span class="posted">${esc(formatPosted(j))}</span>
-            ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(t("apply"))}</a>` : ""}
-          </div>
-        </article>`;
-      }).join("");
-    } else {
-      const isSavedEmpty = f.saved && !f.q && !f.category && !f.source && !f.type && !f.hasSalary;
-      grid.innerHTML = `
-        <div class="state-box">
-          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            ${isSavedEmpty
-              ? '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
-              : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>'}
-          </svg>
-          <h2>${esc(isSavedEmpty ? t("emptySavedTitle") : t("emptyFilterTitle"))}</h2>
-          <p>${esc(isSavedEmpty ? t("emptySavedDesc") : t("emptyFilterDesc"))}</p>
-          <button type="button" class="reset-btn" id="reset-btn">${esc(t("resetFilters"))}</button>
-        </div>`;
-      const resetBtn = $("reset-btn");
-      if (resetBtn) resetBtn.addEventListener("click", resetFilters);
-    }
+    renderGrid(jobs, f);
 
     if (pushUrl) {
       const params = new URLSearchParams();
@@ -1676,6 +2025,7 @@
       populateCategoryOptions();
       populateTypeOptions();
       updateMetaLine();
+      updateStatsStrip();
       updateChipCounts();
       initFromUrl();
       applyFilters(false);
@@ -1711,6 +2061,18 @@
 
   $("f-sort").addEventListener("change", (ev) => {
     track("sort_change", { sort: ev.target.value });
+  });
+
+  $("filters-toggle").addEventListener("click", () => {
+    const panel = $("filters-panel");
+    const isCollapsed = panel.classList.toggle("mobile-collapsed");
+    $("filters-toggle").setAttribute("aria-expanded", String(!isCollapsed));
+  });
+
+  $("load-more-btn").addEventListener("click", () => {
+    CURRENT_LIMIT += PAGE_SIZE;
+    renderGrid(FILTERED_CACHE, currentFilters());
+    track("load_more", { shown: Math.min(CURRENT_LIMIT, FILTERED_CACHE.length), total: FILTERED_CACHE.length });
   });
 
   document.querySelectorAll("[data-region]").forEach((btn) => {
@@ -1765,7 +2127,7 @@
     updateChipCounts();
 
     if (SAVED_ONLY) {
-      applyFilters();
+      applyFilters(true, false);
     } else {
       const nowSaved = !wasSaved;
       btn.setAttribute("aria-pressed", String(nowSaved));
@@ -1788,12 +2150,12 @@
     CURRENT_LANG = CURRENT_LANG === "id" ? "en" : "id";
     try { localStorage.setItem(LANG_KEY, CURRENT_LANG); } catch (e) {}
     applyI18n();
-    applyFilters(true);
+    applyFilters(true, false);
     track("lang_toggle", { lang: CURRENT_LANG });
   });
 
   $("share").addEventListener("click", async () => {
-    applyFilters(true);
+    applyFilters(true, false);
     track("share_click", {
       lang: CURRENT_LANG,
       region: ACTIVE_REGION,
