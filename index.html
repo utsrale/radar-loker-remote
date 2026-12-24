@@ -3,498 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RemoteJobRadar: Latest Remote Jobs from Indeed, LinkedIn &amp; Upwork</title>
-<meta name="description" content="Browse the latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; filter by region, category, and salary, then apply at the source.">
+<title>RemoteJobRadar: Global Remote Jobs (Indeed, LinkedIn, Upwork, Greenhouse &amp; Glassdoor)</title>
+<meta name="description" content="Browse the latest global remote jobs from Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor with YC &amp; AI-lab startup badges. No login required.">
 <link rel="canonical" href="https://getremotejobradar.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RemoteJobRadar">
 <meta property="og:url" content="https://getremotejobradar.vercel.app/">
-<meta property="og:title" content="RemoteJobRadar: Latest Remote Jobs">
-<meta property="og:description" content="Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; filter by region, category, and salary, then apply at the source.">
+<meta property="og:title" content="RemoteJobRadar: Global Remote Jobs">
+<meta property="og:description" content="Latest global remote jobs from 5 sources (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) with YC &amp; AI-lab startup badges. No login required.">
 <meta property="og:image" content="https://getremotejobradar.vercel.app/og-image.png">
-<meta property="og:image:alt" content="RemoteJobRadar: latest remote jobs from Indeed, LinkedIn and Upwork on one page">
+<meta property="og:image:alt" content="RemoteJobRadar: latest global remote jobs from Indeed, LinkedIn, Upwork, Greenhouse and Glassdoor">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RemoteJobRadar: Latest Remote Jobs">
-<meta name="twitter:description" content="Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; filter by region, category, and salary, then apply at the source.">
+<meta name="twitter:title" content="RemoteJobRadar: Global Remote Jobs">
+<meta name="twitter:description" content="Latest global remote jobs from 5 sources (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) with YC &amp; AI-lab startup badges. No login required.">
 <meta name="twitter:image" content="https://getremotejobradar.vercel.app/og-image.png">
-<meta name="twitter:image:alt" content="RemoteJobRadar: latest remote jobs from Indeed, LinkedIn and Upwork on one page">
-<meta name="theme-color" content="#F2F4EF">
+<meta name="twitter:image:alt" content="RemoteJobRadar: latest global remote jobs from Indeed, LinkedIn, Upwork, Greenhouse and Glassdoor">
+<meta name="theme-color" content="#F4F5F2">
+<link rel="alternate" type="application/rss+xml" title="RemoteJobRadar RSS Feed" href="https://getremotejobradar.vercel.app/feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2312211C'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%239BD9BF' stroke-opacity='.5' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%23C8ECDC' stroke-width='1.6'/%3E%3Cpath d='M16 16 L16 5.5 A10.5 10.5 0 0 1 25.1 10.75 Z' fill='%239BD9BF' fill-opacity='.4'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23F2F7F3'/%3E%3Ccircle cx='23.2' cy='12.2' r='1.7' fill='%23FF7A45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #F2F4EF;
+    --paper: #F4F5F2;
     --surface: #FFFFFF;
+    --surface-subtle: #F8F9F7;
     --ink: #12211C;
     --ink-soft: #43554C;
     --muted: #5C6E64;
-    --line: #D9E0D8;
-    --line-strong: #B7C3BA;
+    --line: #DDE2DC;
+    --line-strong: #BFC9C0;
     --pine: #0E5F4A;
     --pine-deep: #0A4737;
-    --pine-wash: #E8F2EC;
+    --pine-wash: #E6F2EC;
+    --pine-border: #BED8CB;
     --signal: #E6531F;
     --signal-ink: #B33A12;
-    --panel: #0E241E;
-    --panel-ring: #9BD9BF;
-    --panel-text: #F2F7F3;
-    --panel-muted: #A6C0B3;
-    --container: 74rem;
-    --ledger-cols: minmax(0, 1fr) minmax(10.5rem, 0.36fr) 6.5rem 9.2rem;
+    --signal-wash: #FDF0EB;
     --focus: #0E5F4A;
+    --container: 76rem;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
     color-scheme: light;
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
     margin: 0;
     font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.48;
     background: var(--paper);
     color: var(--ink);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
-  ::selection {
-    background: #C8E6D8;
-    color: var(--ink);
-  }
+  ::selection { background: #C8E6D8; color: var(--ink); }
 
-  /* Base cursor & focus affordances */
-  a[href],
-  button,
-  summary,
-  select,
-  label[for],
-  .toggle-pill,
-  input[type="checkbox"] {
-    cursor: pointer;
-  }
-
-  button:disabled,
-  select:disabled,
-  input:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-
-  :focus-visible {
-    outline: 2.5px solid var(--focus);
-    outline-offset: 2px;
-  }
+  a[href], button, summary, select, label[for], input[type="checkbox"] { cursor: pointer; }
+  button, input, select { font-family: inherit; }
+  button:disabled, select:disabled, input:disabled { cursor: not-allowed; opacity: 0.6; }
+  :focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
 
   .sr-only {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    white-space: nowrap; border: 0;
   }
-
-  [hidden] {
-    display: none !important;
-  }
-
-  button, input, select {
-    font-family: inherit;
-  }
+  [hidden] { display: none !important; }
 
   .container {
     max-width: var(--container);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-inline: clamp(0.9rem, 3vw, 1.5rem);
   }
 
-  /* ── Header & hero ─────────────────────────────────────────── */
-  .site-header {
+  /* ── Single-Row Sticky App Header ─────────────────────────── */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(244, 245, 242, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
 
-  .topbar {
-    display: flex;
+  .header-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding-block: 0.8rem;
+    gap: 0.85rem 1.25rem;
+    min-height: 64px;
+    padding-block: 0.55rem;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    min-height: 44px;
-    color: var(--ink);
+    gap: 0.55rem;
     text-decoration: none;
+    color: var(--ink);
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+
+  .brand-title {
+    margin: 0;
     font-family: "Archivo", "Instrument Sans", sans-serif;
     font-weight: 800;
     font-stretch: 112%;
-    font-size: 1.02rem;
-    letter-spacing: -0.025em;
+    font-size: 1.12rem;
+    letter-spacing: -0.028em;
+    line-height: 1;
+    color: var(--ink);
   }
 
-  .brand-mark {
-    width: 29px;
-    height: 29px;
-    flex-shrink: 0;
+  .search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    min-width: 0;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.82rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 0.85rem 0.5rem 2.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="search"]::placeholder { color: var(--muted); }
+  input[type="search"]:focus {
+    outline: none;
+    border-color: var(--pine);
+    box-shadow: 0 0 0 3px rgba(14, 95, 74, 0.12);
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
   .util-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.42rem;
-    min-height: 44px;
-    padding: 0 0.85rem;
-    border-radius: 10px;
+    gap: 0.38rem;
+    min-height: 40px;
+    padding: 0 0.78rem;
+    border-radius: var(--radius-md);
     border: 1px solid var(--line-strong);
-    background: transparent;
+    background: var(--surface);
     color: var(--ink);
     font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.015em;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .util-btn:hover {
-    background: var(--surface);
     border-color: var(--ink);
+    background: var(--surface-subtle);
   }
 
-  .util-icon {
-    width: 16px;
-    height: 16px;
-    color: var(--ink-soft);
-    flex-shrink: 0;
-  }
+  .util-icon { width: 15px; height: 15px; color: var(--ink-soft); flex-shrink: 0; }
 
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26.5rem);
-    align-items: center;
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    padding-block: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1.9rem, 3.4vw, 3rem);
-  }
-
-  .hero-copy {
-    min-width: 0;
-  }
-
-  .hero h1 {
-    margin: 0;
-    font-family: "Archivo", "Instrument Sans", sans-serif;
-    font-weight: 800;
-    font-stretch: 116%;
-    font-size: clamp(2.6rem, 4.4vw, 3.9rem);
-    line-height: 0.94;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-
-  .hero-lead {
-    margin: 1.05rem 0 0;
-    max-width: 35rem;
-    color: var(--ink-soft);
-    font-size: clamp(0.98rem, 1.15vw, 1.06rem);
-    line-height: 1.55;
-  }
-
-  .meta-line {
-    margin: 1.05rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.95rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-
-  .meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .meta-source {
-    color: var(--muted);
-  }
-
-  .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--signal);
-    box-shadow: 0 0 0 3px rgba(230, 83, 31, 0.16);
-    display: inline-block;
-    flex-shrink: 0;
-    animation: pulse-dot 2.6s ease-in-out infinite;
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.55; transform: scale(0.88); }
-  }
-
-  /* ── Radar instrument ──────────────────────────────────────── */
-  .instrument {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 9rem;
-    align-items: stretch;
-    gap: 0.35rem;
-    padding: 0.8rem;
-    border-radius: 20px;
-    background: radial-gradient(130% 140% at 32% 42%, #183B30 0%, #10271F 46%, #0C1D18 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
-    color: var(--panel-text);
-    min-width: 0;
-  }
-
-  .instrument-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-  }
-
-  .radar {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .radar .sweep {
-    transform-origin: 0 0;
-    animation: radar-sweep 11s linear infinite;
-  }
-
-  @keyframes radar-sweep {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .radar .ping {
-    transform-box: fill-box;
-    transform-origin: center;
-    opacity: 0;
-    animation: blip-ping 5.4s ease-out infinite;
-  }
-
-  .radar .blip-li .ping { animation-delay: 1.8s; }
-  .radar .blip-up .ping { animation-delay: 3.6s; }
-
-  @keyframes blip-ping {
-    0% { transform: scale(0.45); opacity: 0.8; }
-    70%, 100% { transform: scale(2.1); opacity: 0; }
-  }
-
-  .readouts {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-    padding-left: 1rem;
-    border-left: 1px solid rgba(155, 217, 191, 0.16);
-  }
-
-  .readout {
-    padding-block: 0.56rem;
-    min-width: 0;
-  }
-
-  .readout + .readout {
-    border-top: 1px solid rgba(155, 217, 191, 0.16);
-  }
-
-  .readout-value {
-    display: block;
-    font-family: "Archivo", "Instrument Sans", sans-serif;
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--panel-text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .readout-label {
-    display: block;
-    margin-top: 0.24rem;
-    font-size: 0.74rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--panel-muted);
-  }
-
-  /* ── Main & controls ───────────────────────────────────────── */
-  main {
-    padding-block: 1.5rem 2.75rem;
-  }
-
-  .controls {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 0.85rem 0.95rem 0.85rem;
-  }
-
-  .search-row {
-    display: flex;
-    gap: 0.55rem;
-    align-items: stretch;
-  }
-
-  .search-wrap {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 0.85rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ink-soft);
-    pointer-events: none;
-    width: 18px;
-    height: 18px;
-  }
-
-  input[type="search"] {
-    width: 100%;
-    min-height: 48px;
-    padding: 0.65rem 0.9rem 0.65rem 2.55rem;
-    border-radius: 11px;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 0.95rem;
-    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  input[type="search"]::placeholder {
-    color: var(--muted);
-  }
-
-  input[type="search"]:hover {
-    border-color: var(--line-strong);
-  }
-
-  input[type="search"]:focus {
-    outline: none;
-    border-color: var(--pine);
-    background: var(--surface);
-    box-shadow: 0 0 0 3px rgba(14, 95, 74, 0.14);
-  }
-
-  .share-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.42rem;
-    min-height: 48px;
-    padding: 0 1rem;
-    border-radius: 11px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 0.87rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .share-btn:hover {
-    border-color: var(--pine);
-    color: var(--pine);
-    background: var(--pine-wash);
-  }
-
-  .chips-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 1.15rem;
-    margin-top: 0.55rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.36rem;
-    min-height: 44px;
-    padding: 0 0 0.1rem;
-    margin-bottom: -1px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink-soft);
-    font-size: 0.87rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .chip:hover {
-    color: var(--ink);
-  }
-
-  .chip[aria-pressed="true"] {
-    color: var(--ink);
-    border-bottom-color: var(--pine);
-  }
-
-  .chip-count {
-    font-size: 0.76rem;
-    font-weight: 500;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .chip[aria-pressed="true"] .chip-count {
-    color: var(--pine);
-  }
-
-  #filters-toggle[aria-expanded="true"] {
-    color: var(--ink);
-    border-bottom-color: var(--pine);
-  }
-
-  .chip-saved {
-    margin-left: auto;
-  }
-
-  .mobile-filters-toggle {
-    display: none;
-  }
+  .mobile-filters-toggle { display: none; }
 
   .filter-badge-count {
     display: inline-flex;
@@ -508,81 +212,132 @@
     color: #FFFFFF;
     font-size: 0.7rem;
     font-weight: 700;
-    line-height: 1;
+  }
+
+  /* ── 2-Column App Shell ───────────────────────────────────── */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding-block: 1.1rem 2.5rem;
+  }
+
+  /* ── Sticky Left Filter Sidebar ───────────────────────────── */
+  .sidebar {
+    position: sticky;
+    top: 78px;
+    max-height: calc(100vh - 94px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .side-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .side-group + .side-group {
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .side-heading {
+    margin: 0 0 0.3rem;
+    padding-inline: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--muted);
+  }
+
+  .side-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 36px;
+    padding: 0.38rem 0.55rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-align: left;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .side-item:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .side-item[aria-pressed="true"] {
+    background: var(--pine-wash);
+    color: var(--pine-deep);
+    font-weight: 700;
+  }
+
+  .side-item.chip-fresh[aria-pressed="true"] {
+    background: var(--signal-wash);
+    color: var(--signal-ink);
+  }
+
+  .side-item-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    min-width: 0;
+  }
+
+  .side-item-label svg { flex-shrink: 0; opacity: 0.82; }
+
+  .side-count {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
 
-  /* Filter strip (desktop): flat selects divided by hairlines */
-  .filters-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-    align-items: stretch;
-    margin-top: 0.7rem;
+  .side-item[aria-pressed="true"] .side-count {
+    color: inherit;
+    opacity: 0.85;
   }
 
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.05rem;
-    min-width: 0;
-    padding: 0.05rem 0.95rem 0.05rem;
-    border-left: 1px solid var(--line);
-  }
-
-  .field:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .field label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.005em;
-  }
-
-  select {
-    width: 100%;
-    min-height: 40px;
-    padding: 0.1rem 1.3rem 0.1rem 0;
-    border: 0;
-    border-radius: 6px;
-    background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2343554C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.1rem center;
-    background-size: 12px 12px;
-    appearance: none;
-    -webkit-appearance: none;
-    color: var(--ink);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-overflow: ellipsis;
-  }
-
-  select:hover {
-    color: var(--pine);
-  }
-
-  .salary-toggle-wrap {
-    display: flex;
-    align-items: center;
-    padding: 0.05rem 0 0.05rem 0.95rem;
-    border-left: 1px solid var(--line);
+  .fresh-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    flex-shrink: 0;
   }
 
   .toggle-pill {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 44px;
-    padding: 0;
-    color: var(--ink);
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 36px;
+    padding: 0.3rem 0.55rem;
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
     font-size: 0.86rem;
-    font-weight: 600;
+    font-weight: 500;
     user-select: none;
-    white-space: nowrap;
   }
+
+  .toggle-pill:hover { background: var(--paper); color: var(--ink); }
+  .toggle-pill.active { color: var(--pine-deep); font-weight: 700; }
 
   .toggle-pill input[type="checkbox"] {
     appearance: none;
@@ -601,906 +356,833 @@
   .toggle-pill input[type="checkbox"]::after {
     content: "";
     position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 16px;
-    height: 16px;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
     border-radius: 50%;
     background: #FFFFFF;
     box-shadow: 0 1px 2px rgba(18, 33, 28, 0.28);
     transition: transform 0.16s ease;
   }
 
-  .toggle-pill input[type="checkbox"]:checked {
-    background: var(--pine);
+  .toggle-pill input[type="checkbox"]:checked { background: var(--pine); }
+  .toggle-pill input[type="checkbox"]:checked::after { transform: translateX(14px); }
+
+  .side-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.55rem;
+  }
+  .side-field:last-child { margin-bottom: 0; }
+
+  .side-field label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding-inline: 0.1rem;
   }
 
-  .toggle-pill input[type="checkbox"]:checked::after {
-    transform: translateX(14px);
+  /* Clean native single-arrow select */
+  .styled-select {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.4rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
   }
 
-  .toggle-pill.active #label-has-salary {
+  .styled-select:hover { border-color: var(--line-strong); }
+  .styled-select:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(14, 95, 74, 0.12); }
+
+  .sidebar-reset-btn {
+    width: 100%;
+    min-height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .sidebar-reset-btn:hover { border-color: var(--ink); background: var(--paper); }
+
+  .meta-line {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.4;
+    padding-inline: 0.2rem;
+  }
+
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    flex-shrink: 0;
+    animation: pulse-dot 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .side-rss {
     color: var(--pine);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.76rem;
+    padding-inline: 0.2rem;
   }
+  .side-rss:hover { text-decoration: underline; }
 
-  /* ── Results bar ───────────────────────────────────────────── */
-  .results-bar {
+  /* ── Right Feed Column ────────────────────────────────────── */
+  .feed-col { min-width: 0; }
+
+  .feed-toolbar {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.35rem 1rem;
-    margin: 1.35rem 0 0.75rem;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.75rem;
   }
+
+  .toolbar-left { min-width: 0; }
 
   .count-text {
     margin: 0;
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-size: 0.92rem;
+    font-weight: 700;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
 
   .salary-note {
-    margin: 0;
-    max-width: 46rem;
-    font-size: 0.78rem;
-    line-height: 1.45;
+    margin: 0.2rem 0 0;
+    font-size: 0.76rem;
     color: var(--muted);
+    line-height: 1.4;
   }
 
-  /* ── Ledger ────────────────────────────────────────────────── */
+  .sort-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .sort-wrap label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .sort-select {
+    width: auto;
+    min-width: 9.5rem;
+    background-color: var(--surface);
+  }
+
+  .shortlist-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-md);
+    background: var(--pine-wash);
+    border: 1px solid var(--pine-border);
+  }
+
+  .shortlist-info { font-size: 0.84rem; font-weight: 600; color: var(--pine-deep); }
+  .shortlist-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+  .shortlist-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--pine);
+    background: var(--surface);
+    color: var(--pine-deep);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .shortlist-btn:hover { background: var(--pine); color: #FFFFFF; }
+
+  /* ── Compact 2-Zone Job Rows ──────────────────────────────── */
   .ledger-shell {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: clip;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
   }
 
-  .ledger-head {
-    display: grid;
-    grid-template-columns: var(--ledger-cols);
-    gap: 1rem;
-    align-items: center;
-    padding: 0.72rem 1.15rem;
-    border-bottom: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-
-  .ledger-head .col-role {
-    padding-left: calc(38px + 0.8rem);
-  }
-
-  .ledger {
-    display: flex;
-    flex-direction: column;
-  }
+  .ledger { display: flex; flex-direction: column; }
 
   .job-row {
     display: grid;
-    grid-template-columns: var(--ledger-cols);
-    grid-template-areas: "id salary posted actions";
-    gap: 1rem;
-    align-items: start;
-    padding: 1.05rem 1.15rem;
-    background: var(--surface);
-    transition: background-color 0.15s ease;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem 1.25rem;
+    align-items: center;
+    padding: 0.88rem 1.05rem;
+    transition: background-color 0.12s ease;
   }
 
-  .job-row + .job-row {
-    border-top: 1px solid var(--line);
-  }
-
-  .job-row:hover {
-    background: #F8FAF6;
-  }
+  .job-row + .job-row { border-top: 1px solid var(--line); }
+  .job-row:hover { background: var(--surface-subtle); }
 
   .job-id {
-    grid-area: id;
     display: flex;
     align-items: flex-start;
-    gap: 0.8rem;
+    gap: 0.78rem;
     min-width: 0;
   }
 
   .monogram {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #EFF2ED;
+    color: var(--ink);
+    font-family: "Archivo", "Instrument Sans", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #EEF1EC;
-    color: #34473E;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
   }
 
-  .monogram.src-indeed {
-    background: #E9EFFA;
-    color: #29457B;
-    border-color: #D4E0F6;
-  }
+  .monogram.src-indeed { background: #E9EEF9; color: #243C8A; }
+  .monogram.src-linkedin { background: #E6F1F6; color: #0F536E; }
+  .monogram.src-upwork { background: #E7F3EC; color: #175C3B; }
+  .monogram.src-greenhouse { background: #E6F4F1; color: #0F5F5A; }
+  .monogram.src-glassdoor { background: #E8F5E9; color: #14532D; }
 
-  .monogram.src-linkedin {
-    background: #E4F1F6;
-    color: #17536A;
-    border-color: #C9E4EE;
-  }
-
-  .monogram.src-upwork {
-    background: #E4F2E7;
-    color: #1D5B3B;
-    border-color: #CBE6D3;
-  }
-
-  .job-main {
-    flex: 1;
-    min-width: 0;
-  }
+  .job-main { flex: 1; min-width: 0; }
 
   .job-title {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 0.97rem;
     font-weight: 600;
-    line-height: 1.32;
+    line-height: 1.3;
     letter-spacing: -0.012em;
     color: var(--ink);
     overflow-wrap: anywhere;
   }
 
   .job-sub {
-    margin: 0.22rem 0 0;
+    margin: 0.18rem 0 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.1rem 0.45rem;
-    font-size: 0.84rem;
-    line-height: 1.45;
+    gap: 0.08rem 0.42rem;
+    font-size: 0.82rem;
     color: var(--ink-soft);
     overflow-wrap: anywhere;
   }
 
-  .job-company {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .sub-sep {
-    color: var(--line-strong);
-    user-select: none;
-  }
+  .job-company { color: var(--ink); font-weight: 500; }
+  .sub-sep { color: var(--line-strong); user-select: none; }
 
   .job-labels {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.22rem 0.85rem;
-    margin-top: 0.5rem;
-    font-size: 0.78rem;
+    gap: 0.18rem 0.72rem;
+    margin-top: 0.38rem;
+    font-size: 0.76rem;
     font-weight: 500;
-    line-height: 1.35;
     color: var(--ink-soft);
   }
 
-  .job-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    overflow-wrap: anywhere;
-  }
-
-  .label-new {
-    color: var(--signal-ink);
-    font-weight: 700;
-  }
-
-  .new-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--signal);
-    flex-shrink: 0;
-  }
-
-  .src-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--muted);
-    flex-shrink: 0;
-  }
-
+  .job-label { display: inline-flex; align-items: center; gap: 0.32rem; }
+  .label-new { color: var(--signal-ink); font-weight: 700; }
+  .new-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); flex-shrink: 0; }
+  .label-applied { color: var(--pine); font-weight: 700; }
+  .applied-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pine); flex-shrink: 0; }
+  .src-dot { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
   .label-source.src-indeed .src-dot { background: #3B62C4; }
   .label-source.src-linkedin .src-dot { background: #1B7EA3; }
   .label-source.src-upwork .src-dot { background: #2A8A5B; }
+  .label-source.src-greenhouse .src-dot { background: #0F766E; }
+  .label-source.src-glassdoor .src-dot { background: #15803D; }
+
+  .label-yc {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+    border-radius: 5px;
+    padding: 0.08rem 0.42rem;
+    font-weight: 700;
+    font-size: 0.72rem;
+  }
+
+  .label-alumni {
+    background: #EEF2FF;
+    color: #3730A3;
+    border: 1px solid #C7D2FE;
+    border-radius: 5px;
+    padding: 0.08rem 0.42rem;
+    font-weight: 700;
+    font-size: 0.72rem;
+  }
 
   .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-top: 0.6rem;
+    gap: 0.25rem;
+    margin-top: 0.42rem;
   }
 
   .skill {
-    font-size: 0.73rem;
+    font-size: 0.71rem;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.3;
     color: #46584F;
     background: #EFF2ED;
-    padding: 0.16rem 0.45rem;
+    padding: 0.14rem 0.42rem;
     border-radius: 5px;
   }
 
-  .job-salary {
-    grid-area: salary;
-    padding-top: 0.1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
+  .job-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+    flex-shrink: 0;
   }
 
-  .job-salary.is-empty {
-    color: var(--line-strong);
-    font-weight: 400;
+  .job-right-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .job-salary-pill {
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--pine-deep);
+    background: var(--pine-wash);
+    border: 1px solid var(--pine-border);
+    padding: 0.18rem 0.52rem;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .job-posted {
-    grid-area: posted;
-    padding-top: 0.13rem;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    line-height: 1.45;
-    color: var(--ink-soft);
+    color: var(--muted);
     white-space: nowrap;
   }
 
   .job-actions {
-    grid-area: actions;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
-  .bookmark-btn {
+  .icon-action-btn {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--ink-soft);
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
   }
-
-  .bookmark-btn:hover {
-    background: var(--paper);
-    color: var(--ink);
-  }
-
-  .bookmark-btn[aria-pressed="true"] {
-    color: var(--pine);
-    background: var(--pine-wash);
-  }
+  .icon-action-btn:hover { background: var(--paper); color: var(--ink); }
+  .icon-action-btn[aria-pressed="true"] { color: var(--pine); background: var(--pine-wash); }
 
   .apply-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.34rem;
-    min-height: 42px;
-    padding: 0 0.95rem;
-    border-radius: 10px;
+    gap: 0.3rem;
+    min-height: 38px;
+    padding: 0 0.88rem;
+    border-radius: 9px;
     background: var(--pine);
     color: #FFFFFF;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.14s ease;
   }
+  .apply-btn:hover { background: var(--pine-deep); }
 
-  .apply-btn:hover {
-    background: var(--pine-deep);
-  }
-
-  .apply-btn svg {
-    transition: transform 0.15s ease;
-  }
-
-  .apply-btn:hover svg {
-    transform: translate(1px, -1px);
-  }
-
-  /* States: loading, empty, error */
+  /* ── States & Load More ───────────────────────────────────── */
   .state-box {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 3.5rem 1.5rem;
+    padding: 3.2rem 1.4rem;
     text-align: center;
   }
 
-  .state-icon {
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 0.85rem;
-    color: var(--ink-soft);
-  }
-
-  .state-box h2 {
-    margin: 0 0 0.4rem;
-    font-family: "Archivo", "Instrument Sans", sans-serif;
-    font-weight: 800;
-    font-stretch: 110%;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .state-box p {
-    margin: 0 auto 1.15rem;
-    max-width: 27rem;
-    color: var(--ink-soft);
-    font-size: 0.92rem;
-    line-height: 1.55;
-  }
-
-  .state-box p:only-child {
-    margin-bottom: 0;
-  }
+  .state-icon { width: 38px; height: 38px; margin-bottom: 0.75rem; color: var(--ink-soft); }
+  .state-box h2 { margin: 0 0 0.35rem; font-family: "Archivo", "Instrument Sans", sans-serif; font-weight: 800; font-size: 1.18rem; color: var(--ink); }
+  .state-box p { margin: 0 auto 1.05rem; max-width: 26rem; color: var(--ink-soft); font-size: 0.9rem; }
+  .state-box p:only-child { margin-bottom: 0; }
 
   .reset-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 1.2rem;
-    border-radius: 10px;
+    min-height: 42px;
+    padding: 0 1.15rem;
+    border-radius: 9px;
     border: 1px solid var(--pine);
     background: var(--pine);
     color: #FFFFFF;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
   }
+  .reset-btn:hover { background: var(--pine-deep); }
 
-  .reset-btn:hover {
-    background: var(--pine-deep);
-    border-color: var(--pine-deep);
-  }
-
-  /* Load more */
-  .load-more-wrap {
-    margin-top: 1.35rem;
-    display: flex;
-    justify-content: center;
-  }
+  .load-more-wrap { margin-top: 1.1rem; display: flex; justify-content: center; }
 
   .load-more-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 46px;
-    padding: 0 1.4rem;
-    border-radius: 12px;
+    min-height: 44px;
+    padding: 0 1.35rem;
+    border-radius: var(--radius-md);
     border: 1px solid var(--line-strong);
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
   }
+  .load-more-btn:hover { border-color: var(--ink); background: var(--surface-subtle); }
 
-  .load-more-btn:hover {
-    border-color: var(--ink);
-    background: #FBFCFA;
-  }
-
-  /* ── Footer & toast ────────────────────────────────────────── */
+  /* ── Compact Footer ───────────────────────────────────────── */
   .site-footer {
     border-top: 1px solid var(--line);
-    padding-block: 1.7rem 2.3rem;
+    padding-block: 1.25rem 1.8rem;
     color: var(--muted);
-    font-size: 0.82rem;
-    line-height: 1.55;
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
 
   .footer-inner {
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 0.85rem 3rem;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
   }
 
-  .footer-inner p {
-    margin: 0;
-    max-width: 62ch;
-  }
+  .footer-inner p { margin: 0; }
+  .site-footer a { color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .site-footer a:hover { color: var(--pine-deep); }
 
-  .site-footer a {
-    color: var(--pine);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  /* ── Salary Snapshot Dialog ───────────────────────────────── */
+  .snapshot-dialog {
+    width: min(44rem, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 24px 64px rgba(18, 33, 28, 0.24);
   }
+  .snapshot-dialog::backdrop { background: rgba(12, 29, 24, 0.48); backdrop-filter: blur(2px); }
 
-  .site-footer a:hover {
-    color: var(--pine-deep);
+  .dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.3rem 0.95rem;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0;
+    background: var(--surface); z-index: 2;
   }
+  .dialog-head h2 { margin: 0; font-family: "Archivo", "Instrument Sans", sans-serif; font-weight: 800; font-size: 1.28rem; color: var(--ink); }
+  .dialog-sub { margin: 0.2rem 0 0; font-size: 0.83rem; color: var(--ink-soft); }
+
+  .dialog-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 9px; border: 1px solid var(--line);
+    background: var(--paper); color: var(--ink);
+  }
+  .dialog-close:hover { border-color: var(--ink); }
+
+  .dialog-body { padding: 1.1rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: 1.15rem; }
+  .snap-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .snap-kpi { padding: 0.75rem 0.85rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .snap-kpi-val { display: block; font-family: "Archivo", "Instrument Sans", sans-serif; font-weight: 800; font-size: 1.28rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .snap-kpi-lbl { display: block; margin-top: 0.12rem; font-size: 0.73rem; color: var(--ink-soft); }
+  .snap-section h3 { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .snap-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .snap-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .snap-table th, .snap-table td { padding: 0.58rem 0.78rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .snap-table th { background: var(--paper); font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); }
+  .snap-table tr:last-child td { border-bottom: 0; }
+  .snap-num { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right !important; }
+  .snap-note { margin: 0; font-size: 0.76rem; color: var(--muted); line-height: 1.48; }
 
   .toast {
     position: fixed;
-    left: 50%;
-    bottom: 1.25rem;
+    left: 50%; bottom: 1.25rem;
     transform: translate(-50%, 160%);
-    background: var(--ink);
-    color: #F3F6F3;
-    padding: 0.7rem 1.1rem;
+    background: var(--ink); color: #F3F6F3;
+    padding: 0.65rem 1.05rem;
     border-radius: 10px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    box-shadow: 0 12px 30px rgba(18, 33, 28, 0.18);
+    font-size: 0.85rem; font-weight: 600;
+    box-shadow: 0 12px 30px rgba(18, 33, 28, 0.2);
     transition: transform 0.2s ease, opacity 0.2s ease;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 30;
-    max-width: calc(100vw - 2rem);
-    text-align: center;
+    opacity: 0; pointer-events: none; z-index: 30;
+    max-width: calc(100vw - 2rem); text-align: center;
   }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-  .toast.show {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
-
-  /* ── Responsive ────────────────────────────────────────────── */
-  @media (max-width: 1000px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-      gap: 1.7rem;
-      padding-block: 1.6rem 1.9rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.65rem, 8.2vw, 4.2rem);
-    }
-
-    .hero-lead {
-      max-width: 38rem;
-    }
-
-    .instrument {
-      width: 100%;
-      max-width: 27rem;
-      margin-inline: auto;
-    }
-  }
-
-  @media (max-width: 979px) {
-    .ledger-head {
-      display: none;
-    }
-
-    .job-row {
+  /* ── Responsive ───────────────────────────────────────────── */
+  @media (max-width: 899px) {
+    .header-inner {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas:
-        "id id"
-        "salary salary"
-        "posted actions";
-      row-gap: 0.7rem;
-      column-gap: 1rem;
-      align-items: center;
-      padding: 1rem 1.05rem;
+        "brand actions"
+        "search search";
+      gap: 0.55rem 0.5rem;
+      padding-block: 0.55rem 0.7rem;
+    }
+    .brand { grid-area: brand; min-width: 0; }
+    .brand-title { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { grid-area: actions; justify-content: flex-end; gap: 0.28rem; min-width: 0; }
+    .search-wrap { grid-area: search; max-width: none; width: 100%; }
+
+    .mobile-filters-toggle { display: inline-flex; }
+
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+      padding-block: 0.85rem 2rem;
     }
 
-    .job-salary {
-      padding-top: 0;
+    .sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
     }
-
-    .job-salary.is-empty {
-      display: none;
-    }
-
-    .job-posted {
-      padding-top: 0;
-    }
-  }
-
-  @media (max-width: 819px) {
-    .filters-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
-      margin-top: 0.8rem;
-    }
-
-    .field {
-      padding: 0.42rem 0.7rem 0.25rem;
-      border-left: 0;
-      border-radius: 10px;
-      background: var(--paper);
-    }
-
-    .salary-toggle-wrap {
-      grid-column: 1 / -1;
-      padding: 0.38rem 0.7rem;
-      border-left: 0;
-      border-radius: 10px;
-      background: var(--paper);
-    }
+    .sidebar.mobile-collapsed { display: none; }
   }
 
   @media (max-width: 639px) {
-    .chips-row {
-      column-gap: 0.8rem;
-    }
-
-    .chip {
-      font-size: 0.82rem;
-    }
-
-    .chip-count {
-      font-size: 0.73rem;
-    }
-
-    .chip-saved {
-      margin-left: 0;
-    }
-
-    .mobile-filters-toggle {
-      display: inline-flex;
-      margin-left: auto;
-    }
-
-    .filters-grid.mobile-collapsed {
-      display: none;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .share-label {
-      display: none;
-    }
-
-    .share-btn {
-      min-width: 48px;
-      padding: 0 0.8rem;
-    }
-
-    .instrument {
-      grid-template-columns: minmax(0, 1fr) 7.4rem;
-      padding: 0.65rem;
-      gap: 0.15rem;
-      border-radius: 16px;
-    }
-
-    .readouts {
-      padding-left: 0.75rem;
-    }
-
-    .readout {
-      padding-block: 0.46rem;
-    }
-
-    .readout-value {
-      font-size: 1.24rem;
-    }
-
-    .readout-label {
-      font-size: 0.69rem;
-    }
-
-    .footer-inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 480px) {
-    .hero {
-      padding-block: 1.35rem 1.6rem;
-      gap: 1.4rem;
-    }
-
-    .topbar {
-      padding-block: 0.6rem;
-    }
+    .util-label-hide { display: none; }
+    .util-btn { min-width: 38px; min-height: 40px; padding: 0 0.5rem; gap: 0.2rem; }
+    #lang-toggle { padding: 0 0.55rem; font-size: 0.76rem; }
 
     .job-row {
-      padding: 0.9rem 0.8rem;
-      column-gap: 0.75rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+      padding: 0.9rem 0.9rem;
     }
+    .job-right {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--line);
+    }
+    .job-right-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+    .job-salary-pill { white-space: normal; }
+    .icon-action-btn, .apply-btn { min-height: 44px; }
+    .icon-action-btn { width: 44px; }
 
-    .job-id {
-      gap: 0.6rem;
-    }
-
-    .monogram {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      font-size: 0.7rem;
-    }
-
-    .job-title {
-      font-size: 0.99rem;
-    }
-
-    .job-labels {
-      column-gap: 0.7rem;
-      font-size: 0.77rem;
-    }
-
-    .skill {
-      font-size: 0.71rem;
-      padding: 0.13rem 0.38rem;
-    }
-
-    .apply-btn {
-      padding: 0 0.8rem;
-    }
-
-    .field select {
-      font-size: 0.86rem;
-    }
+    .snap-kpis { grid-template-columns: 1fr; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-    }
-
-    .radar .sweep {
-      animation: none;
-      transform: rotate(32deg);
-    }
-
-    .radar .ping {
-      animation: none;
-      opacity: 0.4;
-      transform: none;
     }
   }
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <div class="topbar">
-      <a class="brand" href="./">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#12211C"/>
-          <circle cx="16" cy="16" r="10.5" stroke="#9BD9BF" stroke-opacity="0.5" stroke-width="1.6"/>
-          <circle cx="16" cy="16" r="5.5" stroke="#C8ECDC" stroke-width="1.6"/>
-          <path d="M16 16 L16 5.5 A10.5 10.5 0 0 1 25.1 10.75 Z" fill="#9BD9BF" fill-opacity="0.4"/>
-          <circle cx="16" cy="16" r="2.2" fill="#F2F7F3"/>
-          <circle cx="23.2" cy="12.2" r="1.7" fill="#FF7A45"/>
-        </svg>
-        <span>RemoteJobRadar</span>
-      </a>
-      <div class="header-actions">
-        <button id="lang-toggle" class="util-btn" type="button" aria-label="Switch interface language to English">
-          <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M3 12h18"/>
-            <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>
-          </svg>
-          <span id="lang-toggle-text">ID</span>
-        </button>
-      </div>
+<header class="app-header">
+  <div class="container header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#12211C"/>
+        <circle cx="16" cy="16" r="10.5" stroke="#9BD9BF" stroke-opacity="0.5" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="5.5" stroke="#C8ECDC" stroke-width="1.6"/>
+        <path d="M16 16 L16 5.5 A10.5 10.5 0 0 1 25.1 10.75 Z" fill="#9BD9BF" fill-opacity="0.4"/>
+        <circle cx="16" cy="16" r="2.2" fill="#F2F7F3"/>
+        <circle cx="23.2" cy="12.2" r="1.7" fill="#FF7A45"/>
+      </svg>
+      <h1 class="brand-title">RemoteJobRadar</h1>
+    </a>
+
+    <div class="search-wrap">
+      <label for="q" class="sr-only" id="label-q">Search jobs</label>
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" id="q" placeholder="Search title, company, location, or skill..." autocomplete="off">
     </div>
 
-    <div class="hero">
-      <div class="hero-copy">
-        <h1 id="hero-title">RemoteJobRadar</h1>
-        <p id="hero-lead" class="hero-lead">Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.</p>
-        <p id="meta" class="meta-line" aria-live="polite">Loading job data...</p>
-      </div>
-
-      <div class="instrument">
-        <div class="instrument-screen">
-          <svg class="radar" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-            <defs>
-              <radialGradient id="sweepFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="126">
-                <stop offset="0" stop-color="#9BD9BF" stop-opacity="0.42"/>
-                <stop offset="0.55" stop-color="#9BD9BF" stop-opacity="0.16"/>
-                <stop offset="1" stop-color="#9BD9BF" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <g stroke="#9BD9BF">
-              <circle cx="150" cy="150" r="136" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="1.2 8.8" stroke-linecap="round"/>
-              <circle cx="150" cy="150" r="126" stroke-opacity="0.3" stroke-width="1.2"/>
-              <circle cx="150" cy="150" r="94" stroke-opacity="0.24" stroke-width="1.2"/>
-              <circle cx="150" cy="150" r="62" stroke-opacity="0.2" stroke-width="1.2"/>
-              <circle cx="150" cy="150" r="30" stroke-opacity="0.16" stroke-width="1.2"/>
-              <line x1="24" y1="150" x2="276" y2="150" stroke-opacity="0.12" stroke-width="1"/>
-              <line x1="150" y1="24" x2="150" y2="276" stroke-opacity="0.12" stroke-width="1"/>
-            </g>
-            <g transform="translate(150 150)">
-              <g class="sweep">
-                <path d="M0 0 L0 -126 A126 126 0 0 0 -89.1 -89.1 Z" fill="url(#sweepFade)"/>
-                <line x1="0" y1="0" x2="0" y2="-126" stroke="#C3EBDA" stroke-opacity="0.75" stroke-width="1.3" stroke-linecap="round"/>
-              </g>
-            </g>
-            <g class="blip blip-in" transform="translate(224 96)">
-              <circle class="ping" r="8" stroke="#9FB6FF" stroke-width="1.4"/>
-              <circle r="3.6" fill="#B9C9FF"/>
-            </g>
-            <g class="blip blip-li" transform="translate(64 182)">
-              <circle class="ping" r="8" stroke="#7FD3F2" stroke-width="1.4"/>
-              <circle r="3.3" fill="#A5E2F7"/>
-            </g>
-            <g class="blip blip-up" transform="translate(194 187)">
-              <circle class="ping" r="8" stroke="#7FE0AE" stroke-width="1.4"/>
-              <circle r="3.2" fill="#A4EBC3"/>
-            </g>
-            <circle cx="150" cy="150" r="4.2" fill="#FF7A45"/>
-            <circle cx="150" cy="150" r="1.8" fill="#FFF3EC"/>
-          </svg>
-        </div>
-        <div class="readouts" id="stats-strip" aria-label="Live dataset summary">
-          <div class="readout">
-            <span class="readout-value" id="stat-total">—</span>
-            <span class="readout-label" id="stat-total-label">remote jobs</span>
-          </div>
-          <div class="readout">
-            <span class="readout-value" id="stat-salary">—</span>
-            <span class="readout-label" id="stat-salary-label">with salary</span>
-          </div>
-          <div class="readout">
-            <span class="readout-value" id="stat-sources">—</span>
-            <span class="readout-label" id="stat-sources-label">sources</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="container">
-  <section class="controls" aria-label="Search and filter jobs" id="controls-section">
-    <div class="search-row">
-      <div class="search-wrap">
-        <label for="q" class="sr-only" id="label-q">Search jobs</label>
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="search" id="q" placeholder="Search title, company, location, or skill..." autocomplete="off">
-      </div>
-      <button id="share" class="share-btn" type="button" aria-label="Copy link to current search">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-        </svg>
-        <span id="share-label" class="share-label">Share</span>
-      </button>
-    </div>
-
-    <div class="chips-row" role="group" aria-label="Quick region filter" id="region-group">
-      <button type="button" class="chip" data-region="all" aria-pressed="true">
-        <span data-i18n="region_all">All</span>
-        <span class="chip-count" id="rc-all"></span>
-      </button>
-      <button type="button" class="chip" data-region="id" aria-pressed="false">
-        <span data-i18n="region_id">Indonesia</span>
-        <span class="chip-count" id="rc-id"></span>
-      </button>
-      <button type="button" class="chip" data-region="global" aria-pressed="false">
-        <span data-i18n="region_global">Global / Upwork</span>
-        <span class="chip-count" id="rc-global"></span>
-      </button>
-      <button type="button" class="chip" data-region="us" aria-pressed="false">
-        <span data-i18n="region_us">United States</span>
-        <span class="chip-count" id="rc-us"></span>
-      </button>
-      <button type="button" class="chip chip-saved" id="f-saved" aria-pressed="false">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-        </svg>
-        <span id="saved-chip-label">Saved</span>
-        <span class="chip-count" id="rc-saved">(0)</span>
-      </button>
-      <button type="button" class="chip mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="header-actions">
+      <button type="button" class="util-btn mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel" aria-label="Toggle filters">
+        <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"/>
           <line x1="7" y1="12" x2="17" y2="12"/>
           <line x1="10" y1="18" x2="14" y2="18"/>
         </svg>
-        <span id="filters-toggle-label">Filters</span>
+        <span id="filters-toggle-label" class="util-label-hide">Filters</span>
         <span class="filter-badge-count" id="active-filter-badge" hidden>0</span>
+      </button>
+      <button id="salary-modal-btn" class="util-btn" type="button" aria-haspopup="dialog" aria-controls="salary-dialog" aria-label="Open salary snapshot">
+        <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span id="salary-modal-btn-text" class="util-label-hide">Salary Snapshot</span>
+      </button>
+      <button id="share" class="util-btn" type="button" aria-label="Copy link to current search">
+        <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <span id="share-label" class="util-label-hide">Share</span>
+      </button>
+      <button id="lang-toggle" class="util-btn" type="button" aria-label="Ganti bahasa antarmuka ke Bahasa Indonesia">
+        <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18"/>
+          <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>
+        </svg>
+        <span id="lang-toggle-text">ID</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container app-shell">
+  <aside class="sidebar mobile-collapsed" id="filters-panel" aria-label="Filters">
+    <div class="side-group" role="group" aria-label="Views" id="views-group">
+      <p class="side-heading" id="heading-views">Views</p>
+      <button type="button" class="side-item" data-region="all" aria-pressed="true">
+        <span class="side-item-label" data-i18n="region_all">All remote jobs</span>
+        <span class="side-count" id="rc-all">0</span>
+      </button>
+      <button type="button" class="side-item" id="f-saved" aria-pressed="false">
+        <span class="side-item-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="saved-chip-label">Saved</span>
+        </span>
+        <span class="side-count" id="rc-saved">0</span>
+      </button>
+      <button type="button" class="side-item" id="f-applied" aria-pressed="false">
+        <span class="side-item-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span id="applied-chip-label">Applied</span>
+        </span>
+        <span class="side-count" id="rc-applied">0</span>
       </button>
     </div>
 
-    <div class="filters-grid mobile-collapsed" id="filters-panel">
-      <div class="field">
+    <div class="side-group">
+      <p class="side-heading" id="heading-quick">Quick Filters</p>
+      <button type="button" class="side-item chip-fresh" id="f-fresh" aria-pressed="false">
+        <span class="side-item-label">
+          <span class="fresh-dot" aria-hidden="true"></span>
+          <span id="fresh-chip-label">Fresh (&lt; 3d)</span>
+        </span>
+        <span class="side-count" id="rc-fresh">0</span>
+      </button>
+      <button type="button" class="side-item" id="f-startup" aria-pressed="false">
+        <span class="side-item-label">
+          <span id="startup-chip-label">YC / AI Startup</span>
+        </span>
+        <span class="side-count" id="rc-startup">0</span>
+      </button>
+      <label class="toggle-pill" id="salary-pill" for="f-has-salary">
+        <span id="label-has-salary">Salary listed</span>
+        <input type="checkbox" id="f-has-salary">
+      </label>
+    </div>
+
+    <div class="side-group" role="group" aria-label="Region" id="region-group">
+      <p class="side-heading" id="heading-region">Region</p>
+      <button type="button" class="side-item" data-region="global" aria-pressed="false">
+        <span class="side-item-label" data-i18n="region_global">Worldwide / Upwork</span>
+        <span class="side-count" id="rc-global">0</span>
+      </button>
+      <button type="button" class="side-item" data-region="us" aria-pressed="false">
+        <span class="side-item-label" data-i18n="region_us">United States</span>
+        <span class="side-count" id="rc-us">0</span>
+      </button>
+      <button type="button" class="side-item" data-region="intl" aria-pressed="false">
+        <span class="side-item-label" data-i18n="region_intl">Europe &amp; Canada</span>
+        <span class="side-count" id="rc-intl">0</span>
+      </button>
+    </div>
+
+    <div class="side-group">
+      <p class="side-heading" id="heading-narrow">Narrow Down</p>
+      <div class="side-field">
         <label for="f-category" id="label-category">Category</label>
-        <select id="f-category">
+        <select id="f-category" class="styled-select">
           <option value="">All categories</option>
         </select>
       </div>
-      <div class="field">
+      <div class="side-field">
         <label for="f-source" id="label-source">Source</label>
-        <select id="f-source">
+        <select id="f-source" class="styled-select">
           <option value="">All sources</option>
           <option value="indeed">Indeed</option>
           <option value="linkedin">LinkedIn</option>
           <option value="upwork">Upwork</option>
+          <option value="greenhouse">Greenhouse</option>
+          <option value="glassdoor">Glassdoor</option>
         </select>
       </div>
-      <div class="field">
+      <div class="side-field">
         <label for="f-type" id="label-type">Job type</label>
-        <select id="f-type">
+        <select id="f-type" class="styled-select">
           <option value="">All types</option>
         </select>
       </div>
-      <div class="field">
+    </div>
+
+    <div class="side-group">
+      <button type="button" class="sidebar-reset-btn" id="sidebar-reset" hidden>Reset filters</button>
+      <p id="meta" class="meta-line" aria-live="polite">Loading job data...</p>
+      <a href="feed.xml" type="application/rss+xml" class="side-rss">RSS Feed</a>
+    </div>
+  </aside>
+
+  <main class="feed-col" id="controls-section">
+    <div class="feed-toolbar">
+      <div class="toolbar-left">
+        <p id="count" class="count-text" aria-live="polite"></p>
+        <p id="salary-note" class="salary-note" hidden></p>
+      </div>
+      <div class="sort-wrap">
         <label for="f-sort" id="label-sort">Sort by</label>
-        <select id="f-sort">
+        <select id="f-sort" class="styled-select sort-select">
           <option value="newest">Newest</option>
-          <option value="salary_desc">Highest salary (est.)</option>
+          <option value="salary_desc">Highest salary</option>
           <option value="oldest">Oldest</option>
           <option value="title">Title (A-Z)</option>
         </select>
       </div>
-      <div class="salary-toggle-wrap">
-        <label class="toggle-pill" id="salary-pill" for="f-has-salary">
-          <input type="checkbox" id="f-has-salary">
-          <span id="label-has-salary">Salary listed</span>
-        </label>
+    </div>
+
+    <div class="shortlist-bar" id="shortlist-bar" hidden>
+      <span class="shortlist-info" id="shortlist-info"></span>
+      <div class="shortlist-actions">
+        <button type="button" class="shortlist-btn" id="copy-shortlist">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copy-shortlist-label">Copy shortlist</span>
+        </button>
+        <button type="button" class="shortlist-btn" id="export-csv">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="export-csv-label">Export CSV</span>
+        </button>
       </div>
     </div>
-  </section>
 
-  <div class="results-bar">
-    <p id="count" class="count-text" aria-live="polite"></p>
-    <p id="salary-note" class="salary-note" hidden></p>
-  </div>
-
-  <div class="ledger-shell">
-    <div class="ledger-head" id="ledger-head" aria-hidden="true" hidden>
-      <span class="col-role" id="col-role">Role</span>
-      <span id="col-salary">Salary</span>
-      <span id="col-posted">Posted</span>
-      <span></span>
+    <div class="ledger-shell">
+      <section id="grid" class="ledger" aria-label="Remote job listings">
+        <div class="state-box">
+          <p id="loading-text">Loading job listings...</p>
+        </div>
+      </section>
     </div>
-    <section id="grid" class="ledger" aria-label="Remote job listings">
-      <div class="state-box">
-        <p id="loading-text">Loading job listings...</p>
-      </div>
-    </section>
-  </div>
 
-  <div class="load-more-wrap" id="load-more-wrap" hidden>
-    <button type="button" class="load-more-btn" id="load-more-btn">Show more jobs</button>
-  </div>
-</main>
+    <div class="load-more-wrap" id="load-more-wrap" hidden>
+      <button type="button" class="load-more-btn" id="load-more-btn">Show more jobs</button>
+    </div>
+  </main>
+</div>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <p id="footer-attribution">Job data is fetched via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, and Upwork).</p>
-    <p id="footer-disclaimer">Locations and regional eligibility are shown verbatim from the source. This site does not claim every job accepts applicants from Indonesia unless stated by the source.</p>
+  <div class="container footer-inner">
+    <p id="footer-attribution">Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a></p>
+    <p id="footer-disclaimer">Locations and regional eligibility are shown verbatim from the source. Always verify country or timezone requirements on the original listing.</p>
   </div>
 </footer>
+
+<dialog id="salary-dialog" class="snapshot-dialog" aria-labelledby="salary-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="salary-dialog-title">Salary Snapshot</h2>
+      <p class="dialog-sub" id="salary-dialog-sub">Live estimates computed from current remote job listings.</p>
+    </div>
+    <button type="button" class="dialog-close" id="salary-dialog-close" aria-label="Close salary snapshot">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="dialog-body" id="salary-dialog-body"></div>
+</dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1509,26 +1191,25 @@
   "use strict";
 
   const IDR_PER_USD = 16000;
+  const MAX_SANE_MONTHLY_USD = 30000;
   const PAGE_SIZE = 30;
   const NEW_THRESHOLD_MS = 3 * 86400e3;
   const SAVED_KEY = "rlr_saved_ids";
+  const APPLIED_KEY = "rlr_applied_ids";
   const LANG_KEY = "rlr_lang";
 
-  // Opsional: tempel Website ID dari https://cloud.umami.is bila ingin dual-tracking
+  // Optional Umami Cloud dual-tracking
   const UMAMI_WEBSITE_ID = "";
   const UMAMI_SCRIPT_URL = "https://cloud.umami.is/script.js";
 
   function initAnalytics(){
     if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
-
-    // Vercel Web Analytics
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     const vaScript = document.createElement("script");
     vaScript.defer = true;
     vaScript.src = "/_vercel/insights/script.js";
     document.head.appendChild(vaScript);
 
-    // Optional Umami Cloud
     const id = UMAMI_WEBSITE_ID.trim();
     if (!id) return;
     const s = document.createElement("script");
@@ -1540,12 +1221,8 @@
 
   function track(eventName, props){
     try {
-      if (typeof window.va === "function") {
-        window.va("event", { name: eventName, data: props });
-      }
-      if (window.umami && typeof window.umami.track === "function") {
-        window.umami.track(eventName, props);
-      }
+      if (typeof window.va === "function") window.va("event", { name: eventName, data: props });
+      if (window.umami && typeof window.umami.track === "function") window.umami.track(eventName, props);
     } catch (e) {}
   }
 
@@ -1554,30 +1231,59 @@
   let FILTERED_CACHE = [];
   let searchTrackTimer = null;
 
-  const SOURCE_LABELS = { indeed: "Indeed", linkedin: "LinkedIn", upwork: "Upwork" };
+  const SOURCE_LABELS = { indeed: "Indeed", linkedin: "LinkedIn", upwork: "Upwork", greenhouse: "Greenhouse", glassdoor: "Glassdoor" };
 
   const I18N = {
     id: {
-      docTitle: "RemoteJobRadar: Loker Remote Terbaru dari Indeed, LinkedIn & Upwork",
-      metaDesc: (n) => `${n ? n.toLocaleString("id-ID") + " " : ""}loker remote terbaru dari Indeed, LinkedIn, dan Upwork dalam satu halaman. Tanpa login, filter sesuai wilayah, kategori, dan gaji, lalu lamar langsung di sumbernya.`,
-      heroLead: "Loker remote terbaru dari Indeed, LinkedIn, dan Upwork dalam satu halaman. Tanpa login, langsung lamar di sumbernya.",
-      controlsAria: "Pencarian dan filter loker",
-      regionGroupAria: "Filter wilayah cepat",
-      statsAria: "Ringkasan dataset",
+      docTitle: "RemoteJobRadar: Latest Remote Jobs from Indeed, LinkedIn & Upwork",
+      metaDesc: (n) => `${n ? n.toLocaleString("id-ID") + " " : ""}loker remote global terbaru dari Indeed, LinkedIn, dan Upwork dalam satu halaman. Tanpa login, filter sesuai wilayah, kategori, dan gaji.`,
+      controlsAria: "Daftar dan filter loker",
+      regionGroupAria: "Filter wilayah",
       gridAria: "Daftar loker remote",
-      colRole: "Posisi",
-      colSalary: "Gaji",
-      colPosted: "Diposting",
+      headingViews: "Tampilan",
+      headingQuick: "Filter Cepat",
+      headingRegion: "Wilayah",
+      headingNarrow: "Saring Detail",
       labelQ: "Cari loker",
       searchPlaceholder: "Cari jabatan, perusahaan, lokasi, atau skill...",
       shareLabel: "Bagikan",
       shareAria: "Salin tautan hasil pencarian",
       shareToast: "Tautan pencarian disalin.",
-      regionAll: "Semua",
-      regionId: "Indonesia",
+      regionAll: "Semua loker",
       regionGlobal: "Global / Upwork",
       regionUs: "Amerika (US)",
+      regionIntl: "Eropa & Kanada",
       savedLabel: "Tersimpan",
+      freshLabel: "Baru (< 3 hr)",
+      startupLabel: "Startup YC / AI",
+      appliedLabel: "Dilamar",
+      appliedAddedToast: "Ditandai sudah dilamar.",
+      appliedRemovedToast: "Tanda dilamar dihapus.",
+      appliedAddAria: (title) => `Tandai sudah dilamar: ${title}`,
+      appliedRemoveAria: (title) => `Hapus tanda dilamar: ${title}`,
+      shortlistSavedInfo: (n) => `${n} loker tersimpan`,
+      shortlistAppliedInfo: (n) => `${n} loker dilamar`,
+      copyShortlist: "Salin shortlist",
+      copyShortlistToast: "Shortlist disalin ke clipboard.",
+      exportCsv: "Export CSV",
+      emptyAppliedTitle: "Belum ada loker yang ditandai dilamar",
+      emptyAppliedDesc: "Saat kamu klik tombol Lamar atau ikon centang di loker, statusnya otomatis tersimpan di sini.",
+      salarySnapBtn: "Ringkasan Gaji",
+      salarySnapAria: "Buka ringkasan gaji dari dataset saat ini",
+      salarySnapTitle: "Ringkasan Gaji",
+      salarySnapSub: "Statistik estimasi bulanan USD dihitung langsung dari data loker aktif.",
+      salarySnapCloseAria: "Tutup ringkasan gaji",
+      snapKpiTotal: "Loker bergaji valid",
+      snapKpiMedian: "Median / bulan (est.)",
+      snapKpiSources: "Sumber aktif",
+      snapByCategory: "Per Kategori",
+      snapBySource: "Per Sumber",
+      snapColCategory: "Kategori",
+      snapColSource: "Sumber",
+      snapColCount: "Jumlah",
+      snapColMedian: "Median (est.)",
+      snapColRange: "Rentang (est.)",
+      snapNote: "Estimasi dihitung dari teks gaji yang dapat diparse ke USD/bulan (kurs Rp16.000/USD). Nilai di atas USD 30.000/bulan dikecualikan dari statistik dan urutan.",
       filtersToggle: "Filter",
       labelCategory: "Kategori",
       allCategories: "Semua kategori",
@@ -1591,18 +1297,15 @@
       sortOldest: "Terlama",
       sortTitle: "Judul (A-Z)",
       hasSalaryLabel: "Ada info gaji",
-      salaryNote: "Urutan gaji memakai estimasi konversi bulanan USD (kurs referensi Rp16.000/USD). Angka gaji di setiap loker tetap apa adanya dari sumber.",
+      salaryNote: "Urutan gaji memakai estimasi bulanan USD (kurs Rp16.000/USD). Angka gaji di setiap loker tetap apa adanya dari sumber.",
       loading: "Memuat daftar loker...",
-      metaLoading: "Memuat data loker...",
-      metaUpdated: (when) => `Diperbarui ${when} WIB`,
+      metaLoading: "Memuat data...",
+      metaUpdated: (when) => `Diperbarui ${when}`,
       metaSource: "Sumber: Mindcase APIs",
-      metaError: "Gagal memuat data loker.",
-      statTotalLabel: "loker remote",
-      statSalaryLabel: "ada info gaji",
-      statSourcesLabel: "sumber",
+      metaError: "Gagal memuat data.",
       countResult: (shown, total) => shown === total
         ? `${shown} loker ditampilkan`
-        : `${shown} dari ${total} loker ditampilkan`,
+        : `${shown} dari ${total} loker`,
       showMore: (rem) => `Tampilkan lebih banyak (${rem} tersisa)`,
       newTag: "Baru",
       apply: "Lamar",
@@ -1610,24 +1313,26 @@
       saveRemoveAria: (title) => `Hapus dari tersimpan: ${title}`,
       savedAddedToast: "Loker disimpan.",
       savedRemovedToast: "Loker dihapus dari tersimpan.",
-      postedEmpty: "Tanggal tidak dicantumkan",
+      postedEmpty: "Tanpa tanggal",
       postedToday: "Hari ini",
       postedYesterday: "Kemarin",
-      postedDaysAgo: (d) => `${d} hari lalu`,
+      postedDaysAgo: (d) => `${d} hr lalu`,
       emptySavedTitle: "Belum ada loker tersimpan",
-      emptySavedDesc: "Klik ikon penanda di setiap loker untuk menyimpannya di perangkat ini agar mudah dilihat kembali nanti.",
+      emptySavedDesc: "Klik ikon penanda di setiap loker untuk menyimpannya di perangkat ini.",
       emptyFilterTitle: "Tidak ada loker yang cocok",
-      emptyFilterDesc: "Coba ubah kata kunci pencarian atau longgarkan filter wilayah, kategori, maupun gaji.",
-      resetFilters: "Reset semua filter",
+      emptyFilterDesc: "Coba ubah kata kunci pencarian atau longgarkan filter.",
+      resetFilters: "Reset filter",
       errorTitle: "Data loker belum tersedia",
       errorDesc: (msg) => `Terjadi masalah saat memuat file data (${msg}).`,
       langToggleText: "EN",
       langToggleAria: "Switch interface language to English",
-      footerAttributionHtml: `Data loker diambil melalui <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, dan Upwork).`,
-      footerDisclaimer: "Lokasi dan syarat wilayah ditampilkan apa adanya dari sumber. Situs ini tidak mengklaim semua loker dapat dilamar dari Indonesia bila sumber tidak menyatakannya.",
+      footerAttributionHtml: `Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a>`,
+      footerDisclaimer: "Lokasi dan syarat wilayah ditampilkan apa adanya dari sumber. Pastikan syarat negara atau zona waktu langsung di halaman lowongan aslinya.",
       categories: {
         "data-analyst": "Data Analyst",
         "web-developer": "Web Developer",
+        "ai-engineer": "AI Engineer",
+        "product-manager": "Product Manager",
         "designer": "Desainer",
         "customer-support": "Customer Support",
         "virtual-assistant": "Asisten Virtual",
@@ -1638,25 +1343,54 @@
     },
     en: {
       docTitle: "RemoteJobRadar: Latest Remote Jobs from Indeed, LinkedIn & Upwork",
-      metaDesc: (n) => `${n ? n + " " : ""}latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; filter by region, category, and salary, then apply at the source.`,
-      heroLead: "Latest remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; apply directly at the source.",
-      controlsAria: "Search and filter jobs",
-      regionGroupAria: "Quick region filter",
-      statsAria: "Live dataset summary",
+      metaDesc: (n) => `${n ? n + " " : ""}latest global remote jobs from Indeed, LinkedIn, and Upwork on one page. No login required; filter by region, category, and salary.`,
+      controlsAria: "Job listings and sorting",
+      regionGroupAria: "Region filter",
       gridAria: "Remote job listings",
-      colRole: "Role",
-      colSalary: "Salary",
-      colPosted: "Posted",
+      headingViews: "Views",
+      headingQuick: "Quick Filters",
+      headingRegion: "Region",
+      headingNarrow: "Narrow Down",
       labelQ: "Search jobs",
       searchPlaceholder: "Search title, company, location, or skill...",
       shareLabel: "Share",
       shareAria: "Copy link to current search",
       shareToast: "Search link copied.",
-      regionAll: "All",
-      regionId: "Indonesia",
-      regionGlobal: "Global / Upwork",
+      regionAll: "All remote jobs",
+      regionGlobal: "Worldwide / Upwork",
       regionUs: "United States",
+      regionIntl: "Europe & Canada",
       savedLabel: "Saved",
+      freshLabel: "Fresh (< 3d)",
+      startupLabel: "YC / AI Startup",
+      appliedLabel: "Applied",
+      appliedAddedToast: "Marked as applied.",
+      appliedRemovedToast: "Removed applied mark.",
+      appliedAddAria: (title) => `Mark as applied: ${title}`,
+      appliedRemoveAria: (title) => `Unmark applied: ${title}`,
+      shortlistSavedInfo: (n) => `${n} saved jobs`,
+      shortlistAppliedInfo: (n) => `${n} applied jobs`,
+      copyShortlist: "Copy shortlist",
+      copyShortlistToast: "Shortlist copied to clipboard.",
+      exportCsv: "Export CSV",
+      emptyAppliedTitle: "No applied jobs tracked yet",
+      emptyAppliedDesc: "Clicking Apply or the checkmark icon on any listing tracks it here on your device.",
+      salarySnapBtn: "Salary Snapshot",
+      salarySnapAria: "Open salary snapshot from live dataset",
+      salarySnapTitle: "Salary Snapshot",
+      salarySnapSub: "Estimated monthly USD stats computed directly from the active job listings.",
+      salarySnapCloseAria: "Close salary snapshot",
+      snapKpiTotal: "Listings with valid pay",
+      snapKpiMedian: "Median / month (est.)",
+      snapKpiSources: "Active sources",
+      snapByCategory: "By Category",
+      snapBySource: "By Source",
+      snapColCategory: "Category",
+      snapColSource: "Source",
+      snapColCount: "Count",
+      snapColMedian: "Median (est.)",
+      snapColRange: "Range (est.)",
+      snapNote: "Estimates are parsed to USD/month (reference rate Rp16,000/USD). Values above USD 30,000/month are excluded from sorting and snapshot stats.",
       filtersToggle: "Filters",
       labelCategory: "Category",
       allCategories: "All categories",
@@ -1670,18 +1404,15 @@
       sortOldest: "Oldest",
       sortTitle: "Title (A-Z)",
       hasSalaryLabel: "Salary listed",
-      salaryNote: "Salary sorting uses an estimated monthly USD conversion (reference rate Rp16,000/USD). Displayed salary text stays verbatim from the source.",
+      salaryNote: "Salary sorting uses an estimated monthly USD conversion (reference rate Rp16,000/USD). Displayed salary text stays verbatim.",
       loading: "Loading job listings...",
-      metaLoading: "Loading job data...",
-      metaUpdated: (when) => `Updated ${when} WIB`,
+      metaLoading: "Loading data...",
+      metaUpdated: (when) => `Updated ${when}`,
       metaSource: "Source: Mindcase APIs",
-      metaError: "Failed to load job data.",
-      statTotalLabel: "remote jobs",
-      statSalaryLabel: "with salary",
-      statSourcesLabel: "sources",
+      metaError: "Failed to load data.",
       countResult: (shown, total) => shown === total
         ? `Showing ${shown} jobs`
-        : `Showing ${shown} of ${total} jobs`,
+        : `${shown} of ${total} jobs`,
       showMore: (rem) => `Show more jobs (${rem} remaining)`,
       newTag: "New",
       apply: "Apply",
@@ -1689,24 +1420,26 @@
       saveRemoveAria: (title) => `Remove saved job: ${title}`,
       savedAddedToast: "Job saved.",
       savedRemovedToast: "Removed from saved.",
-      postedEmpty: "Date not listed",
+      postedEmpty: "No date",
       postedToday: "Today",
       postedYesterday: "Yesterday",
-      postedDaysAgo: (d) => `${d} days ago`,
+      postedDaysAgo: (d) => `${d}d ago`,
       emptySavedTitle: "No saved jobs yet",
-      emptySavedDesc: "Click the bookmark button on any job listing to keep it on this device for later.",
+      emptySavedDesc: "Click the bookmark button on any listing to keep it on this device.",
       emptyFilterTitle: "No matching jobs found",
-      emptyFilterDesc: "Try a different keyword or loosen the region, category, or salary filters.",
-      resetFilters: "Reset all filters",
+      emptyFilterDesc: "Try a different keyword or loosen your filters.",
+      resetFilters: "Reset filters",
       errorTitle: "Job data is unavailable",
       errorDesc: (msg) => `Could not load the dataset file (${msg}).`,
       langToggleText: "ID",
       langToggleAria: "Ganti bahasa antarmuka ke Bahasa Indonesia",
-      footerAttributionHtml: `Job data is fetched via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, and Upwork).`,
-      footerDisclaimer: "Locations and regional eligibility are shown verbatim from the source. This site does not claim every job accepts applicants from Indonesia unless stated by the source.",
+      footerAttributionHtml: `Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a>`,
+      footerDisclaimer: "Locations and regional eligibility are shown verbatim from the source. Always verify country or timezone requirements on the original listing.",
       categories: {
         "data-analyst": "Data Analyst",
         "web-developer": "Web Developer",
+        "ai-engineer": "AI Engineer",
+        "product-manager": "Product Manager",
         "designer": "Designer",
         "customer-support": "Customer Support",
         "virtual-assistant": "Virtual Assistant",
@@ -1721,8 +1454,12 @@
   let META_FETCHED_AT = null;
   let CURRENT_LANG = detectInitialLang();
   let ACTIVE_REGION = "all";
+  let FRESH_ONLY = false;
+  let STARTUP_ONLY = false;
   let SAVED_ONLY = false;
-  let SAVED_IDS = loadSavedIds();
+  let APPLIED_ONLY = false;
+  let SAVED_IDS = loadIdSet(SAVED_KEY);
+  let APPLIED_IDS = loadIdSet(APPLIED_KEY);
   let toastTimer = null;
 
   const $ = (id) => document.getElementById(id);
@@ -1735,24 +1472,19 @@
       const stored = localStorage.getItem(LANG_KEY);
       if (stored === "id" || stored === "en") return stored;
     } catch (e) {}
-    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    return /^id\b/i.test(nav) ? "id" : "en";
+    return "en";
   }
 
-  function loadSavedIds(){
+  function loadIdSet(key){
     try {
-      const raw = localStorage.getItem(SAVED_KEY);
+      const raw = localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : [];
       return new Set(Array.isArray(parsed) ? parsed : []);
-    } catch (e) {
-      return new Set();
-    }
+    } catch (e) { return new Set(); }
   }
 
-  function persistSavedIds(){
-    try {
-      localStorage.setItem(SAVED_KEY, JSON.stringify([...SAVED_IDS]));
-    } catch (e) {}
+  function persistIdSet(key, setObj){
+    try { localStorage.setItem(key, JSON.stringify([...setObj])); } catch (e) {}
   }
 
   function esc(str){
@@ -1761,13 +1493,8 @@
     }[c]));
   }
 
-  function t(key){
-    return I18N[CURRENT_LANG][key];
-  }
-
-  function catLabel(cat){
-    return I18N[CURRENT_LANG].categories[cat] || cat;
-  }
+  function t(key){ return I18N[CURRENT_LANG][key]; }
+  function catLabel(cat){ return I18N[CURRENT_LANG].categories[cat] || cat; }
 
   function makeInitials(company, source){
     const cleaned = String(company || "").replace(/[^A-Za-z0-9\s]/g, " ").trim();
@@ -1776,21 +1503,14 @@
       if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
       return words[0].slice(0, 2).toUpperCase();
     }
-    const map = { indeed: "IN", linkedin: "LI", upwork: "UP" };
-    return map[source] || "RJ";
+    return { indeed: "IN", linkedin: "LI", upwork: "UP", greenhouse: "GH", glassdoor: "GD" }[source] || "RJ";
   }
 
   function classifyRegion(job){
     const loc = (job.location || "").trim();
-    if (/\bindonesia\b|\bjakarta\b|\bbali\b|\bbandung\b|\bsurabaya\b|\byogyakarta\b|\bdenpasar\b|\bubud\b/i.test(loc)) {
-      return "id";
-    }
-    if (job.source === "upwork" || /\b(worldwide|anywhere|global|upwork)\b/i.test(loc)) {
-      return "global";
-    }
-    if (/united states|\busa\b|\bremote,\s*us\b/i.test(loc)) {
-      return "us";
-    }
+    if (job.source === "upwork" || /\b(worldwide|anywhere|global|upwork)\b/i.test(loc)) return "global";
+    if (/united states|\busa\b|\bremote,\s*us\b/i.test(loc)) return "us";
+    if (/\b(canada|germany|deutschland|europe|european union|\buk\b|united kingdom|france|netherlands|spain|italy|poland|ireland|switzerland|austria|belgium|sweden|portugal|australia|singapore)\b/i.test(loc)) return "intl";
     return "other";
   }
 
@@ -1798,14 +1518,12 @@
     if (!text) return null;
     const raw = String(text).trim();
     if (!raw) return null;
-
     const isIdr = /\b(rp|idr)\b/i.test(raw) || /\brp\.?\s*\d/i.test(raw);
     const isUsd = /\$|\busd\b/i.test(raw);
     if (!isIdr && !isUsd) return null;
 
     const nums = [];
     if (isIdr) {
-      // Format Indonesia: titik = ribuan, koma = desimal (mis. Rp3.270.744,77).
       const matches = raw.match(/\d[\d.]*(?:,\d+)?/g) || [];
       for (const m of matches) {
         const val = parseFloat(m.replace(/\./g, "").replace(",", "."));
@@ -1814,7 +1532,6 @@
     } else {
       const matches = raw.match(/\d[\d,]*(?:\.\d+)?/g) || [];
       for (const m of matches) {
-        // Titik dengan tiga digit (mis. "USD 1.000") adalah pemisah ribuan.
         const plain = /^\d{1,3}(?:\.\d{3})+$/.test(m) ? m.replace(/\./g, "") : m.replace(/,/g, "");
         const val = parseFloat(plain);
         if (Number.isFinite(val) && val > 0) nums.push(val);
@@ -1826,13 +1543,16 @@
     if (isIdr) amount = amount / IDR_PER_USD;
 
     const lower = raw.toLowerCase();
-    if (/\b(year|tahun|yr|annum|annually)\b/.test(lower)) return amount / 12;
-    if (/\b(week|minggu|wk)\b/.test(lower)) return amount * 4.33;
-    if (/\b(day|hari)\b/.test(lower)) return amount * 22;
-    if (/\b(hour|jam|hr)\b/.test(lower)) return amount * 160;
-    // Nominal USD besar tanpa satuan periode (mis. "USD 60.000–100.000") diestimasi tahunan.
-    if (!isIdr && amount >= 10000) return amount / 12;
-    return amount;
+    let monthly;
+    if (/\b(year|tahun|yr|annum|annually)\b/.test(lower)) monthly = amount / 12;
+    else if (/\b(week|minggu|wk)\b/.test(lower)) monthly = amount * 4.33;
+    else if (/\b(day|hari)\b/.test(lower)) monthly = amount * 22;
+    else if (/\b(hour|jam|hr)\b/.test(lower)) monthly = amount * 160;
+    else if (!isIdr && amount >= 10000) monthly = amount / 12;
+    else monthly = amount;
+
+    if (!Number.isFinite(monthly) || monthly <= 0 || monthly > MAX_SANE_MONTHLY_USD) return null;
+    return monthly;
   }
 
   function parsePosted(s){
@@ -1860,31 +1580,20 @@
     const postedDate = new Date(ts);
     const diffDays = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) -
       Date.UTC(postedDate.getUTCFullYear(), postedDate.getUTCMonth(), postedDate.getUTCDate())) / 86400000);
-
     if (diffDays === 0) return t("postedToday");
     if (diffDays === 1) return t("postedYesterday");
     if (diffDays > 1 && diffDays <= 14) return t("postedDaysAgo")(diffDays);
-
-    return postedDate.toLocaleDateString(CURRENT_LANG === "id" ? "id-ID" : "en-US", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "Asia/Jakarta"
-    });
+    return postedDate.toLocaleDateString(CURRENT_LANG === "id" ? "id-ID" : "en-US", { day: "numeric", month: "short", year: "numeric" });
   }
 
-  function formatWibTimestamp(iso){
+  function formatUpdatedTimestamp(iso){
     if (!iso) return "";
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    return new Intl.DateTimeFormat(CURRENT_LANG === "id" ? "id-ID" : "en-GB", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-      timeZone: "Asia/Jakarta"
+    return new Intl.DateTimeFormat(CURRENT_LANG === "id" ? "id-ID" : "en-US", {
+      day: "numeric", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: false,
+      timeZoneName: "short"
     }).format(d);
   }
 
@@ -1906,43 +1615,39 @@
     if (twitterDesc) twitterDesc.setAttribute("content", desc);
   }
 
-  function updateStatsStrip(){
-    updateMetaDescription();
-    if (!ALL.length) return;
-    const salaryCount = ALL.filter((j) => j._hasSalary).length;
-    const sourcesCount = new Set(ALL.map((j) => j.source)).size;
-    $("stat-total").textContent = String(ALL.length);
-    $("stat-salary").textContent = String(salaryCount);
-    $("stat-sources").textContent = String(sourcesCount);
-    $("stat-total-label").textContent = t("statTotalLabel");
-    $("stat-salary-label").textContent = t("statSalaryLabel");
-    $("stat-sources-label").textContent = t("statSourcesLabel");
-    $("stats-strip").hidden = false;
-  }
-
   function applyI18n(){
     document.documentElement.lang = CURRENT_LANG;
     document.title = t("docTitle");
     updateMetaDescription();
-    $("hero-lead").textContent = t("heroLead");
     $("controls-section").setAttribute("aria-label", t("controlsAria"));
     $("region-group").setAttribute("aria-label", t("regionGroupAria"));
-    $("stats-strip").setAttribute("aria-label", t("statsAria"));
     $("grid").setAttribute("aria-label", t("gridAria"));
-    $("col-role").textContent = t("colRole");
-    $("col-salary").textContent = t("colSalary");
-    $("col-posted").textContent = t("colPosted");
+    $("heading-views").textContent = t("headingViews");
+    $("heading-quick").textContent = t("headingQuick");
+    $("heading-region").textContent = t("headingRegion");
+    $("heading-narrow").textContent = t("headingNarrow");
     $("label-q").textContent = t("labelQ");
     $("q").placeholder = t("searchPlaceholder");
     $("share-label").textContent = t("shareLabel");
     $("share").setAttribute("aria-label", t("shareAria"));
+    $("fresh-chip-label").textContent = t("freshLabel");
+    $("startup-chip-label").textContent = t("startupLabel");
     $("saved-chip-label").textContent = t("savedLabel");
+    $("applied-chip-label").textContent = t("appliedLabel");
+    $("copy-shortlist-label").textContent = t("copyShortlist");
+    $("export-csv-label").textContent = t("exportCsv");
+    $("salary-modal-btn-text").textContent = t("salarySnapBtn");
+    $("salary-modal-btn").setAttribute("aria-label", t("salarySnapAria"));
+    $("salary-dialog-title").textContent = t("salarySnapTitle");
+    $("salary-dialog-sub").textContent = t("salarySnapSub");
+    $("salary-dialog-close").setAttribute("aria-label", t("salarySnapCloseAria"));
     $("filters-toggle-label").textContent = t("filtersToggle");
     $("label-category").textContent = t("labelCategory");
     $("label-source").textContent = t("labelSource");
     $("label-type").textContent = t("labelType");
     $("label-sort").textContent = t("labelSort");
     $("label-has-salary").textContent = t("hasSalaryLabel");
+    $("sidebar-reset").textContent = t("resetFilters");
     $("footer-attribution").innerHTML = t("footerAttributionHtml");
     $("footer-disclaimer").textContent = t("footerDisclaimer");
     $("lang-toggle-text").textContent = t("langToggleText");
@@ -1950,12 +1655,7 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      const map = {
-        region_all: "regionAll",
-        region_id: "regionId",
-        region_global: "regionGlobal",
-        region_us: "regionUs"
-      };
+      const map = { region_all: "regionAll", region_global: "regionGlobal", region_us: "regionUs", region_intl: "regionIntl" };
       if (map[k]) el.textContent = t(map[k]);
     });
 
@@ -1963,13 +1663,8 @@
     populateCategoryOptions();
     $("f-category").value = curCat;
 
-    const curSrc = $("f-source").value;
     $("f-source").options[0].textContent = t("allSources");
-    $("f-source").value = curSrc;
-
-    const curType = $("f-type").value;
     $("f-type").options[0].textContent = t("allTypes");
-    $("f-type").value = curType;
 
     const curSort = $("f-sort").value || "newest";
     const sortEl = $("f-sort");
@@ -1980,20 +1675,14 @@
     sortEl.value = curSort;
 
     updateMetaLine();
-    updateStatsStrip();
   }
 
   function updateMetaLine(){
-    if (!ALL.length) {
-      $("meta").textContent = t("metaLoading");
-      return;
-    }
+    if (!ALL.length) { $("meta").textContent = t("metaLoading"); return; }
     const parts = [];
-    const wib = formatWibTimestamp(META_FETCHED_AT);
-    if (wib) {
-      parts.push(`<span class="meta-item"><span class="live-dot" aria-hidden="true"></span><span>${esc(t("metaUpdated")(wib))}</span></span>`);
-    }
-    parts.push(`<span class="meta-item meta-source">${esc(t("metaSource"))}</span>`);
+    const when = formatUpdatedTimestamp(META_FETCHED_AT);
+    if (when) parts.push(`<span class="meta-item"><span class="live-dot" aria-hidden="true"></span><span>${esc(t("metaUpdated")(when))}</span></span>`);
+    parts.push(`<span class="meta-item">${esc(t("metaSource"))}</span>`);
     $("meta").innerHTML = parts.join("");
   }
 
@@ -2010,48 +1699,59 @@
   }
 
   function updateChipCounts(){
-    const counts = { all: ALL.length, id: 0, global: 0, us: 0 };
+    const counts = { all: ALL.length, global: 0, us: 0, intl: 0, fresh: 0, startup: 0 };
+    const now = Date.now();
     for (const j of ALL) {
-      if (j._region === "id") counts.id++;
-      else if (j._region === "global") counts.global++;
+      if (j._region === "global") counts.global++;
       else if (j._region === "us") counts.us++;
+      else if (j._region === "intl") counts.intl++;
+      if (j._postedTs > 0 && (now - j._postedTs) <= NEW_THRESHOLD_MS) counts.fresh++;
+      if (j.yc_batch || j.ai_lab_alumni) counts.startup++;
     }
-    $("rc-all").textContent = `(${counts.all})`;
-    $("rc-id").textContent = `(${counts.id})`;
-    $("rc-global").textContent = `(${counts.global})`;
-    $("rc-us").textContent = `(${counts.us})`;
-    const validSaved = ALL.filter((j) => SAVED_IDS.has(j.id)).length;
-    $("rc-saved").textContent = `(${validSaved})`;
+    $("rc-all").textContent = String(counts.all);
+    $("rc-global").textContent = String(counts.global);
+    $("rc-us").textContent = String(counts.us);
+    $("rc-intl").textContent = String(counts.intl);
+    $("rc-fresh").textContent = String(counts.fresh);
+    $("rc-startup").textContent = String(counts.startup);
+    $("rc-saved").textContent = String(ALL.filter((j) => SAVED_IDS.has(j.id)).length);
+    $("rc-applied").textContent = String(ALL.filter((j) => APPLIED_IDS.has(j.id)).length);
   }
 
-  function updateActiveFilterBadge(f){
+  function countActiveFilters(f){
     let active = 0;
     if (f.category) active++;
     if (f.source) active++;
     if (f.type) active++;
     if (f.hasSalary) active++;
+    if (f.fresh) active++;
+    if (f.startup) active++;
+    if (f.region !== "all") active++;
+    if (f.saved) active++;
+    if (f.applied) active++;
     if (f.sort !== "newest") active++;
-    const badge = $("active-filter-badge");
-    if (active > 0) {
-      badge.textContent = String(active);
-      badge.hidden = false;
-    } else {
-      badge.hidden = true;
-    }
+    if (f.q) active++;
+    return active;
   }
 
   function syncChipPressed(){
     document.querySelectorAll("[data-region]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(!SAVED_ONLY && btn.dataset.region === ACTIVE_REGION));
+      btn.setAttribute("aria-pressed", String(!SAVED_ONLY && !APPLIED_ONLY && btn.dataset.region === ACTIVE_REGION));
     });
+    $("f-fresh").setAttribute("aria-pressed", String(FRESH_ONLY));
+    $("f-startup").setAttribute("aria-pressed", String(STARTUP_ONLY));
     $("f-saved").setAttribute("aria-pressed", String(SAVED_ONLY));
+    $("f-applied").setAttribute("aria-pressed", String(APPLIED_ONLY));
   }
 
   function currentFilters(){
     return {
       q: $("q").value.trim().toLowerCase(),
       region: ACTIVE_REGION,
+      fresh: FRESH_ONLY,
+      startup: STARTUP_ONLY,
       saved: SAVED_ONLY,
+      applied: APPLIED_ONLY,
       category: $("f-category").value,
       source: $("f-source").value,
       type: $("f-type").value,
@@ -2062,14 +1762,21 @@
 
   function buildBookmarkSvg(saved){
     return saved
-      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
-      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+      ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+      : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+  }
+
+  function buildAppliedSvg(applied){
+    return applied
+      ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`
+      : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><polyline points="9 12 11 14 15 10"/></svg>`;
   }
 
   function renderJobCard(j){
     const isSaved = SAVED_IDS.has(j.id);
+    const isApplied = APPLIED_IDS.has(j.id);
     const salaryText = (j.salary_text || "").trim();
-    const skills = (j.skills || []).slice(0, 5);
+    const skills = (j.skills || []).slice(0, 4);
     const initials = makeInitials(j.company, j.source);
     const isNew = j._postedTs > 0 && (Date.now() - j._postedTs) <= NEW_THRESHOLD_MS;
     const company = (j.company || "").trim();
@@ -2081,13 +1788,16 @@
     if (location) subParts.push(`<span class="job-location">${esc(location)}</span>`);
 
     return `
-      <article class="job-row">
+      <article class="job-row" data-job-id="${esc(j.id)}">
         <div class="job-id">
           <div class="monogram src-${esc(j.source)}" aria-hidden="true">${esc(initials)}</div>
           <div class="job-main">
             <h2 class="job-title">${esc(j.title)}</h2>
-            ${subParts.length ? `<p class="job-sub">${subParts.join('<span class="sub-sep" aria-hidden="true">/</span>')}</p>` : ""}
+            ${subParts.length ? `<p class="job-sub">${subParts.join('<span class="sub-sep" aria-hidden="true">&middot;</span>')}</p>` : ""}
             <div class="job-labels">
+              ${j.yc_batch ? `<span class="job-label label-yc">YC ${esc(j.yc_batch)}</span>` : ""}
+              ${j.ai_lab_alumni ? `<span class="job-label label-alumni">Ex-${esc(j.ai_lab_alumni)}</span>` : ""}
+              ${isApplied ? `<span class="job-label label-applied"><span class="applied-dot" aria-hidden="true"></span>${esc(t("appliedLabel"))}</span>` : ""}
               ${isNew ? `<span class="job-label label-new"><span class="new-dot" aria-hidden="true"></span>${esc(t("newTag"))}</span>` : ""}
               <span class="job-label label-source src-${esc(j.source)}"><span class="src-dot" aria-hidden="true"></span>${esc(SOURCE_LABELS[j.source] || j.source)}</span>
               <span class="job-label">${esc(catLabel(j.category))}</span>
@@ -2096,13 +1806,20 @@
             ${skills.length ? `<div class="skills">${skills.map((s) => `<span class="skill">${esc(s)}</span>`).join("")}</div>` : ""}
           </div>
         </div>
-        <div class="job-salary${salaryText ? "" : " is-empty"}">${salaryText ? esc(salaryText) : `<span aria-hidden="true">—</span>`}</div>
-        <div class="job-posted">${esc(formatPosted(j))}</div>
-        <div class="job-actions">
-          <button type="button" class="bookmark-btn" data-save-id="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t("saveRemoveAria")(j.title) : t("saveAddAria")(j.title))}">
-            ${buildBookmarkSvg(isSaved)}
-          </button>
-          ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${esc(t("apply"))}: ${esc(j.title)}">${esc(t("apply"))}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>` : ""}
+        <div class="job-right">
+          <div class="job-right-meta">
+            ${salaryText ? `<span class="job-salary-pill">${esc(salaryText)}</span>` : ""}
+            <span class="job-posted">${esc(formatPosted(j))}</span>
+          </div>
+          <div class="job-actions">
+            <button type="button" class="icon-action-btn" data-applied-id="${esc(j.id)}" aria-pressed="${isApplied}" aria-label="${esc(isApplied ? t("appliedRemoveAria")(j.title) : t("appliedAddAria")(j.title))}">
+              ${buildAppliedSvg(isApplied)}
+            </button>
+            <button type="button" class="icon-action-btn" data-save-id="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t("saveRemoveAria")(j.title) : t("saveAddAria")(j.title))}">
+              ${buildBookmarkSvg(isSaved)}
+            </button>
+            ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${esc(t("apply"))}: ${esc(j.title)}">${esc(t("apply"))}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>` : ""}
+          </div>
         </div>
       </article>`;
   }
@@ -2110,20 +1827,31 @@
   function renderGrid(jobs, f){
     const grid = $("grid");
     const wrap = $("load-more-wrap");
-    const ledgerHead = $("ledger-head");
+    const shortlistBar = $("shortlist-bar");
+
+    if ((f.saved || f.applied) && jobs.length > 0) {
+      $("shortlist-info").textContent = f.applied ? t("shortlistAppliedInfo")(jobs.length) : t("shortlistSavedInfo")(jobs.length);
+      shortlistBar.hidden = false;
+    } else {
+      shortlistBar.hidden = true;
+    }
+
     if (!jobs.length) {
       wrap.hidden = true;
-      if (ledgerHead) ledgerHead.hidden = true;
-      const isSavedEmpty = f.saved && !f.q && !f.category && !f.source && !f.type && !f.hasSalary;
+      const isSavedEmpty = f.saved && !f.q && !f.category && !f.source && !f.type && !f.hasSalary && !f.fresh;
+      const isAppliedEmpty = f.applied && !f.q && !f.category && !f.source && !f.type && !f.hasSalary && !f.fresh;
+      const title = isAppliedEmpty ? t("emptyAppliedTitle") : (isSavedEmpty ? t("emptySavedTitle") : t("emptyFilterTitle"));
+      const desc = isAppliedEmpty ? t("emptyAppliedDesc") : (isSavedEmpty ? t("emptySavedDesc") : t("emptyFilterDesc"));
+      const iconSvg = isAppliedEmpty
+        ? '<circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/>'
+        : isSavedEmpty
+          ? '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
+          : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>';
       grid.innerHTML = `
         <div class="state-box">
-          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            ${isSavedEmpty
-              ? '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
-              : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>'}
-          </svg>
-          <h2>${esc(isSavedEmpty ? t("emptySavedTitle") : t("emptyFilterTitle"))}</h2>
-          <p>${esc(isSavedEmpty ? t("emptySavedDesc") : t("emptyFilterDesc"))}</p>
+          <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconSvg}</svg>
+          <h2>${esc(title)}</h2>
+          <p>${esc(desc)}</p>
           <button type="button" class="reset-btn" id="reset-btn">${esc(t("resetFilters"))}</button>
         </div>`;
       const resetBtn = $("reset-btn");
@@ -2132,7 +1860,6 @@
     }
 
     const slice = jobs.slice(0, CURRENT_LIMIT);
-    if (ledgerHead) ledgerHead.hidden = false;
     grid.innerHTML = slice.map(renderJobCard).join("");
 
     const remaining = jobs.length - slice.length;
@@ -2150,39 +1877,37 @@
 
     const f = currentFilters();
     $("salary-pill").classList.toggle("active", f.hasSalary);
-    updateActiveFilterBadge(f);
 
+    const activeCount = countActiveFilters(f);
+    const badge = $("active-filter-badge");
+    if (activeCount > 0) { badge.textContent = String(activeCount); badge.hidden = false; }
+    else { badge.hidden = true; }
+    $("sidebar-reset").hidden = activeCount === 0;
+
+    const nowTs = Date.now();
     let jobs = ALL.filter((j) => {
       if (f.saved && !SAVED_IDS.has(j.id)) return false;
-      if (!f.saved && f.region !== "all" && j._region !== f.region) return false;
+      if (f.applied && !APPLIED_IDS.has(j.id)) return false;
+      if (!f.saved && !f.applied && f.region !== "all" && j._region !== f.region) return false;
+      if (f.fresh && !(j._postedTs > 0 && (nowTs - j._postedTs) <= NEW_THRESHOLD_MS)) return false;
+      if (f.startup && !(j.yc_batch || j.ai_lab_alumni)) return false;
       if (f.category && j.category !== f.category) return false;
       if (f.source && j.source !== f.source) return false;
       if (f.type && (j.employment_type || "").toLowerCase() !== f.type) return false;
       if (f.hasSalary && !j._hasSalary) return false;
       if (f.q) {
-        const hay = [
-          j.title,
-          j.company,
-          j.location,
-          catLabel(j.category),
-          j.salary_text,
-          ...(j.skills || [])
-        ].join(" ").toLowerCase();
+        const hay = [j.title, j.company, j.location, catLabel(j.category), j.salary_text, ...(j.skills || [])].join(" ").toLowerCase();
         if (!f.q.split(/\s+/).every((w) => hay.includes(w))) return false;
       }
       return true;
     });
 
-    if (f.sort === "newest") {
-      jobs.sort((a, b) => b._postedTs - a._postedTs);
-    } else if (f.sort === "oldest") {
-      jobs.sort((a, b) => a._postedTs - b._postedTs);
-    } else if (f.sort === "title") {
-      jobs.sort((a, b) => a.title.localeCompare(b.title));
-    } else if (f.sort === "salary_desc") {
+    if (f.sort === "newest") jobs.sort((a, b) => b._postedTs - a._postedTs);
+    else if (f.sort === "oldest") jobs.sort((a, b) => a._postedTs - b._postedTs);
+    else if (f.sort === "title") jobs.sort((a, b) => a.title.localeCompare(b.title));
+    else if (f.sort === "salary_desc") {
       jobs.sort((a, b) => {
-        const sa = a._salaryUsd;
-        const sb = b._salaryUsd;
+        const sa = a._salaryUsd, sb = b._salaryUsd;
         if (sa === null && sb === null) return b._postedTs - a._postedTs;
         if (sa === null) return 1;
         if (sb === null) return -1;
@@ -2196,12 +1921,8 @@
     $("count").textContent = t("countResult")(jobs.length, ALL.length);
 
     const noteEl = $("salary-note");
-    if (f.sort === "salary_desc") {
-      noteEl.textContent = t("salaryNote");
-      noteEl.hidden = false;
-    } else {
-      noteEl.hidden = true;
-    }
+    if (f.sort === "salary_desc") { noteEl.textContent = t("salaryNote"); noteEl.hidden = false; }
+    else { noteEl.hidden = true; }
 
     renderGrid(jobs, f);
 
@@ -2209,7 +1930,10 @@
       const params = new URLSearchParams();
       if ($("q").value.trim()) params.set("q", $("q").value.trim());
       if (f.saved) params.set("tersimpan", "1");
+      else if (f.applied) params.set("dilamar", "1");
       else if (f.region !== "all") params.set("wilayah", f.region);
+      if (f.fresh) params.set("baru", "1");
+      if (f.startup) params.set("startup", "1");
       if (f.category) params.set("kategori", f.category);
       if (f.source) params.set("sumber", f.source);
       if (f.type) params.set("tipe", f.type);
@@ -2224,7 +1948,10 @@
   function resetFilters(){
     $("q").value = "";
     ACTIVE_REGION = "all";
+    FRESH_ONLY = false;
+    STARTUP_ONLY = false;
     SAVED_ONLY = false;
+    APPLIED_ONLY = false;
     $("f-category").value = "";
     $("f-source").value = "";
     $("f-type").value = "";
@@ -2237,11 +1964,13 @@
   function initFromUrl(){
     const p = new URLSearchParams(location.search);
     if (p.get("q")) $("q").value = p.get("q");
-    if (p.get("tersimpan") === "1") {
-      SAVED_ONLY = true;
-    } else {
+    if (p.get("baru") === "1") FRESH_ONLY = true;
+    if (p.get("startup") === "1") STARTUP_ONLY = true;
+    if (p.get("tersimpan") === "1") SAVED_ONLY = true;
+    else if (p.get("dilamar") === "1") APPLIED_ONLY = true;
+    else {
       const w = (p.get("wilayah") || "").toLowerCase();
-      if (w === "id" || w === "global" || w === "us" || w === "all") ACTIVE_REGION = w;
+      if (w === "global" || w === "us" || w === "intl" || w === "all") ACTIVE_REGION = w;
     }
     if (p.get("kategori")) $("f-category").value = p.get("kategori");
     if (p.get("sumber")) $("f-source").value = p.get("sumber");
@@ -2249,6 +1978,106 @@
     if (p.get("gaji") === "1") $("f-has-salary").checked = true;
     if (p.get("urut")) $("f-sort").value = p.get("urut");
     syncChipPressed();
+  }
+
+  function medianOf(nums){
+    if (!nums.length) return null;
+    const s = [...nums].sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  function fmtUsd(val){
+    if (val == null || !Number.isFinite(val)) return "-";
+    return "$" + Math.round(val).toLocaleString("en-US");
+  }
+
+  function openSalarySnapshot(){
+    const valid = ALL.filter((j) => j._salaryUsd != null);
+    const overallMedian = medianOf(valid.map((j) => j._salaryUsd));
+    const sourcesCount = new Set(valid.map((j) => j.source)).size;
+
+    const groupStats = (keyFn, labelFn) => {
+      const map = new Map();
+      for (const j of valid) {
+        const k = keyFn(j);
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(j._salaryUsd);
+      }
+      return [...map.entries()]
+        .map(([k, vals]) => ({ label: labelFn(k), count: vals.length, median: medianOf(vals), min: Math.min(...vals), max: Math.max(...vals) }))
+        .sort((a, b) => b.median - a.median);
+    };
+
+    const byCat = groupStats((j) => j.category, (k) => catLabel(k));
+    const bySrc = groupStats((j) => j.source, (k) => SOURCE_LABELS[k] || k);
+    const renderRows = (rows) => rows.map((r) => `
+      <tr>
+        <td>${esc(r.label)}</td>
+        <td class="snap-num">${r.count}</td>
+        <td class="snap-num">${fmtUsd(r.median)}/mo</td>
+        <td class="snap-num">${fmtUsd(r.min)} - ${fmtUsd(r.max)}</td>
+      </tr>`).join("");
+
+    $("salary-dialog-body").innerHTML = `
+      <div class="snap-kpis">
+        <div class="snap-kpi"><span class="snap-kpi-val">${valid.length}</span><span class="snap-kpi-lbl">${esc(t("snapKpiTotal"))}</span></div>
+        <div class="snap-kpi"><span class="snap-kpi-val">${fmtUsd(overallMedian)}</span><span class="snap-kpi-lbl">${esc(t("snapKpiMedian"))}</span></div>
+        <div class="snap-kpi"><span class="snap-kpi-val">${sourcesCount}</span><span class="snap-kpi-lbl">${esc(t("snapKpiSources"))}</span></div>
+      </div>
+      <div class="snap-section">
+        <h3>${esc(t("snapByCategory"))}</h3>
+        <div class="snap-table-wrap"><table class="snap-table"><thead><tr><th>${esc(t("snapColCategory"))}</th><th class="snap-num">${esc(t("snapColCount"))}</th><th class="snap-num">${esc(t("snapColMedian"))}</th><th class="snap-num">${esc(t("snapColRange"))}</th></tr></thead><tbody>${renderRows(byCat)}</tbody></table></div>
+      </div>
+      <div class="snap-section">
+        <h3>${esc(t("snapBySource"))}</h3>
+        <div class="snap-table-wrap"><table class="snap-table"><thead><tr><th>${esc(t("snapColSource"))}</th><th class="snap-num">${esc(t("snapColCount"))}</th><th class="snap-num">${esc(t("snapColMedian"))}</th><th class="snap-num">${esc(t("snapColRange"))}</th></tr></thead><tbody>${renderRows(bySrc)}</tbody></table></div>
+      </div>
+      <p class="snap-note">${esc(t("snapNote"))}</p>
+    `;
+
+    const dlg = $("salary-dialog");
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+    track("salary_snapshot_open", { valid_count: valid.length });
+  }
+
+  function csvCell(v){
+    const s = String(v == null ? "" : v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  async function copyShortlist(){
+    if (!FILTERED_CACHE.length) return;
+    const lines = FILTERED_CACHE.map((j, i) => {
+      const parts = [j.title, j.company, j.salary_text, j.location].map((x) => (x || "").trim()).filter(Boolean);
+      return `${i + 1}. ${parts.join(" | ")}${j.url ? `\n   ${j.url}` : ""}`;
+    });
+    const text = `RemoteJobRadar Shortlist (${FILTERED_CACHE.length}):\n\n${lines.join("\n\n")}`;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    showToast(t("copyShortlistToast"));
+    track("shortlist_copy", { count: FILTERED_CACHE.length });
+  }
+
+  function exportShortlistCsv(){
+    if (!FILTERED_CACHE.length) return;
+    const header = ["Title", "Company", "Source", "Category", "Location", "Employment Type", "Salary", "Posted", "Status", "URL"];
+    const rows = FILTERED_CACHE.map((j) => {
+      const status = [SAVED_IDS.has(j.id) ? "Saved" : "", APPLIED_IDS.has(j.id) ? "Applied" : ""].filter(Boolean).join("+");
+      return [j.title, j.company, j.source, j.category, j.location, j.employment_type, j.salary_text, j.posted, status, j.url].map(csvCell).join(",");
+    });
+    const blob = new Blob([[header.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "remotejobradar-shortlist.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    track("shortlist_csv", { count: FILTERED_CACHE.length });
   }
 
   async function load(){
@@ -2272,21 +2101,16 @@
       populateCategoryOptions();
       populateTypeOptions();
       updateMetaLine();
-      updateStatsStrip();
+      updateMetaDescription();
       updateChipCounts();
       initFromUrl();
       applyFilters(false);
     } catch (err) {
       $("meta").textContent = t("metaError");
-      $("grid").innerHTML = `
-        <div class="state-box">
-          <h2>${esc(t("errorTitle"))}</h2>
-          <p>${esc(t("errorDesc")(err.message))}</p>
-        </div>`;
+      $("grid").innerHTML = `<div class="state-box"><h2>${esc(t("errorTitle"))}</h2><p>${esc(t("errorDesc")(err.message))}</p></div>`;
     }
   }
 
-  // Event listeners
   ["q", "f-category", "f-source", "f-type", "f-sort", "f-has-salary"].forEach((id) => {
     $(id).addEventListener("input", () => applyFilters());
     $(id).addEventListener("change", () => applyFilters());
@@ -2296,25 +2120,19 @@
     clearTimeout(searchTrackTimer);
     searchTrackTimer = setTimeout(() => {
       const qLen = $("q").value.trim().length;
-      if (qLen > 0) {
-        track("search_query", { q_len: qLen, results: LAST_SHOWN_COUNT, region: ACTIVE_REGION });
-      }
+      if (qLen > 0) track("search_query", { q_len: qLen, results: LAST_SHOWN_COUNT, region: ACTIVE_REGION });
     }, 900);
   });
 
-  $("f-has-salary").addEventListener("change", (ev) => {
-    track("salary_filter", { enabled: ev.target.checked });
-  });
-
-  $("f-sort").addEventListener("change", (ev) => {
-    track("sort_change", { sort: ev.target.value });
-  });
+  $("f-has-salary").addEventListener("change", (ev) => track("salary_filter", { enabled: ev.target.checked }));
+  $("f-sort").addEventListener("change", (ev) => track("sort_change", { sort: ev.target.value }));
 
   $("filters-toggle").addEventListener("click", () => {
-    const panel = $("filters-panel");
-    const isCollapsed = panel.classList.toggle("mobile-collapsed");
+    const isCollapsed = $("filters-panel").classList.toggle("mobile-collapsed");
     $("filters-toggle").setAttribute("aria-expanded", String(!isCollapsed));
   });
+
+  $("sidebar-reset").addEventListener("click", resetFilters);
 
   $("load-more-btn").addEventListener("click", () => {
     CURRENT_LIMIT += PAGE_SIZE;
@@ -2325,6 +2143,7 @@
   document.querySelectorAll("[data-region]").forEach((btn) => {
     btn.addEventListener("click", () => {
       SAVED_ONLY = false;
+      APPLIED_ONLY = false;
       ACTIVE_REGION = btn.dataset.region;
       syncChipPressed();
       applyFilters();
@@ -2332,56 +2151,114 @@
     });
   });
 
+  $("f-fresh").addEventListener("click", () => {
+    FRESH_ONLY = !FRESH_ONLY;
+    syncChipPressed();
+    applyFilters();
+    track("fresh_filter", { enabled: FRESH_ONLY });
+  });
+
+  $("f-startup").addEventListener("click", () => {
+    STARTUP_ONLY = !STARTUP_ONLY;
+    syncChipPressed();
+    applyFilters();
+    track("startup_filter", { enabled: STARTUP_ONLY });
+  });
+
   $("f-saved").addEventListener("click", () => {
     SAVED_ONLY = !SAVED_ONLY;
+    if (SAVED_ONLY) APPLIED_ONLY = false;
     syncChipPressed();
     applyFilters();
     track("saved_filter", { enabled: SAVED_ONLY });
   });
 
+  $("f-applied").addEventListener("click", () => {
+    APPLIED_ONLY = !APPLIED_ONLY;
+    if (APPLIED_ONLY) SAVED_ONLY = false;
+    syncChipPressed();
+    applyFilters();
+    track("applied_filter", { enabled: APPLIED_ONLY });
+  });
+
+  $("copy-shortlist").addEventListener("click", copyShortlist);
+  $("export-csv").addEventListener("click", exportShortlistCsv);
+  $("salary-modal-btn").addEventListener("click", openSalarySnapshot);
+  $("salary-dialog-close").addEventListener("click", () => $("salary-dialog").close());
+  $("salary-dialog").addEventListener("click", (ev) => { if (ev.target === $("salary-dialog")) $("salary-dialog").close(); });
+
   $("grid").addEventListener("click", (ev) => {
     const applyLink = ev.target.closest("[data-apply-id]");
     if (applyLink) {
-      const applyJob = ALL.find((j) => j.id === applyLink.getAttribute("data-apply-id"));
+      const id = applyLink.getAttribute("data-apply-id");
+      const applyJob = ALL.find((j) => j.id === id);
       if (applyJob) {
-        track("apply_click", {
-          source: applyJob.source,
-          category: applyJob.category,
-          region: applyJob._region,
-          has_salary: applyJob._hasSalary
-        });
+        if (!APPLIED_IDS.has(id)) {
+          APPLIED_IDS.add(id);
+          persistIdSet(APPLIED_KEY, APPLIED_IDS);
+          updateChipCounts();
+          const row = applyLink.closest(".job-row");
+          const appliedBtn = row ? row.querySelector("[data-applied-id]") : null;
+          if (appliedBtn) {
+            appliedBtn.setAttribute("aria-pressed", "true");
+            appliedBtn.innerHTML = buildAppliedSvg(true);
+            appliedBtn.setAttribute("aria-label", t("appliedRemoveAria")(applyJob.title));
+          }
+          const labels = row ? row.querySelector(".job-labels") : null;
+          if (labels && !labels.querySelector(".label-applied")) {
+            labels.insertAdjacentHTML("afterbegin", `<span class="job-label label-applied"><span class="applied-dot" aria-hidden="true"></span>${esc(t("appliedLabel"))}</span>`);
+          }
+          showToast(t("appliedAddedToast"));
+        }
+        track("apply_click", { source: applyJob.source, category: applyJob.category, region: applyJob._region, has_salary: applyJob._hasSalary });
       }
       return;
     }
+
+    const appliedToggle = ev.target.closest("[data-applied-id]");
+    if (appliedToggle) {
+      const id = appliedToggle.getAttribute("data-applied-id");
+      const job = ALL.find((j) => j.id === id);
+      const wasApplied = APPLIED_IDS.has(id);
+      if (wasApplied) { APPLIED_IDS.delete(id); showToast(t("appliedRemovedToast")); }
+      else { APPLIED_IDS.add(id); showToast(t("appliedAddedToast")); }
+      persistIdSet(APPLIED_KEY, APPLIED_IDS);
+      updateChipCounts();
+      track("applied_toggle", { action: wasApplied ? "remove" : "add", source: job ? job.source : "", category: job ? job.category : "" });
+      if (APPLIED_ONLY) applyFilters(true, false);
+      else {
+        const nowApplied = !wasApplied;
+        appliedToggle.setAttribute("aria-pressed", String(nowApplied));
+        appliedToggle.innerHTML = buildAppliedSvg(nowApplied);
+        if (job) appliedToggle.setAttribute("aria-label", nowApplied ? t("appliedRemoveAria")(job.title) : t("appliedAddAria")(job.title));
+        const row = appliedToggle.closest(".job-row");
+        const labels = row ? row.querySelector(".job-labels") : null;
+        if (labels) {
+          const existing = labels.querySelector(".label-applied");
+          if (nowApplied && !existing) labels.insertAdjacentHTML("afterbegin", `<span class="job-label label-applied"><span class="applied-dot" aria-hidden="true"></span>${esc(t("appliedLabel"))}</span>`);
+          else if (!nowApplied && existing) existing.remove();
+        }
+      }
+      return;
+    }
+
     const btn = ev.target.closest("[data-save-id]");
     if (!btn) return;
     const id = btn.getAttribute("data-save-id");
     const job = ALL.find((j) => j.id === id);
     const wasSaved = SAVED_IDS.has(id);
-    if (wasSaved) {
-      SAVED_IDS.delete(id);
-      showToast(t("savedRemovedToast"));
-    } else {
-      SAVED_IDS.add(id);
-      showToast(t("savedAddedToast"));
-    }
-    track("bookmark_toggle", {
-      action: wasSaved ? "remove" : "save",
-      source: job ? job.source : "",
-      category: job ? job.category : ""
-    });
-    persistSavedIds();
+    if (wasSaved) { SAVED_IDS.delete(id); showToast(t("savedRemovedToast")); }
+    else { SAVED_IDS.add(id); showToast(t("savedAddedToast")); }
+    track("bookmark_toggle", { action: wasSaved ? "remove" : "save", source: job ? job.source : "", category: job ? job.category : "" });
+    persistIdSet(SAVED_KEY, SAVED_IDS);
     updateChipCounts();
 
-    if (SAVED_ONLY) {
-      applyFilters(true, false);
-    } else {
+    if (SAVED_ONLY) applyFilters(true, false);
+    else {
       const nowSaved = !wasSaved;
       btn.setAttribute("aria-pressed", String(nowSaved));
       btn.innerHTML = buildBookmarkSvg(nowSaved);
-      if (job) {
-        btn.setAttribute("aria-label", nowSaved ? t("saveRemoveAria")(job.title) : t("saveAddAria")(job.title));
-      }
+      if (job) btn.setAttribute("aria-label", nowSaved ? t("saveRemoveAria")(job.title) : t("saveAddAria")(job.title));
     }
   });
 
@@ -2395,30 +2272,18 @@
 
   $("share").addEventListener("click", async () => {
     applyFilters(true, false);
-    track("share_click", {
-      lang: CURRENT_LANG,
-      region: ACTIVE_REGION,
-      has_query: Boolean($("q").value.trim())
-    });
+    track("share_click", { lang: CURRENT_LANG, region: ACTIVE_REGION, has_query: Boolean($("q").value.trim()) });
     const url = location.href;
     try {
-      if (navigator.share) {
-        await navigator.share({ title: t("docTitle"), url });
-        return;
-      }
+      if (navigator.share) { await navigator.share({ title: t("docTitle"), url }); return; }
       await navigator.clipboard.writeText(url);
     } catch (e) {
       if (e && e.name === "AbortError") return;
       try {
         const tmp = document.createElement("input");
-        tmp.value = url;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        document.body.removeChild(tmp);
-      } catch (e2) {
-        return;
-      }
+        tmp.value = url; document.body.appendChild(tmp); tmp.select();
+        document.execCommand("copy"); document.body.removeChild(tmp);
+      } catch (e2) { return; }
     }
     showToast(t("shareToast"));
   });

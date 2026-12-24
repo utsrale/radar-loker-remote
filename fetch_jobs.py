@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
-"""Prefetch loker remote dari Mindcase APIs -> data/jobs.json.
+"""Prefetch global remote jobs dari Mindcase APIs -> data/jobs.json + feed.xml.
 
-Memakai helper custom.mindcase (API key tetap di Secure Vault, tidak pernah
-ditulis di sini). Dataset hasil prefetch inilah yang dibaca situs statis,
-jadi API key tidak pernah terekspos ke browser publik.
+Sumber loker (5 sumber):
+  - indeed/jobs      (US, CA, DE, remote=remote)
+  - linkedin/jobs    (US, EU, workplaceType=remote, disaring ulang)
+  - upwork/jobs      (Global freelance)
+  - greenhouse/jobs  (Direct startup boards, locations=Remote)
+  - glassdoor/jobs   (Global Remote, 7 hari terakhir)
 
-Biaya maksimum sekali jalan (bila semua kuota penuh):
-  Indeed   8 kategori x 2 negara x 25 job x $0.00005 = $0.020
-  LinkedIn 8 kategori x (20 job x $0.001 + $0.001)   = $0.168
-  Upwork   8 kategori x 10 job x $0.003              = $0.240
-  Total maksimum                                     ~ $0.43  (< $0.50)
+Pengayaan sinyal startup gratis ($0 per record):
+  - ycombinator/founders-dataset (badge YC Batch)
+  - startups/ai-lab-alumni       (badge Ex-OpenAI / Ex-Anthropic Founder)
+
+Biaya maksimum sekali jalan (bila semua kuota penuh, 10 kategori):
+  Indeed     10 x 3 negara (US, CA, DE) x 25 x $0.00005 = $0.038
+  LinkedIn   10 x (US 12 + EU 8) x $0.001 + $0.020 flat = $0.220
+  Upwork     10 x 8 x $0.003                            = $0.240
+  Greenhouse 10 boards x 8 x $0.0025                    = $0.200
+  Glassdoor  10 x 8 x $0.0025                           = $0.200
+  YC + AI Lab Alumni ($0 dataset)                       = $0.000
+  Total maksimum                                        ~ $0.90 (aktual biasanya lebih rendah)
 
 Autentikasi: MINDCASE_API_KEY (mis. GitHub Actions secret), atau fallback ke
 helper lokal custom.mindcase. API key tidak pernah ditulis di repo.
 
-Usage: python3 fetch_jobs.py
+Usage:
+  python3 fetch_jobs.py            # fetch Mindcase -> data/jobs.json + feed.xml
+  python3 fetch_jobs.py --rss-only # generate feed.xml dari data/jobs.json yang ada
 """
 import hashlib
 import json
@@ -25,17 +37,23 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from email.utils import format_datetime
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 API_BASE = "https://api.mindcase.co"
 HELPER = Path.home() / "workspace/custom-connectors/custom.mindcase/bin/mindcase_api.py"
 OUT = Path(__file__).resolve().parent / "data" / "jobs.json"
+FEED_OUT = Path(__file__).resolve().parent / "feed.xml"
+SITE_URL = "https://getremotejobradar.vercel.app"
 
 CATEGORIES = [
     ("data-analyst", "data analyst"),
     ("web-developer", "web developer"),
+    ("ai-engineer", "ai engineer"),
+    ("product-manager", "product manager"),
     ("designer", "graphic designer"),
     ("customer-support", "customer support"),
     ("virtual-assistant", "virtual assistant"),
@@ -44,13 +62,27 @@ CATEGORIES = [
     ("video-editor", "video editor"),
 ]
 
-# Harga per record terverifikasi dari skema API 2026-12-23.
-PRICE = {"indeed": 0.00005, "linkedin": 0.001, "upwork": 0.003}
+# Harga per record terverifikasi dari skema API 2026-12-23 / 2026-12-25.
+PRICE = {
+    "indeed": 0.00005,
+    "linkedin": 0.001,
+    "upwork": 0.003,
+    "greenhouse": 0.0025,
+    "glassdoor": 0.0025,
+}
 LINKEDIN_FLAT = 0.001  # biaya flat per run LinkedIn
 
 INDEED_PER_QUERY = 25
-LINKEDIN_PER_QUERY = 20
-UPWORK_PER_QUERY = 10
+LINKEDIN_US_PER_QUERY = 12
+LINKEDIN_EU_PER_QUERY = 8
+UPWORK_PER_QUERY = 8
+GLASSDOOR_PER_QUERY = 8
+GREENHOUSE_PER_BOARD = 8
+
+GREENHOUSE_BOARDS = [
+    "gitlab", "vercel", "figma", "stripe", "anthropic",
+    "cloudflare", "datadog", "hubspot", "webflow", "zapier",
+]
 
 
 def _http_json(url, api_key, payload=None, timeout=90):
@@ -72,7 +104,7 @@ def _http_json(url, api_key, payload=None, timeout=90):
         return resp.status, json.loads(raw) if raw else {}
 
 
-def _run_api_direct(agent, params, api_key):
+def _run_api_direct(agent, params, api_key, fetch_all=False):
     """Panggil Mindcase REST API langsung via MINDCASE_API_KEY."""
     url = f"{API_BASE}/v1/data/{agent}/run?wait=true"
     try:
@@ -99,14 +131,24 @@ def _run_api_direct(agent, params, api_key):
 
     if isinstance(body, dict) and body.get("status") in ("failed", "cancelled", "rejected_balance"):
         return [], extract_cost(body), f"job {body.get('status')}: {body.get('error') or ''}"
+
+    if fetch_all and isinstance(body, dict) and body.get("truncated") and body.get("job_id"):
+        dl_url = f"{API_BASE}/v1/jobs/{body['job_id']}/download?format=json"
+        try:
+            _dstatus, full_rows = _http_json(dl_url, api_key, payload=None, timeout=90)
+            if isinstance(full_rows, list):
+                return [r for r in full_rows if isinstance(r, dict)], extract_cost(body), None
+        except Exception:
+            pass
+
     return extract_rows(body), extract_cost(body), None
 
 
-def run_api(agent, params):
+def run_api(agent, params, fetch_all=False):
     """Panggil Mindcase via MINDCASE_API_KEY atau fallback helper lokal."""
     api_key = os.environ.get("MINDCASE_API_KEY", "").strip()
     if api_key:
-        return _run_api_direct(agent, params, api_key)
+        return _run_api_direct(agent, params, api_key, fetch_all=fetch_all)
     if not HELPER.exists():
         return [], None, f"MINDCASE_API_KEY belum diset dan helper tidak ditemukan: {HELPER}"
     proc = subprocess.run(
@@ -202,14 +244,85 @@ def salary_text(row):
         return text
     lo, hi = row.get("salaryMin"), row.get("salaryMax")
     cur = clean(row.get("salaryCurrency")) or "USD"
+    period = clean(row.get("salaryPeriod")).lower()
+    suffix = f" / {period}" if period else ""
     if lo and hi:
-        return f"{cur} {lo:,}–{hi:,}".replace(",", ".")
+        return f"{cur} {lo:,}-{hi:,}{suffix}"
     if lo or hi:
-        return f"{cur} {(lo or hi):,}".replace(",", ".")
+        return f"{cur} {(lo or hi):,}{suffix}"
     budget = row.get("fixedBudget")
     if budget:
-        return f"Budget tetap USD {budget:,}".replace(",", ".")
+        return f"Fixed USD {budget:,}"
     return ""
+
+
+COMPANY_SUFFIX_RE = re.compile(
+    r"\b(inc|incorporated|llc|ltd|limited|corp|corporation|co|company|technologies|technology|tech|labs|lab|group|pte)\b\.?",
+    re.I,
+)
+
+
+def norm_company(name):
+    if not name:
+        return ""
+    s = COMPANY_SUFFIX_RE.sub("", str(name).lower())
+    s = re.sub(r"[^a-z0-9]+", "", s)
+    return s.strip()
+
+
+def infer_category(title, department=""):
+    hay = f"{title} {department}".lower()
+    rules = [
+        ("ai-engineer", ("ai ", " ai", "machine learning", "ml ", "llm", "genai", "deep learning", "nlp", "research scientist", "applied scientist")),
+        ("data-analyst", ("data analyst", "analytics", "business intelligence", "data scientist", "data engineer", "bi ")),
+        ("product-manager", ("product manager", "product owner", "product lead", "product management")),
+        ("designer", ("designer", "ux", "ui ", "product design", "brand design", "graphic design", "illustrator")),
+        ("customer-support", ("support", "customer success", "helpdesk", "technical account", "client service")),
+        ("virtual-assistant", ("virtual assistant", "executive assistant", "admin assistant", "operations coordinator")),
+        ("content-writer", ("writer", "copywriter", "editor", "content ", "technical writing", "documentation")),
+        ("digital-marketing", ("marketing", "seo", "growth", "paid social", "demand gen", "social media", "communications")),
+        ("video-editor", ("video", "motion", "multimedia", "animator")),
+    ]
+    for cat, kws in rules:
+        if any(kw in hay for kw in kws):
+            return cat
+    return "web-developer"
+
+
+def load_startup_signals():
+    """Muat sinyal startup gratis ($0): YC Founders & OpenAI/Anthropic Alumni."""
+    yc_map, alumni_map = {}, {}
+    try:
+        rows, _cost, err = run_api("ycombinator/founders-dataset", {}, fetch_all=True)
+        if not err:
+            for r in rows:
+                key = norm_company(r.get("currentCompany"))
+                if len(key) >= 3 and key not in yc_map:
+                    batch = clean(r.get("companyBatch"))
+                    url = clean(r.get("ycUrl") or r.get("companyWebsite"))
+                    if batch:
+                        yc_map[key] = {"batch": batch, "url": url}
+            print(f"  signal/yc: {len(yc_map)} perusahaan dimuat ($0)", flush=True)
+        else:
+            print(f"  ! signal/yc dilewati: {err}", flush=True)
+    except Exception as exc:
+        print(f"  ! signal/yc error: {exc}", flush=True)
+
+    try:
+        rows, _cost, err = run_api("startups/ai-lab-alumni", {"doingNow": ["founded a company"]}, fetch_all=True)
+        if not err:
+            for r in rows:
+                key = norm_company(r.get("foundedCompany") or r.get("currentCompany"))
+                lab = clean(r.get("lab"))
+                if len(key) >= 3 and lab and key not in alumni_map:
+                    alumni_map[key] = {"lab": lab, "founder": clean(r.get("name"))}
+            print(f"  signal/ai-lab-alumni: {len(alumni_map)} perusahaan dimuat ($0)", flush=True)
+        else:
+            print(f"  ! signal/ai-lab-alumni dilewati: {err}", flush=True)
+    except Exception as exc:
+        print(f"  ! signal/ai-lab-alumni error: {exc}", flush=True)
+
+    return yc_map, alumni_map
 
 
 def location_text(row, fallback=""):
@@ -237,11 +350,20 @@ def normalize(row, source, category):
     if source == "upwork":
         location = location_text(row, "Remote (Upwork)")
         remote_type = "remote"
-        employment = {"HOURLY": "Per jam", "FIXED": "Budget tetap"}.get(
+        employment = {"HOURLY": "Hourly", "FIXED": "Fixed price"}.get(
             clean(row.get("jobType")), clean(row.get("jobType")))
     elif source == "linkedin":
         location = location_text(row)
         remote_type = clean(row.get("workplaceType")).lower()
+        employment = clean(row.get("employmentType"))
+    elif source == "greenhouse":
+        location = clean(row.get("location")) or "Remote"
+        remote_type = "remote" if (row.get("remoteAllowed") or "remote" in location.lower()) else "other"
+        employment = clean(row.get("department"))
+        category = category or infer_category(title, employment)
+    elif source == "glassdoor":
+        location = clean(row.get("location")) or location_text(row, "Remote")
+        remote_type = "remote"
         employment = clean(row.get("employmentType"))
     else:  # indeed
         location = location_text(row)
@@ -282,33 +404,118 @@ def is_remoteish(row):
 def build_queries():
     """Daftar (label, agent, params, source, category, saring_remote)."""
     queries = []
+    # Greenhouse: direct startup boards (batch tunggal)
+    queries.append(("greenhouse/remote", "greenhouse/jobs", {
+        "boards": GREENHOUSE_BOARDS,
+        "locations": ["Remote"],
+        "maxJobsPerBoard": GREENHOUSE_PER_BOARD,
+    }, "greenhouse", "", False))
+
     for category, query in CATEGORIES:
-        # Indeed ID: param remote membuat hasil kosong (terverifikasi
-        # 2026-12-23), jadi pakai keyword "... remote" + saring sendiri.
-        queries.append((f"indeed/ID/{category}", "indeed/jobs", {
-            "keyword": f"{query} remote", "country": "ID",
-            "sort": "date", "maxItems": INDEED_PER_QUERY,
-        }, "indeed", category, True))
-        # Indeed US: filter remote bekerja. Lokasi/eligibility ditampilkan
-        # apa adanya, tanpa klaim bisa dilamar dari Indonesia.
-        queries.append((f"indeed/US/{category}", "indeed/jobs", {
-            "keyword": query, "country": "US", "remote": "remote",
-            "sort": "date", "maxItems": INDEED_PER_QUERY,
-        }, "indeed", category, False))
-        # LinkedIn: tanpa locations hasil kosong (terverifikasi 2026-12-23);
-        # filter remote masih meloloskan hybrid, disaring ulang di bawah.
-        queries.append((f"linkedin/{category}", "linkedin/jobs", {
-            "jobTitles": query, "locations": "Indonesia",
-            "workplaceType": ["remote"], "maxResults": LINKEDIN_PER_QUERY,
+        # Indeed global: US, Canada, Germany (UK kurang stabil di upstream Mindcase).
+        for country in ("US", "CA", "DE"):
+            queries.append((f"indeed/{country}/{category}", "indeed/jobs", {
+                "keyword": query, "country": country, "remote": "remote",
+                "sort": "date", "maxItems": INDEED_PER_QUERY,
+            }, "indeed", category, False))
+        # LinkedIn global: United States & European Union; filter remote masih
+        # meloloskan hybrid, jadi disaring ulang di add_rows().
+        queries.append((f"linkedin/US/{category}", "linkedin/jobs", {
+            "jobTitles": query, "locations": "United States",
+            "workplaceType": ["remote"], "maxResults": LINKEDIN_US_PER_QUERY,
         }, "linkedin", category, False))
-        # Upwork: freelance, pada dasarnya remote.
+        queries.append((f"linkedin/EU/{category}", "linkedin/jobs", {
+            "jobTitles": query, "locations": "European Union",
+            "workplaceType": ["remote"], "maxResults": LINKEDIN_EU_PER_QUERY,
+        }, "linkedin", category, False))
+        # Glassdoor global: Remote, 7 hari terakhir
+        queries.append((f"glassdoor/{category}", "glassdoor/jobs", {
+            "query": query, "location": "Remote",
+            "postedWithinDays": "7", "maxResults": GLASSDOOR_PER_QUERY,
+        }, "glassdoor", category, False))
+        # Upwork: global freelance, pada dasarnya remote.
         queries.append((f"upwork/{category}", "upwork/jobs", {
             "inputs": query, "limit": UPWORK_PER_QUERY, "sortBy": "newest",
         }, "upwork", category, False))
     return queries
 
 
+def _parse_posted_dt(raw):
+    text = clean(raw)
+    if not text:
+        return None
+    for fmt in ("%Y-%m-%d", "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ"):
+        try:
+            dt = datetime.strptime(text, fmt)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def write_rss(jobs, fetched_at_iso=None, limit=60):
+    """Tulis RSS 2.0 statis (feed.xml) berisi loker terbaru."""
+    now_dt = _parse_posted_dt(fetched_at_iso) or datetime.now(timezone.utc)
+    sorted_jobs = sorted(
+        jobs,
+        key=lambda j: _parse_posted_dt(j.get("posted")) or datetime(1970, 1, 1, tzinfo=timezone.utc),
+        reverse=True,
+    )[:limit]
+
+    items = []
+    for j in sorted_jobs:
+        title = j.get("title") or "Remote job"
+        url = j.get("url") or f"{SITE_URL}/"
+        guid = j.get("id") or url
+        company = clean(j.get("company"))
+        location = clean(j.get("location"))
+        salary = clean(j.get("salary_text"))
+        source = clean(j.get("source")).title()
+        category = clean(j.get("category"))
+        parts = [p for p in (company, location, source, salary) if p]
+        desc = " | ".join(parts)
+        pub_dt = _parse_posted_dt(j.get("posted")) or now_dt
+        items.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(title)}</title>\n"
+            f"      <link>{xml_escape(url)}</link>\n"
+            f"      <guid isPermaLink=\"false\">{xml_escape(guid)}</guid>\n"
+            f"      <pubDate>{format_datetime(pub_dt)}</pubDate>\n"
+            f"      <category>{xml_escape(category)}</category>\n"
+            f"      <description>{xml_escape(desc)}</description>\n"
+            "    </item>"
+        )
+
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>RemoteJobRadar: Latest Remote Jobs</title>\n"
+        f"    <link>{SITE_URL}/</link>\n"
+        "    <description>Latest remote jobs from Indeed, LinkedIn, and Upwork, refreshed daily.</description>\n"
+        "    <language>en</language>\n"
+        f"    <lastBuildDate>{format_datetime(now_dt)}</lastBuildDate>\n"
+        f'    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+    FEED_OUT.write_text(rss, encoding="utf-8")
+    print(f"RSS {len(sorted_jobs)} item -> {FEED_OUT}")
+
+
 def main():
+    if "--rss-only" in sys.argv[1:]:
+        if not OUT.exists():
+            print(f"Data tidak ditemukan: {OUT}")
+            return 1
+        data = json.loads(OUT.read_text(encoding="utf-8"))
+        write_rss(data.get("jobs", []), (data.get("meta") or {}).get("fetched_at"))
+        return 0
+
     jobs, seen, stats, errors = [], set(), {}, []
     est_cost, actual_costs = 0.0, []
 
@@ -348,6 +555,20 @@ def main():
         stats[label] = {"rows": len(rows), "kept": n}
         print(f"  {label}: {len(rows)} baris, {n} disimpan", flush=True)
 
+    yc_map, alumni_map = load_startup_signals()
+    yc_hits = 0
+    alumni_hits = 0
+    for job in jobs:
+        key = norm_company(job.get("company"))
+        if key and key in yc_map:
+            job["yc_batch"] = yc_map[key]["batch"]
+            if yc_map[key].get("url"):
+                job["yc_url"] = yc_map[key]["url"]
+            yc_hits += 1
+        if key and key in alumni_map:
+            job["ai_lab_alumni"] = alumni_map[key]["lab"]
+            alumni_hits += 1
+
     per_source = {}
     for job in jobs:
         per_source[job["source"]] = per_source.get(job["source"], 0) + 1
@@ -355,9 +576,11 @@ def main():
     payload = {
         "meta": {
             "fetched_at": datetime.now(timezone.utc).isoformat(),
-            "source": "Mindcase APIs (indeed/jobs, linkedin/jobs, upwork/jobs)",
+            "source": "Mindcase APIs (indeed/jobs, linkedin/jobs, upwork/jobs, greenhouse/jobs, glassdoor/jobs, ycombinator/founders-dataset, startups/ai-lab-alumni)",
             "total": len(jobs),
             "per_source": per_source,
+            "yc_matches": yc_hits,
+            "ai_lab_alumni_matches": alumni_hits,
             "estimated_cost_usd": round(est_cost, 4),
             "actual_cost_usd": round(sum(actual_costs), 4) if actual_costs else None,
             "queries": stats,
@@ -367,6 +590,7 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_rss(jobs, payload["meta"]["fetched_at"])
     print(f"\nTotal {len(jobs)} loker unik -> {OUT}")
     print(f"Per sumber: {per_source}")
     print(f"Estimasi biaya fetch: ${est_cost:.4f}"

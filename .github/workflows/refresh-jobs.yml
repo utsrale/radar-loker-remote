@@ -35,14 +35,14 @@ jobs:
           fi
           python fetch_jobs.py
 
-      - name: Commit and push updated data/jobs.json
+      - name: Commit and push updated data/jobs.json and feed.xml
         run: |
-          if git diff --quiet data/jobs.json; then
-            echo "Tidak ada perubahan pada data/jobs.json."
+          if git diff --quiet data/jobs.json feed.xml; then
+            echo "Tidak ada perubahan pada data/jobs.json atau feed.xml."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json
+          git add data/jobs.json feed.xml
           git commit -m "chore(data): refresh remote jobs"
           git push
