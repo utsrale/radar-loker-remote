@@ -1177,7 +1177,7 @@
     <div class="side-group" role="group" aria-label="Views" id="views-group">
       <p class="side-heading" id="heading-views">Views</p>
       <button type="button" class="side-item" data-region="all" aria-pressed="true">
-        <span class="side-item-label" data-i18n="region_all">All remote jobs</span>
+        <span class="side-item-label" data-i18n="region_all">All jobs</span>
         <span class="side-count" id="rc-all">0</span>
       </button>
       <button type="button" class="side-item" id="f-saved" aria-pressed="false">
@@ -1562,7 +1562,7 @@
       shareLabel: "Share",
       shareAria: "Copy link to current search",
       shareToast: "Search link copied.",
-      regionAll: "All remote jobs",
+      regionAll: "All jobs",
       regionGlobal: "Worldwide / Upwork",
       regionUs: "United States",
       regionIntl: "Europe & Canada",
@@ -1754,6 +1754,20 @@
     if (elig === "worldwide") return t("idBadgeWorldwide");
     if (elig === "apac") return t("idBadgeApac");
     return "";
+  }
+
+  function formatLocation(raw){
+    let loc = String(raw || "").trim();
+    if (!loc) return "";
+    if (/^(?:remote(?:\s*\(upwork\))?|home\s+office|work\s+from\s+home|wfh)$/i.test(loc)) return "";
+    loc = loc
+      .replace(/^(?:remote|home\s+office|work\s+from\s+home|wfh)\s*[,/\-|:]\s*/i, "")
+      .replace(/\s*[,/\-|:]\s*(?:remote|home\s+office|work\s+from\s+home|wfh)$/i, "")
+      .replace(/\s*\((?:remote|upwork|wfh)\)/ig, "")
+      .replace(/^[\s,/\-|:]+|[\s,/\-|:]+$/g, "")
+      .trim();
+    if (!loc || /^(?:remote|home\s+office|work\s+from\s+home|wfh)$/i.test(loc)) return "";
+    return loc;
   }
 
   function classifyRegion(job){
@@ -2040,7 +2054,7 @@
     const initials = makeInitials(j.company, j.source);
     const isNew = j._postedTs > 0 && (Date.now() - j._postedTs) <= NEW_THRESHOLD_MS;
     const company = (j.company || "").trim();
-    const location = (j.location || "").trim();
+    const location = formatLocation(j.location);
     const type = (j.employment_type || "").trim();
 
     const subParts = [];
@@ -2444,7 +2458,7 @@
   async function copyShortlist(){
     if (!FILTERED_CACHE.length) return;
     const lines = FILTERED_CACHE.map((j, i) => {
-      const parts = [j.title, j.company, j.salary_text, j.location].map((x) => (x || "").trim()).filter(Boolean);
+      const parts = [j.title, j.company, j.salary_text, formatLocation(j.location)].map((x) => (x || "").trim()).filter(Boolean);
       return `${i + 1}. ${parts.join(" | ")}${j.url ? `\n   ${j.url}` : ""}`;
     });
     const text = `RemoteJobRadar Shortlist (${FILTERED_CACHE.length}):\n\n${lines.join("\n\n")}`;
