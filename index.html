@@ -20,63 +20,83 @@
 <meta name="twitter:description" content="Latest global remote jobs from 5 sources (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) with YC &amp; AI-lab startup badges. No login required.">
 <meta name="twitter:image" content="https://remotejobradar.me/og-image.png">
 <meta name="twitter:image:alt" content="RemoteJobRadar: latest global remote jobs from Indeed, LinkedIn, Upwork, Greenhouse and Glassdoor">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0068ff">
 <link rel="alternate" type="application/rss+xml" title="RemoteJobRadar RSS Feed" href="https://remotejobradar.me/feed.xml">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23FFFFFF'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23000000'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230068ff'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='4.8' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffffff'/%3E%3Ccircle cx='22.6' cy='11.6' r='2' fill='%2303ca77'/%3E%3C/svg%3E">
 <style>
   :root {
-    --black: #000000;
-    --white: #FFFFFF;
-    --blue: #0000FF;
-    --sunken: #F0F0F0;
-    --sunken-hover: #E8E8E8;
-    --green: #008000;
-    --orange: #FFA500;
-    --red: #FF0000;
-    --disabled-border: #CCCCCC;
-    --disabled-bg: #F5F5F5;
-    --headline: "Archivo Black", Impact, "Arial Black", sans-serif;
-    --body: "Work Sans", system-ui, -apple-system, sans-serif;
-    --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --container: 72rem;
+    --blue-25: #f2f7ff;
+    --blue-50: #e6f0ff;
+    --blue-100: #cce1ff;
+    --blue-200: #99c3ff;
+    --blue-500: #0068ff;
+    --blue-600: #0053cc;
+    --blue-700: #003e99;
+
+    --green-50: #e6faf1;
+    --green-100: #cdf4e4;
+    --green-200: #9aeac9;
+    --green-500: #03ca77;
+    --green-600: #02a25f;
+    --green-700: #027947;
+    --green-800: #015130;
+
+    --red-50: #fce8ec;
+    --red-200: #f4a2b1;
+    --red-500: #e31748;
+    --red-600: #b61230;
+    --red-700: #880e24;
+
+    --orange-50: #fff6ea;
+    --orange-200: #fddca9;
+    --orange-500: #faa828;
+    --orange-700: #966518;
+
+    --indigo-50: #efeefc;
+    --indigo-200: #c1bbf4;
+    --indigo-700: #3b3489;
+
+    --white: #ffffff;
+    --gray-25: #f2f4f5;
+    --gray-50: #e6e9ec;
+    --gray-100: #ccd2d8;
+    --gray-200: #99a5b2;
+    --gray-300: #66798b;
+    --gray-400: #334c65;
+    --dark: #001f3e;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 31, 62, 0.06);
+    --shadow-hover: 0 0.25rem 0.75rem rgba(0, 31, 62, 0.09);
+    --shadow-lg: 0 1rem 3rem rgba(0, 31, 62, 0.16);
+    --focus-ring: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+
+    --container: 71.25rem;
     color-scheme: light;
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-
+  *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
 
   body {
     margin: 0;
-    font-family: var(--body);
-    font-size: 16px;
+    font-family: var(--font-sans);
+    font-size: 15px;
     line-height: 1.5;
-    background: var(--white);
-    color: var(--black);
+    background: var(--gray-25);
+    color: var(--dark);
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: var(--black); color: var(--white); }
-
-  a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-  a:hover { background: var(--blue); color: var(--white); text-decoration: none; }
+  ::selection { background: var(--blue-100); color: var(--dark); }
 
   a[href], button, summary, select, label[for], input[type="checkbox"] { cursor: pointer; }
   button, input, select { font-family: inherit; }
-  button:disabled, select:disabled, input:disabled {
-    cursor: not-allowed;
-    border-color: var(--disabled-border);
-    background: var(--disabled-bg);
-    color: #777777;
-  }
-  :focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+  button:disabled, select:disabled, input:disabled { cursor: not-allowed; opacity: 0.65; }
+  :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
   .sr-only {
     position: absolute;
@@ -94,13 +114,13 @@
     padding-inline: clamp(1rem, 3vw, 1.5rem);
   }
 
-  /* ── Top Bar ──────────────────────────────────────────────── */
+  /* ── Navbar ───────────────────────────────────────────────── */
   .app-header {
     position: sticky;
     top: 0;
     z-index: 25;
     background: var(--white);
-    border-bottom: 3px solid var(--black);
+    border-bottom: 1px solid var(--gray-50);
   }
 
   .header-inner {
@@ -109,58 +129,60 @@
     justify-content: space-between;
     gap: 1rem;
     min-height: 64px;
-    padding-block: 8px;
   }
 
   .header-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 0.9rem;
     min-width: 0;
   }
 
   .brand {
-    font-family: var(--headline);
-    font-size: 18px;
-    line-height: 1;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--black);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     text-decoration: none;
+    color: var(--dark);
     white-space: nowrap;
-    padding: 4px 0;
   }
-  .brand:hover {
-    background: var(--black);
-    color: var(--white);
-    padding: 4px 6px;
+
+  .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+
+  .brand-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--dark);
   }
 
   .meta-inline {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--black);
-    padding-left: 14px;
-    border-left: 3px solid var(--black);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 100px;
+    background: var(--blue-25);
+    border: 1px solid var(--blue-100);
+    color: var(--blue-600);
+    font-size: 0.72rem;
+    font-weight: 600;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+
+  .meta-item { display: inline-flex; align-items: center; gap: 0.36rem; }
   .live-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--red);
-    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green-500);
     flex-shrink: 0;
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.35rem;
     flex-shrink: 0;
   }
 
@@ -168,196 +190,208 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.35rem;
     min-height: 36px;
-    padding: 6px 14px;
-    border: 3px solid var(--black);
-    background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    padding: 0.35rem 0.78rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--gray-400);
+    font-size: 0.82rem;
+    font-weight: 600;
     white-space: nowrap;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out, border-color 0.15s ease-in-out;
   }
   .util-btn:hover {
-    background: var(--black);
-    color: var(--white);
+    background: var(--blue-50);
+    color: var(--blue-500);
   }
-  .util-btn:active {
-    border-width: 5px;
-  }
+  .util-icon { width: 15px; height: 15px; flex-shrink: 0; }
 
   #lang-toggle {
-    background: var(--black);
-    color: var(--white);
+    border-color: var(--blue-500);
+    color: var(--blue-500);
+    background: var(--white);
+    margin-left: 0.25rem;
   }
   #lang-toggle:hover {
-    background: var(--white);
-    color: var(--black);
+    background: var(--blue-500);
+    color: var(--white);
   }
 
-  /* ── Asymmetric Brutalist Masthead ────────────────────────── */
+  /* ── Soft Light-Blue Masthead Band ────────────────────────── */
+  .masthead-band {
+    background: var(--blue-25);
+    border-bottom: 1px solid var(--gray-50);
+    padding-block: 1.75rem 1.65rem;
+  }
+
   .masthead {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 24px 32px;
-    padding-block: 32px 24px;
-  }
-
-  .masthead-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: center;
+    gap: 1.25rem 2rem;
   }
 
   .masthead-title {
     margin: 0;
-    font-family: var(--headline);
-    font-weight: 400;
-    font-size: clamp(2.4rem, 5.4vw, 4rem);
-    line-height: 0.98;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    color: var(--black);
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--dark);
   }
   .masthead-title em {
     font-style: normal;
-    background: var(--black);
-    color: var(--white);
-    padding: 0 8px;
-    display: inline-block;
-    margin-top: 4px;
+    color: var(--blue-500);
   }
 
   .masthead-sub {
-    margin: 16px 0 0;
-    font-family: var(--body);
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--black);
-    max-width: 38rem;
+    margin: 0.45rem 0 0;
+    font-size: 0.94rem;
+    color: var(--gray-400);
+    max-width: 36rem;
   }
 
   .masthead-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(112px, 1fr));
-    border: 5px solid var(--black);
-    background: var(--black);
-    gap: 0;
+    gap: 0.65rem;
   }
 
   .stat-btn {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-    gap: 6px;
-    padding: 16px 18px;
-    border: 0;
-    background: var(--black);
-    color: var(--white);
+    gap: 0.15rem;
+    padding: 0.78rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--gray-50);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
     text-align: left;
-  }
-  .stat-btn + .stat-btn {
-    border-left: 3px solid var(--white);
+    transition: box-shadow 0.15s ease-in-out, border-color 0.15s ease-in-out, transform 0.15s ease-in-out;
   }
   .stat-btn:hover {
-    background: var(--white);
-    color: var(--black);
+    border-color: var(--blue-200);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
   }
 
   .stat-num {
-    font-family: var(--mono);
-    font-size: 32px;
+    font-family: var(--font-mono);
+    font-size: 1.38rem;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.15;
+    color: var(--blue-500);
     font-variant-numeric: tabular-nums;
   }
+  .stat-btn.stat-green .stat-num { color: var(--green-700); }
+  .stat-btn.stat-red .stat-num { color: var(--red-500); }
+
   .stat-lbl {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    line-height: 1.3;
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--gray-300);
+    white-space: nowrap;
   }
 
-  /* ── Elevated Filter Block (5px Black Border) ─────────────── */
+  /* ── Search & Filter Card ─────────────────────────────────── */
   .filter-bar-wrap {
-    margin-bottom: 24px;
+    margin-top: 1.25rem;
+    margin-bottom: 1rem;
   }
 
   .filter-bar {
     background: var(--white);
-    border: 5px solid var(--black);
-    padding: 20px 24px;
+    border: 1px solid var(--gray-50);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
 
   .filter-row-main {
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
   }
 
   .search-wrap {
-    flex: 1 1 280px;
+    position: relative;
+    flex: 1 1 260px;
     min-width: 220px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--gray-300);
+    pointer-events: none;
   }
 
   input[type="search"] {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    border: 3px solid var(--black);
-    background: var(--sunken);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 14px;
+    min-height: 40px;
+    padding: 0.45rem 0.75rem 0.45rem 2.1rem;
+    border-radius: 4px;
+    border: 1px solid var(--gray-100);
+    background: var(--white);
+    color: var(--dark);
+    font-size: 0.9rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   }
-  input[type="search"]::placeholder { color: #555555; }
-  input[type="search"]:hover { background: var(--sunken-hover); }
+  input[type="search"]::placeholder { color: var(--gray-300); }
   input[type="search"]:focus {
     outline: none;
-    border-width: 5px;
-    padding: 8px 10px;
-    background: var(--white);
+    border-color: #80bdff;
+    box-shadow: var(--focus-ring);
   }
 
   .styled-select {
-    min-height: 44px;
-    padding: 8px 10px;
-    border: 3px solid var(--black);
-    background: var(--sunken);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    max-width: 168px;
+    min-height: 40px;
+    padding: 0.375rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--gray-100);
+    background: var(--white);
+    color: var(--dark);
+    font-size: 0.85rem;
+    font-weight: 500;
+    max-width: 162px;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   }
-  .styled-select:hover { background: var(--sunken-hover); }
-  .styled-select:focus { outline: none; border-width: 5px; padding: 6px 8px; }
+  .styled-select:hover { border-color: var(--gray-200); }
+  .styled-select:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: var(--focus-ring);
+  }
 
-  .mobile-filters-toggle { display: none; }
+  .mobile-filters-toggle {
+    display: none;
+    border-color: var(--gray-100);
+    background: var(--white);
+  }
 
   .filter-badge-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 4px;
-    background: var(--black);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 0.3rem;
+    border-radius: 100px;
+    background: var(--blue-500);
     color: var(--white);
-    font-family: var(--mono);
-    font-size: 11px;
-    margin-left: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
   }
 
   .filter-row-pills {
@@ -365,16 +399,16 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 12px;
-    padding-top: 14px;
-    border-top: 3px solid var(--black);
+    gap: 8px 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-50);
   }
 
   .pills-cluster {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
 
   .filter-pill {
@@ -383,118 +417,119 @@
     gap: 6px;
     min-height: 32px;
     padding: 4px 12px;
-    border: 2px solid var(--black);
+    border-radius: 100px;
+    border: 1px solid var(--gray-100);
     background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    color: var(--gray-400);
+    font-size: 0.79rem;
+    font-weight: 600;
     white-space: nowrap;
+    transition: all 0.15s ease-in-out;
   }
-  .filter-pill:hover,
+  .filter-pill:hover {
+    border-color: var(--blue-200);
+    background: var(--blue-25);
+    color: var(--blue-600);
+  }
   .filter-pill[aria-pressed="true"] {
-    background: var(--black);
+    background: var(--blue-500);
+    border-color: var(--blue-500);
     color: var(--white);
+  }
+  .filter-pill.pill-id[aria-pressed="true"] {
+    background: var(--green-700);
+    border-color: var(--green-700);
+    color: var(--white);
+  }
+  .filter-pill.chip-fresh[aria-pressed="true"] {
+    background: var(--red-50);
+    border-color: var(--red-200);
+    color: var(--red-600);
   }
 
   .side-count {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 400;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fresh-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red-500);
+    flex-shrink: 0;
   }
 
   .toggle-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     min-height: 32px;
-    padding: 2px 10px 2px 4px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--black);
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--gray-100);
+    background: var(--white);
+    color: var(--gray-400);
+    font-size: 0.79rem;
+    font-weight: 600;
     user-select: none;
     white-space: nowrap;
   }
-
+  .toggle-pill.active {
+    background: var(--green-50);
+    border-color: var(--green-200);
+    color: var(--green-800);
+  }
   .toggle-pill input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     margin: 0;
-    border: 3px solid var(--black);
-    background: var(--white);
-    position: relative;
-    flex-shrink: 0;
-  }
-  .toggle-pill input[type="checkbox"]:focus {
-    outline: none;
-    border-width: 5px;
-  }
-  .toggle-pill input[type="checkbox"]:checked {
-    background: var(--black);
-  }
-  .toggle-pill input[type="checkbox"]:checked::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 1px;
-    width: 5px;
-    height: 10px;
-    border: solid var(--white);
-    border-width: 0 3px 3px 0;
-    transform: rotate(45deg);
+    accent-color: var(--green-700);
   }
 
   .sidebar-reset-btn {
     min-height: 32px;
-    padding: 4px 14px;
-    border: 3px solid var(--black);
-    background: var(--red);
-    color: var(--white);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--red-500);
+    background: var(--white);
+    color: var(--red-500);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
   }
   .sidebar-reset-btn:hover {
-    background: var(--black);
-    color: var(--red);
+    background: var(--red-500);
+    color: var(--white);
   }
 
-  /* ── Feed Toolbar & Shortlist ─────────────────────────────── */
-  .feed-col { padding-bottom: 64px; }
+  /* ── Feed Meta Toolbar & Shortlist ────────────────────────── */
+  .feed-col { padding-bottom: 3rem; }
 
   .feed-toolbar {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    padding-inline: 2px;
   }
 
   .count-text {
     margin: 0;
-    font-family: var(--mono);
-    font-size: 13px;
+    font-size: 0.88rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--black);
+    color: var(--dark);
+    font-variant-numeric: tabular-nums;
   }
 
   .salary-note {
     margin: 0;
-    font-family: var(--body);
-    font-size: 12px;
-    color: var(--black);
+    font-size: 0.76rem;
+    color: var(--gray-300);
   }
 
   .shortlist-bar {
@@ -502,37 +537,35 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding: 14px 18px;
-    border: 3px solid var(--black);
-    background: var(--sunken);
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
   }
-  .shortlist-info {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
+  .shortlist-info { font-size: 0.84rem; font-weight: 600; color: var(--blue-700); }
   .shortlist-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .shortlist-btn {
-    min-height: 36px;
-    padding: 6px 14px;
-    border: 3px solid var(--black);
+    min-height: 34px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--blue-500);
     background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: var(--blue-500);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
   }
-  .shortlist-btn:hover { background: var(--black); color: var(--white); }
+  .shortlist-btn:hover { background: var(--blue-500); color: var(--white); }
 
-  /* ── Job Ledger (3px Borders, Full Inversions) ────────────── */
+  /* ── Clean Job Ledger ─────────────────────────────────────── */
   .ledger-shell {
     background: var(--white);
-    border: 3px solid var(--black);
+    border: 1px solid var(--gray-50);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 
   .ledger { display: flex; flex-direction: column; }
@@ -540,34 +573,34 @@
   .job-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 16px 24px;
-    align-items: start;
-    padding: 20px 24px;
+    gap: 12px 24px;
+    align-items: center;
+    padding: 18px 20px;
+    transition: background-color 0.15s ease-in-out;
   }
-  .job-row + .job-row { border-top: 3px solid var(--black); }
-  .job-row:hover { background: var(--sunken); }
-  .job-row:hover .job-title { text-decoration: underline; text-underline-offset: 3px; }
+  .job-row + .job-row { border-top: 1px solid var(--gray-50); }
+  .job-row:hover { background: #f8fbff; }
 
   .job-id {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
     min-width: 0;
   }
 
   .monogram {
-    min-width: 40px;
-    height: 40px;
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--mono);
-    font-size: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--blue-50);
+    color: var(--blue-600);
+    font-size: 0.78rem;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: 0 6px;
+    margin-top: 2px;
   }
 
   .job-main { flex: 1; min-width: 0; }
@@ -576,90 +609,86 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px 10px;
+    gap: 4px 8px;
   }
 
   .job-title {
     margin: 0;
-    font-family: var(--body);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--black);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--dark);
     overflow-wrap: anywhere;
   }
 
   .job-sub {
-    margin: 6px 0 0;
+    margin: 3px 0 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 2px 8px;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--black);
+    gap: 2px 7px;
+    font-size: 0.82rem;
+    color: var(--gray-300);
     overflow-wrap: anywhere;
   }
-  .job-company { font-weight: 700; }
-  .sub-sep { font-weight: 700; user-select: none; }
+  .job-company { color: var(--gray-400); font-weight: 600; }
+  .sub-sep { color: var(--gray-100); user-select: none; }
 
   .job-signals {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .job-label {
     display: inline-flex;
     align-items: center;
-    padding: 2px 10px;
-    border: 2px solid var(--black);
-    background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.71rem;
+    font-weight: 600;
+    border: 1px solid transparent;
   }
 
   .label-id-ok,
   .label-applied {
-    border-color: var(--green);
-    color: var(--green);
-  }
-  .label-yc {
-    border-color: var(--orange);
-    color: #9A5B00;
+    background: var(--green-50);
+    color: var(--green-800);
+    border-color: var(--green-200);
   }
   .label-new {
-    border-color: var(--red);
-    color: var(--red);
+    background: var(--red-50);
+    color: var(--red-600);
+    border-color: var(--red-200);
+  }
+  .label-yc {
+    background: var(--orange-50);
+    color: var(--orange-700);
+    border-color: var(--orange-200);
   }
   .label-alumni {
-    border-color: var(--black);
-    background: var(--black);
-    color: var(--white);
+    background: var(--indigo-50);
+    color: var(--indigo-700);
+    border-color: var(--indigo-200);
   }
 
   .skill {
     padding: 2px 8px;
-    border: 1px solid var(--black);
-    background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 10px;
-    text-transform: uppercase;
+    border-radius: 4px;
+    background: var(--gray-25);
+    color: var(--gray-400);
+    font-size: 0.71rem;
+    font-weight: 500;
   }
 
   .job-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
@@ -672,21 +701,21 @@
   }
 
   .job-salary-pill {
-    padding: 2px 10px;
-    border: 2px solid var(--green);
-    background: var(--white);
-    color: var(--green);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    color: var(--green-800);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
   .job-posted {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    color: var(--black);
+    font-size: 0.76rem;
+    color: var(--gray-300);
     white-space: nowrap;
   }
 
@@ -700,20 +729,29 @@
   .icon-action-btn {
     min-height: 36px;
     padding: 4px 10px;
-    border: 2px solid var(--black);
+    border-radius: 6px;
+    border: 1px solid var(--gray-100);
     background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    color: var(--gray-300);
+    font-size: 0.76rem;
+    font-weight: 600;
     white-space: nowrap;
+    transition: all 0.15s ease-in-out;
   }
-  .icon-action-btn:hover,
+  .icon-action-btn:hover {
+    border-color: var(--blue-200);
+    color: var(--blue-600);
+    background: var(--blue-25);
+  }
   .icon-action-btn[aria-pressed="true"] {
-    background: var(--black);
-    color: var(--white);
+    background: var(--blue-50);
+    border-color: var(--blue-200);
+    color: var(--blue-600);
+  }
+  .icon-action-btn[data-applied-id][aria-pressed="true"] {
+    background: var(--green-50);
+    border-color: var(--green-200);
+    color: var(--green-800);
   }
 
   .apply-btn {
@@ -722,25 +760,19 @@
     justify-content: center;
     min-height: 36px;
     padding: 6px 16px;
-    border: 3px solid var(--black);
-    background: var(--black);
+    border-radius: 6px;
+    border: 1px solid var(--blue-500);
+    background: var(--blue-500);
     color: var(--white);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
+    font-size: 0.84rem;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    transition: all 0.15s ease-in-out;
   }
   .apply-btn:hover {
-    background: var(--white);
-    color: var(--black);
-  }
-  .apply-btn:active {
-    background: var(--black);
-    color: var(--white);
-    border-width: 5px;
+    background: var(--blue-600);
+    border-color: var(--blue-700);
   }
 
   /* ── States & Load More ───────────────────────────────────── */
@@ -748,238 +780,188 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 56px 24px;
+    padding: 48px 24px;
     text-align: center;
   }
-  .state-box h2 {
-    margin: 0 0 8px;
-    font-family: var(--headline);
-    font-size: 28px;
-    font-weight: 400;
-    text-transform: uppercase;
-  }
-  .state-box p { margin: 0 auto 20px; max-width: 28rem; font-size: 15px; }
+  .state-box h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 700; color: var(--dark); }
+  .state-box p { margin: 0 auto 16px; max-width: 26rem; color: var(--gray-300); font-size: 0.9rem; }
 
   .reset-btn {
-    min-height: 44px;
-    padding: 10px 24px;
-    border: 3px solid var(--black);
-    background: var(--black);
+    min-height: 40px;
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--blue-500);
+    background: var(--blue-500);
     color: var(--white);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
+    font-size: 0.86rem;
+    font-weight: 600;
   }
-  .reset-btn:hover { background: var(--white); color: var(--black); }
+  .reset-btn:hover { background: var(--blue-600); }
 
-  .load-more-wrap { margin-top: 24px; display: flex; justify-content: center; }
+  .load-more-wrap { margin-top: 20px; display: flex; justify-content: center; }
   .load-more-btn {
-    min-height: 44px;
-    padding: 10px 28px;
-    border: 3px solid var(--black);
+    min-height: 42px;
+    padding: 8px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--blue-500);
     background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
+    color: var(--blue-500);
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
   }
-  .load-more-btn:hover { background: var(--black); color: var(--white); }
+  .load-more-btn:hover { background: var(--blue-500); color: var(--white); }
 
-  /* ── Footer ───────────────────────────────────────────────── */
+  /* ── Signature Deep Navy Footer ───────────────────────────── */
   .site-footer {
-    border-top: 5px solid var(--black);
-    padding-block: 24px 40px;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--black);
+    background: var(--dark);
+    color: var(--gray-100);
+    padding-block: 36px 28px;
+    font-size: 0.82rem;
+    line-height: 1.55;
   }
   .footer-inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px 32px;
+    gap: 10px 32px;
   }
   .footer-inner p { margin: 0; max-width: 42rem; }
+  .site-footer a { color: var(--blue-200); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .site-footer a:hover { color: var(--white); }
 
-  /* ── Dialogs (5px Black Border) ───────────────────────────── */
+  /* ── Dialogs (Digest & Salary Snapshot) ───────────────────── */
   .snapshot-dialog {
-    width: min(46rem, calc(100vw - 1.5rem));
+    width: min(44rem, calc(100vw - 1.5rem));
     max-height: calc(100vh - 2.5rem);
     overflow-y: auto;
     padding: 0;
-    border: 5px solid var(--black);
+    border: 1px solid var(--gray-50);
+    border-radius: 10px;
     background: var(--white);
-    color: var(--black);
+    color: var(--dark);
+    box-shadow: var(--shadow-lg);
   }
-  .snapshot-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+  .snapshot-dialog::backdrop { background: rgba(0, 31, 62, 0.45); }
 
   .dialog-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding: 20px 24px 16px;
-    border-bottom: 3px solid var(--black);
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--gray-50);
     position: sticky; top: 0;
     background: var(--white); z-index: 2;
   }
-  .dialog-head h2 {
-    margin: 0;
-    font-family: var(--headline);
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1.05;
-    text-transform: uppercase;
-  }
-  .dialog-sub { margin: 6px 0 0; font-family: var(--mono); font-size: 12px; }
+  .dialog-head h2 { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--dark); }
+  .dialog-sub { margin: 3px 0 0; font-size: 0.84rem; color: var(--gray-300); }
 
   .dialog-close {
-    min-width: 40px;
-    height: 40px;
-    border: 3px solid var(--black);
+    min-width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid var(--gray-100);
     background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 16px;
+    color: var(--gray-400);
+    font-size: 0.9rem;
     font-weight: 700;
     flex-shrink: 0;
   }
-  .dialog-close:hover { background: var(--black); color: var(--white); }
+  .dialog-close:hover { border-color: var(--blue-500); color: var(--blue-500); background: var(--blue-25); }
 
-  .dialog-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .dialog-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 18px; }
 
   .digest-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .digest-tab {
-    min-height: 36px;
-    padding: 6px 14px;
-    border: 2px solid var(--black);
+    min-height: 34px;
+    padding: 4px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--gray-100);
     background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    color: var(--gray-400);
+    font-size: 0.8rem;
+    font-weight: 600;
   }
-  .digest-tab:hover,
-  .digest-tab[aria-selected="true"] {
-    background: var(--black);
-    color: var(--white);
-  }
+  .digest-tab:hover { border-color: var(--blue-200); color: var(--blue-500); }
+  .digest-tab[aria-selected="true"] { background: var(--blue-500); border-color: var(--blue-500); color: var(--white); }
 
-  .digest-list { margin: 0; padding: 0; list-style: none; border: 3px solid var(--black); }
+  .digest-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--gray-50); border-radius: 8px; overflow: hidden; }
   .digest-item {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 8px 12px;
-    align-items: center;
-    padding: 12px 14px;
-    border-bottom: 2px solid var(--black);
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 12px; align-items: center;
+    padding: 11px 14px; border-bottom: 1px solid var(--gray-50);
   }
   .digest-item:last-child { border-bottom: 0; }
   .digest-num {
-    width: 28px;
-    height: 28px;
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    width: 24px; height: 24px; border-radius: 100px;
+    background: var(--blue-50); color: var(--blue-600);
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .digest-main { min-width: 0; }
-  .digest-title { margin: 0; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-  .digest-meta { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: var(--mono); font-size: 11px; }
-  .digest-apply { font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+  .digest-title { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--dark); overflow-wrap: anywhere; }
+  .digest-meta { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.76rem; color: var(--gray-300); }
+  .digest-apply { font-size: 0.8rem; font-weight: 600; color: var(--blue-500); text-decoration: none; white-space: nowrap; }
+  .digest-apply:hover { text-decoration: underline; }
 
   .digest-share-box { display: flex; flex-direction: column; gap: 8px; }
-  .digest-share-box label { font-family: var(--headline); font-size: 13px; text-transform: uppercase; }
+  .digest-share-box label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-300); }
   .digest-textarea {
-    width: 100%;
-    min-height: 170px;
-    padding: 12px;
-    border: 3px solid var(--black);
-    background: var(--sunken);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.5;
-    resize: vertical;
+    width: 100%; min-height: 165px; padding: 12px;
+    border-radius: 6px; border: 1px solid var(--gray-100);
+    background: var(--gray-25); color: var(--dark);
+    font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; resize: vertical;
   }
   .digest-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .digest-btn-primary {
-    min-height: 40px;
-    padding: 8px 18px;
-    border: 3px solid var(--black);
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    min-height: 38px; padding: 6px 18px; border-radius: 6px;
+    border: 1px solid var(--blue-500); background: var(--blue-500); color: var(--white);
+    font-size: 0.82rem; font-weight: 600;
   }
-  .digest-btn-primary:hover { background: var(--white); color: var(--black); }
+  .digest-btn-primary:hover { background: var(--blue-600); }
   .digest-btn-secondary {
-    min-height: 40px;
-    padding: 8px 16px;
-    border: 3px solid var(--black);
-    background: var(--white);
-    color: var(--black);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    min-height: 38px; padding: 6px 16px; border-radius: 6px;
+    border: 1px solid var(--blue-500); background: var(--white); color: var(--blue-500);
+    font-size: 0.82rem; font-weight: 600;
   }
-  .digest-btn-secondary:hover { background: var(--black); color: var(--white); }
+  .digest-btn-secondary:hover { background: var(--blue-50); }
 
-  .snap-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .snap-kpi { padding: 14px; border: 3px solid var(--black); background: var(--sunken); }
-  .snap-kpi-val { display: block; font-family: var(--mono); font-weight: 700; font-size: 24px; }
-  .snap-kpi-lbl { display: block; margin-top: 4px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
-  .snap-section h3 { margin: 0 0 8px; font-family: var(--headline); font-size: 15px; text-transform: uppercase; }
-  .snap-table-wrap { overflow-x: auto; border: 3px solid var(--black); }
-  .snap-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
-  .snap-table th, .snap-table td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--black); white-space: nowrap; }
-  .snap-table th { background: var(--black); color: var(--white); text-transform: uppercase; }
+  .snap-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .snap-kpi { padding: 14px; border-radius: 8px; background: var(--blue-25); border: 1px solid var(--blue-100); }
+  .snap-kpi-val { display: block; font-family: var(--font-mono); font-weight: 700; font-size: 1.3rem; color: var(--dark); }
+  .snap-kpi-lbl { display: block; margin-top: 2px; font-size: 0.74rem; color: var(--gray-300); }
+  .snap-section h3 { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-400); }
+  .snap-table-wrap { overflow-x: auto; border: 1px solid var(--gray-50); border-radius: 8px; }
+  .snap-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .snap-table th, .snap-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--gray-50); white-space: nowrap; }
+  .snap-table th { background: var(--gray-25); font-size: 0.74rem; font-weight: 700; color: var(--gray-400); }
   .snap-table tr:last-child td { border-bottom: 0; }
-  .snap-num { text-align: right !important; font-weight: 700; }
-  .snap-note { margin: 0; font-size: 12px; }
+  .snap-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right !important; }
+  .snap-note { margin: 0; font-size: 0.75rem; color: var(--gray-300); }
 
-  /* ── Tooltip-style Toast ──────────────────────────────────── */
   .toast {
     position: fixed;
     left: 50%; bottom: 20px;
-    transform: translate(-50%, 180%);
-    background: var(--black);
-    color: var(--white);
-    padding: 10px 16px;
-    font-family: var(--mono);
-    font-size: 13px;
-    max-width: min(320px, calc(100vw - 2rem));
-    text-align: center;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 40;
+    transform: translate(-50%, 160%);
+    background: var(--dark); color: var(--white);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.84rem; font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0; pointer-events: none; z-index: 40;
+    max-width: calc(100vw - 2rem); text-align: center;
   }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
   /* ── Responsive ───────────────────────────────────────────── */
-  @media (max-width: 900px) {
+  @media (max-width: 860px) {
     .meta-inline { display: none; }
     .masthead {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-      padding-block: 28px 20px;
+      gap: 1rem;
     }
     .masthead-stats { width: 100%; }
   }
@@ -987,36 +969,35 @@
   @media (max-width: 767px) {
     .mobile-filters-toggle { display: inline-flex; }
     .filter-row-pills.mobile-collapsed { display: none; }
-    .filter-bar { padding: 16px; }
   }
 
   @media (max-width: 639px) {
     .header-actions { gap: 4px; }
-    .util-btn { padding: 4px 8px; font-size: 10px; min-height: 34px; border-width: 2px; letter-spacing: 0.5px; }
+    .util-btn { padding: 4px 8px; font-size: 0.74rem; min-height: 34px; }
     #digest-modal-btn-text, #salary-modal-btn-text { display: none; }
-    #digest-modal-btn::after { content: "DIGEST"; }
-    #salary-modal-btn::after { content: "PAY"; }
+    #digest-modal-btn::after { content: "Digest"; }
+    #salary-modal-btn::after { content: "Pay"; }
 
     .masthead-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .stat-btn { padding: 12px 10px; }
-    .stat-num { font-size: 22px; }
+    .stat-btn { padding: 10px 12px; }
+    .stat-num { font-size: 1.15rem; }
 
     .styled-select { flex: 1 1 45%; min-width: 0; max-width: none; }
 
     .job-row {
       grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-      padding: 16px;
+      gap: 10px;
+      padding: 15px 16px;
     }
     .job-right {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding-top: 12px;
-      border-top: 2px dashed var(--black);
+      padding-top: 10px;
+      border-top: 1px dashed var(--gray-100);
     }
-    .job-right-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .job-right-meta { flex-direction: column; align-items: flex-start; gap: 3px; }
     .job-salary-pill { white-space: normal; }
     .job-actions { flex-wrap: wrap; }
     .icon-action-btn, .apply-btn { min-height: 40px; }
@@ -1028,8 +1009,17 @@
 <header class="app-header">
   <div class="container header-inner">
     <div class="header-left">
-      <a class="brand" href="./">REMOTEJOBRADAR</a>
-      <span id="meta" class="meta-inline" aria-live="polite">LOADING...</span>
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0068ff"/>
+          <circle cx="16" cy="16" r="9.5" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.8"/>
+          <circle cx="16" cy="16" r="4.8" stroke="#ffffff" stroke-width="1.8"/>
+          <circle cx="16" cy="16" r="2" fill="#ffffff"/>
+          <circle cx="22.6" cy="11.6" r="2" fill="#03ca77"/>
+        </svg>
+        <span class="brand-title">RemoteJobRadar</span>
+      </a>
+      <span id="meta" class="meta-inline" aria-live="polite">Loading...</span>
     </div>
 
     <div class="header-actions">
@@ -1049,116 +1039,121 @@
   </div>
 </header>
 
-<section class="container masthead" aria-label="Overview">
-  <div class="masthead-copy">
-    <h1 class="masthead-title" id="masthead-title">GLOBAL REMOTE JOBS. <em>DAILY.</em></h1>
-    <p class="masthead-sub" id="masthead-sub">From Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor. No login required.</p>
-  </div>
-  <div class="masthead-stats">
-    <button type="button" class="stat-btn" id="stat-btn-all">
-      <span class="stat-num" id="stat-total">-</span>
-      <span class="stat-lbl" id="stat-lbl-total">Active roles</span>
-    </button>
-    <button type="button" class="stat-btn" id="stat-btn-id">
-      <span class="stat-num" id="stat-id-ok">-</span>
-      <span class="stat-lbl" id="stat-lbl-id">Open to Indonesia</span>
-    </button>
-    <button type="button" class="stat-btn" id="stat-btn-fresh">
-      <span class="stat-num" id="stat-fresh">-</span>
-      <span class="stat-lbl" id="stat-lbl-fresh">Fresh (&lt; 3d)</span>
-    </button>
+<section class="masthead-band" aria-label="Overview">
+  <div class="container masthead">
+    <div>
+      <h1 class="masthead-title" id="masthead-title">Global remote jobs, <em>updated daily</em></h1>
+      <p class="masthead-sub" id="masthead-sub">From Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor. No login required.</p>
+    </div>
+    <div class="masthead-stats">
+      <button type="button" class="stat-btn" id="stat-btn-all">
+        <span class="stat-num" id="stat-total">-</span>
+        <span class="stat-lbl" id="stat-lbl-total">Active roles</span>
+      </button>
+      <button type="button" class="stat-btn stat-green" id="stat-btn-id">
+        <span class="stat-num" id="stat-id-ok">-</span>
+        <span class="stat-lbl" id="stat-lbl-id">Open to Indonesia</span>
+      </button>
+      <button type="button" class="stat-btn stat-red" id="stat-btn-fresh">
+        <span class="stat-num" id="stat-fresh">-</span>
+        <span class="stat-lbl" id="stat-lbl-fresh">Fresh (&lt; 3d)</span>
+      </button>
+    </div>
   </div>
 </section>
 
-<div class="filter-bar-wrap">
-  <div class="container">
-    <div class="filter-bar" role="region" aria-label="Search and filters">
-      <div class="filter-row-main">
-        <div class="search-wrap">
-          <label for="q" class="sr-only" id="label-q">Search jobs</label>
-          <input type="search" id="q" placeholder="Search title, company, skill..." autocomplete="off">
-        </div>
-        <label for="f-category" class="sr-only" id="label-category">Category</label>
-        <select id="f-category" class="styled-select">
-          <option value="">All categories</option>
-        </select>
-        <label for="f-source" class="sr-only" id="label-source">Source</label>
-        <select id="f-source" class="styled-select">
-          <option value="">All sources</option>
-          <option value="indeed">Indeed</option>
-          <option value="linkedin">LinkedIn</option>
-          <option value="upwork">Upwork</option>
-          <option value="greenhouse">Greenhouse</option>
-          <option value="glassdoor">Glassdoor</option>
-        </select>
-        <label for="f-type" class="sr-only" id="label-type">Job type</label>
-        <select id="f-type" class="styled-select">
-          <option value="">All types</option>
-        </select>
-        <label for="f-sort" class="sr-only" id="label-sort">Sort by</label>
-        <select id="f-sort" class="styled-select">
-          <option value="newest">Newest</option>
-          <option value="salary_desc">Highest salary</option>
-          <option value="oldest">Oldest</option>
-          <option value="title">Title (A-Z)</option>
-        </select>
-        <button type="button" class="util-btn mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel" aria-label="Toggle filters">
-          <span id="filters-toggle-label">Filters</span>
-          <span class="filter-badge-count" id="active-filter-badge" hidden>0</span>
-        </button>
+<div class="container filter-bar-wrap">
+  <div class="filter-bar" role="region" aria-label="Search and filters">
+    <div class="filter-row-main">
+      <div class="search-wrap">
+        <label for="q" class="sr-only" id="label-q">Search jobs</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="q" placeholder="Search title, company, skill..." autocomplete="off">
       </div>
+      <label for="f-category" class="sr-only" id="label-category">Category</label>
+      <select id="f-category" class="styled-select">
+        <option value="">All categories</option>
+      </select>
+      <label for="f-source" class="sr-only" id="label-source">Source</label>
+      <select id="f-source" class="styled-select">
+        <option value="">All sources</option>
+        <option value="indeed">Indeed</option>
+        <option value="linkedin">LinkedIn</option>
+        <option value="upwork">Upwork</option>
+        <option value="greenhouse">Greenhouse</option>
+        <option value="glassdoor">Glassdoor</option>
+      </select>
+      <label for="f-type" class="sr-only" id="label-type">Job type</label>
+      <select id="f-type" class="styled-select">
+        <option value="">All types</option>
+      </select>
+      <label for="f-sort" class="sr-only" id="label-sort">Sort by</label>
+      <select id="f-sort" class="styled-select">
+        <option value="newest">Newest</option>
+        <option value="salary_desc">Highest salary</option>
+        <option value="oldest">Oldest</option>
+        <option value="title">Title (A-Z)</option>
+      </select>
+      <button type="button" class="util-btn mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel" aria-label="Toggle filters">
+        <span id="filters-toggle-label">Filters</span>
+        <span class="filter-badge-count" id="active-filter-badge" hidden>0</span>
+      </button>
+    </div>
 
-      <div class="filter-row-pills mobile-collapsed" id="filters-panel">
-        <div class="pills-cluster" id="views-group">
-          <span class="sr-only" id="heading-views">Views</span>
-          <span class="sr-only" id="heading-quick">Quick Filters</span>
-          <button type="button" class="filter-pill" data-region="all" aria-pressed="true">
-            <span data-i18n="region_all">All jobs</span>
-            <span class="side-count" id="rc-all">0</span>
+    <div class="filter-row-pills mobile-collapsed" id="filters-panel">
+      <div class="pills-cluster" id="views-group">
+        <span class="sr-only" id="heading-views">Views</span>
+        <span class="sr-only" id="heading-quick">Quick Filters</span>
+        <button type="button" class="filter-pill" data-region="all" aria-pressed="true">
+          <span data-i18n="region_all">All jobs</span>
+          <span class="side-count" id="rc-all">0</span>
+        </button>
+        <button type="button" class="filter-pill pill-id" id="f-id-ok" aria-pressed="false">
+          <span id="id-ok-chip-label">Open to Indonesia</span>
+          <span class="side-count" id="rc-id-ok">0</span>
+        </button>
+        <button type="button" class="filter-pill chip-fresh" id="f-fresh" aria-pressed="false">
+          <span class="fresh-dot" aria-hidden="true"></span>
+          <span id="fresh-chip-label">Fresh (&lt; 3d)</span>
+          <span class="side-count" id="rc-fresh">0</span>
+        </button>
+        <button type="button" class="filter-pill" id="f-startup" aria-pressed="false">
+          <span id="startup-chip-label">YC / AI Startup</span>
+          <span class="side-count" id="rc-startup">0</span>
+        </button>
+        <label class="toggle-pill" id="salary-pill" for="f-has-salary">
+          <input type="checkbox" id="f-has-salary">
+          <span id="label-has-salary">Salary listed</span>
+        </label>
+        <button type="button" class="filter-pill" id="f-saved" aria-pressed="false">
+          <span id="saved-chip-label">Saved</span>
+          <span class="side-count" id="rc-saved">0</span>
+        </button>
+        <button type="button" class="filter-pill" id="f-applied" aria-pressed="false">
+          <span id="applied-chip-label">Applied</span>
+          <span class="side-count" id="rc-applied">0</span>
+        </button>
+        <div class="pills-cluster" role="group" aria-label="Region" id="region-group">
+          <span class="sr-only" id="heading-region">Region</span>
+          <span class="sr-only" id="heading-narrow">Narrow Down</span>
+          <button type="button" class="filter-pill" data-region="global" aria-pressed="false">
+            <span data-i18n="region_global">Worldwide / Upwork</span>
+            <span class="side-count" id="rc-global">0</span>
           </button>
-          <button type="button" class="filter-pill" id="f-id-ok" aria-pressed="false">
-            <span id="id-ok-chip-label">Open to Indonesia</span>
-            <span class="side-count" id="rc-id-ok">0</span>
+          <button type="button" class="filter-pill" data-region="us" aria-pressed="false">
+            <span data-i18n="region_us">United States</span>
+            <span class="side-count" id="rc-us">0</span>
           </button>
-          <button type="button" class="filter-pill" id="f-fresh" aria-pressed="false">
-            <span id="fresh-chip-label">Fresh (&lt; 3d)</span>
-            <span class="side-count" id="rc-fresh">0</span>
+          <button type="button" class="filter-pill" data-region="intl" aria-pressed="false">
+            <span data-i18n="region_intl">Europe &amp; Canada</span>
+            <span class="side-count" id="rc-intl">0</span>
           </button>
-          <button type="button" class="filter-pill" id="f-startup" aria-pressed="false">
-            <span id="startup-chip-label">YC / AI Startup</span>
-            <span class="side-count" id="rc-startup">0</span>
-          </button>
-          <button type="button" class="filter-pill" id="f-saved" aria-pressed="false">
-            <span id="saved-chip-label">Saved</span>
-            <span class="side-count" id="rc-saved">0</span>
-          </button>
-          <button type="button" class="filter-pill" id="f-applied" aria-pressed="false">
-            <span id="applied-chip-label">Applied</span>
-            <span class="side-count" id="rc-applied">0</span>
-          </button>
-          <label class="toggle-pill" id="salary-pill" for="f-has-salary">
-            <input type="checkbox" id="f-has-salary">
-            <span id="label-has-salary">Salary listed</span>
-          </label>
-          <div class="pills-cluster" role="group" aria-label="Region" id="region-group">
-            <span class="sr-only" id="heading-region">Region</span>
-            <span class="sr-only" id="heading-narrow">Narrow Down</span>
-            <button type="button" class="filter-pill" data-region="global" aria-pressed="false">
-              <span data-i18n="region_global">Worldwide / Upwork</span>
-              <span class="side-count" id="rc-global">0</span>
-            </button>
-            <button type="button" class="filter-pill" data-region="us" aria-pressed="false">
-              <span data-i18n="region_us">United States</span>
-              <span class="side-count" id="rc-us">0</span>
-            </button>
-            <button type="button" class="filter-pill" data-region="intl" aria-pressed="false">
-              <span data-i18n="region_intl">Europe &amp; Canada</span>
-              <span class="side-count" id="rc-intl">0</span>
-            </button>
-          </div>
         </div>
-        <button type="button" class="sidebar-reset-btn" id="sidebar-reset" hidden>Reset filters</button>
       </div>
+      <button type="button" class="sidebar-reset-btn" id="sidebar-reset" hidden>Reset filters</button>
     </div>
   </div>
 </div>
@@ -1207,7 +1202,7 @@
       <h2 id="digest-dialog-title">Daily Digest</h2>
       <p class="dialog-sub" id="digest-dialog-sub">Top 10 newest remote jobs, ready to share on X or Threads.</p>
     </div>
-    <button type="button" class="dialog-close" id="digest-dialog-close" aria-label="Close daily digest">X</button>
+    <button type="button" class="dialog-close" id="digest-dialog-close" aria-label="Close daily digest">×</button>
   </div>
   <div class="dialog-body" id="digest-dialog-body"></div>
 </dialog>
@@ -1218,7 +1213,7 @@
       <h2 id="salary-dialog-title">Salary Snapshot</h2>
       <p class="dialog-sub" id="salary-dialog-sub">Live estimates computed from current remote job listings.</p>
     </div>
-    <button type="button" class="dialog-close" id="salary-dialog-close" aria-label="Close salary snapshot">X</button>
+    <button type="button" class="dialog-close" id="salary-dialog-close" aria-label="Close salary snapshot">×</button>
   </div>
   <div class="dialog-body" id="salary-dialog-body"></div>
 </dialog>
@@ -1279,7 +1274,7 @@
       controlsAria: "Daftar dan filter loker",
       regionGroupAria: "Filter wilayah",
       gridAria: "Daftar loker remote",
-      mastheadTitleHtml: 'LOKER REMOTE GLOBAL. <em>HARIAN.</em>',
+      mastheadTitleHtml: 'Loker remote global, <em>diperbarui harian</em>',
       mastheadSub: "Dari Indeed, LinkedIn, Upwork, Greenhouse, dan Glassdoor. Tanpa login, langsung lamar ke sumber.",
       statLblTotal: "Loker aktif",
       statLblId: "Bisa dari Indonesia",
@@ -1413,7 +1408,7 @@
       controlsAria: "Job listings and sorting",
       regionGroupAria: "Region filter",
       gridAria: "Remote job listings",
-      mastheadTitleHtml: 'GLOBAL REMOTE JOBS. <em>DAILY.</em>',
+      mastheadTitleHtml: 'Global remote jobs, <em>updated daily</em>',
       mastheadSub: "From Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor. No login required.",
       statLblTotal: "Active roles",
       statLblId: "Open to Indonesia",
@@ -1908,13 +1903,13 @@
   }
 
   function buildBookmarkSvg(saved){
-    if (CURRENT_LANG === "id") return saved ? "TERSIMPAN" : "SIMPAN";
-    return saved ? "SAVED" : "SAVE";
+    if (CURRENT_LANG === "id") return saved ? "Tersimpan" : "Simpan";
+    return saved ? "Saved" : "Save";
   }
 
   function buildAppliedSvg(applied){
-    if (CURRENT_LANG === "id") return applied ? "DILAMAR" : "TANDAI";
-    return applied ? "APPLIED" : "MARK";
+    if (CURRENT_LANG === "id") return applied ? "Dilamar" : "Tandai";
+    return applied ? "Applied" : "Mark";
   }
 
   function renderJobCard(j){
@@ -1967,7 +1962,7 @@
             <button type="button" class="icon-action-btn" data-save-id="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t("saveRemoveAria")(j.title) : t("saveAddAria")(j.title))}">
               ${buildBookmarkSvg(isSaved)}
             </button>
-            ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${esc(t("apply"))}: ${esc(j.title)}">${esc(t("apply"))} -&gt;</a>` : ""}
+            ${j.url ? `<a class="apply-btn" data-apply-id="${esc(j.id)}" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${esc(t("apply"))}: ${esc(j.title)}">${esc(t("apply"))}</a>` : ""}
           </div>
         </div>
       </article>`;
