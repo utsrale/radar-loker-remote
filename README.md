@@ -2,8 +2,8 @@
 
 Lightweight, 2-column global remote job board pulling live listings from **5 job sources** (**Indeed**, **LinkedIn**, **Upwork**, **Greenhouse**, and **Glassdoor**) and enriching them with **free `$0` startup signals** (**Y Combinator Founders** & **OpenAI/Anthropic Alumni**) via Mindcase APIs. Built for the **Mindcase Break the Feed** contest.
 
-- **Live:** <https://getremotejobradar.vercel.app/> (alias: <https://radar-loker-remote.vercel.app/>)
-- **RSS Feed:** <https://getremotejobradar.vercel.app/feed.xml>
+- **Live:** <https://remotejobradar.me/> (alias: <https://getremotejobradar.vercel.app/>)
+- **RSS Feed:** <https://remotejobradar.me/feed.xml>
 - **Repo:** <https://github.com/utsrale/radar-loker-remote>
 
 ## Features

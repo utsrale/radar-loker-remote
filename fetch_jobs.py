@@ -47,7 +47,7 @@ API_BASE = "https://api.mindcase.co"
 HELPER = Path.home() / "workspace/custom-connectors/custom.mindcase/bin/mindcase_api.py"
 OUT = Path(__file__).resolve().parent / "data" / "jobs.json"
 FEED_OUT = Path(__file__).resolve().parent / "feed.xml"
-SITE_URL = "https://getremotejobradar.vercel.app"
+SITE_URL = "https://remotejobradar.me"
 
 CATEGORIES = [
     ("data-analyst", "data analyst"),

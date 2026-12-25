@@ -2,11 +2,11 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>RemoteJobRadar: Latest Remote Jobs</title>
-    <link>https://getremotejobradar.vercel.app/</link>
+    <link>https://remotejobradar.me/</link>
     <description>Latest remote jobs from Indeed, LinkedIn, and Upwork, refreshed daily.</description>
     <language>en</language>
     <lastBuildDate>Fri, 25 Dec 2026 02:54:35 +0000</lastBuildDate>
-    <atom:link href="https://getremotejobradar.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://remotejobradar.me/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Part-Time Remote Virtual Assistant (Work From Home): Data Entry, Online Store Setup</title>
       <link>https://www.upwork.com/jobs/~022136292533919124348</link>
