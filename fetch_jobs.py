@@ -30,6 +30,7 @@ Usage:
   python3 fetch_jobs.py --rss-only   # generate feed.xml dari data/jobs.json yang ada
 """
 import hashlib
+import html as html_lib
 import json
 import os
 import re
@@ -235,6 +236,29 @@ def clean(value):
     if value is None:
         return ""
     return re.sub(r"\s+", " ", str(value)).strip()
+
+
+def clean_description(row, max_len=1400):
+    raw = ""
+    for k in ("description", "jobDescription", "descriptionText", "job_description", "snippet", "summary"):
+        val = row.get(k)
+        if isinstance(val, str) and val.strip():
+            raw = val
+            break
+    if not raw:
+        return ""
+    s = re.sub(r"(?i)<\s*br\s*/?\s*>", "\n", raw)
+    s = re.sub(r"(?i)</\s*(p|div|li|h[1-6]|tr)\s*>", "\n", s)
+    s = re.sub(r"(?i)<\s*li[^>]*>", "\n- ", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html_lib.unescape(s)
+    lines = [re.sub(r"[ \t\r\f\v]+", " ", ln).strip() for ln in s.split("\n")]
+    out = "\n".join(ln for ln in lines if ln)
+    out = re.sub(r"\n{3,}", "\n\n", out).strip()
+    if len(out) > max_len:
+        cut = out.rfind(" ", 0, max_len)
+        out = (out[:cut] if cut > max_len // 2 else out[:max_len]).rstrip(" ,.;:-") + "..."
+    return out
 
 
 def as_list(value):
@@ -533,6 +557,7 @@ def normalize(row, source, category):
         "posted": clean(row.get("posted") or row.get("postedDate") or row.get("datePosted")),
         "url": url,
         "skills": as_list(row.get("skills"))[:8],
+        "description": clean_description(row),
         "category": category,
     }
 
@@ -711,6 +736,7 @@ def main():
         meta["total"] = len(jobs)
         meta["per_source"] = per_source
         meta["id_friendly_count"] = id_friendly_count
+        meta["with_description"] = sum(1 for j in jobs if clean(j.get("description")))
         meta["cleaned_at"] = now_dt.isoformat()
         payload = {"meta": meta, "jobs": jobs}
         OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -793,6 +819,7 @@ def main():
             "total": len(jobs),
             "per_source": per_source,
             "id_friendly_count": id_friendly_count,
+            "with_description": sum(1 for j in jobs if clean(j.get("description"))),
             "yc_matches": yc_hits,
             "ai_lab_alumni_matches": alumni_hits,
             "estimated_cost_usd": round(est_cost, 4),

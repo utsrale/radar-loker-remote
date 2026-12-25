@@ -936,6 +936,107 @@
     .icon-action-btn, .apply-btn { min-height: 38px; }
     .snap-kpis { grid-template-columns: 1fr; }
   }
+
+  .job-title-btn {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .job-title-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── Separated Already Applied Section ────────────────────── */
+  .applied-section {
+    margin-top: 20px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-cards);
+    box-shadow: var(--shadow-subtle);
+    overflow: hidden;
+  }
+  .applied-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background-color 0.14s ease;
+  }
+  .applied-summary::-webkit-details-marker { display: none; }
+  .applied-summary:hover { background: var(--color-surface-alt); }
+  .applied-summary-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .applied-summary-hint {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: var(--radius-interactive);
+    background: var(--color-canvas);
+    color: var(--color-mid-gray);
+  }
+  .applied-ledger {
+    border-top: 1px solid var(--color-hairline);
+  }
+  .applied-ledger .job-row { opacity: 0.76; transition: opacity 0.14s ease, background-color 0.14s ease; }
+  .applied-ledger .job-row:hover { opacity: 1; }
+
+  /* ── Job Detail Modal ─────────────────────────────────────── */
+  .detail-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .detail-section-title {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-mid-gray);
+  }
+  .detail-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--color-ink-soft);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .detail-desc-empty {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-hairline);
+    font-size: 13px;
+    color: var(--color-mid-gray);
+  }
+  .detail-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-hairline);
+  }
 </style>
 </head>
 <body>
@@ -1120,6 +1221,14 @@
   <div class="load-more-wrap" id="load-more-wrap" hidden>
     <button type="button" class="load-more-btn" id="load-more-btn">Show more jobs</button>
   </div>
+
+  <details class="applied-section" id="applied-section" hidden>
+    <summary class="applied-summary" id="applied-summary">
+      <span class="applied-summary-title" id="applied-section-title">Already applied (0)</span>
+      <span class="applied-summary-hint" id="applied-section-hint">Show</span>
+    </summary>
+    <div class="ledger applied-ledger" id="applied-grid"></div>
+  </details>
 </main>
 
 <footer class="site-footer">
@@ -1128,6 +1237,17 @@
     <p id="footer-disclaimer">Locations and regional eligibility are shown verbatim from the source. Always verify country or timezone requirements on the original listing.</p>
   </div>
 </footer>
+
+<dialog id="job-detail-dialog" class="snapshot-dialog" aria-labelledby="detail-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="detail-dialog-title">Job details</h2>
+      <p class="dialog-sub" id="detail-dialog-sub"></p>
+    </div>
+    <button type="button" class="dialog-close" id="detail-dialog-close" aria-label="Close job details">×</button>
+  </div>
+  <div class="dialog-body" id="detail-dialog-body"></div>
+</dialog>
 
 <dialog id="digest-dialog" class="snapshot-dialog" aria-labelledby="digest-dialog-title">
   <div class="dialog-head">
@@ -1251,6 +1371,16 @@
       freshLabel: "Baru (< 3 hr)",
       startupLabel: "Startup YC / AI",
       appliedLabel: "Dilamar",
+      detailsBtn: "Detail",
+      detailDescHeading: "Deskripsi & persyaratan",
+      detailSkillsHeading: "Keahlian",
+      detailNoDesc: "Deskripsi dan persyaratan lengkap tersedia langsung di halaman lowongan aslinya.",
+      detailCloseAria: "Tutup detail loker",
+      appliedSectionTitle: (n) => `Sudah dilamar (${n})`,
+      appliedSectionShow: "Tampilkan",
+      appliedSectionHide: "Sembunyikan",
+      allInAppliedTitle: "Semua loker yang cocok sudah dilamar",
+      allInAppliedDesc: "Buka bagian Sudah dilamar di bawah untuk melihat kembali daftarnya.",
       appliedAddedToast: "Ditandai sudah dilamar.",
       appliedRemovedToast: "Tanda dilamar dihapus.",
       appliedAddAria: (title) => `Tandai sudah dilamar: ${title}`,
@@ -1385,6 +1515,16 @@
       freshLabel: "Fresh (< 3d)",
       startupLabel: "YC / AI Startup",
       appliedLabel: "Applied",
+      detailsBtn: "Details",
+      detailDescHeading: "Description & requirements",
+      detailSkillsHeading: "Skills",
+      detailNoDesc: "Full description and requirements are available directly on the original listing page.",
+      detailCloseAria: "Close job details",
+      appliedSectionTitle: (n) => `Already applied (${n})`,
+      appliedSectionShow: "Show",
+      appliedSectionHide: "Hide",
+      allInAppliedTitle: "All matching jobs are already applied",
+      allInAppliedDesc: "Expand the Already applied section below to review them.",
       appliedAddedToast: "Marked as applied.",
       appliedRemovedToast: "Removed applied mark.",
       appliedAddAria: (title) => `Mark as applied: ${title}`,
@@ -1702,6 +1842,8 @@
     $("digest-modal-btn-text").textContent = t("digestBtn");
     $("digest-modal-btn").setAttribute("aria-label", t("digestAria"));
     $("digest-dialog-title").textContent = t("digestTitle");
+    $("detail-dialog-close").setAttribute("aria-label", t("detailCloseAria"));
+    $("applied-section-hint").textContent = $("applied-section").open ? t("appliedSectionHide") : t("appliedSectionShow");
     $("digest-dialog-close").setAttribute("aria-label", t("digestCloseAria"));
     $("salary-modal-btn-text").textContent = t("salarySnapBtn");
     $("salary-modal-btn").setAttribute("aria-label", t("salarySnapAria"));
@@ -1876,7 +2018,7 @@
           <div class="monogram" aria-hidden="true">${esc(initials)}</div>
           <div class="job-main">
             <div class="job-title-row">
-              <h2 class="job-title">${esc(j.title)}</h2>
+              <h2 class="job-title"><button type="button" class="job-title-btn" data-detail-id="${esc(j.id)}">${esc(j.title)}</button></h2>
               ${isNew ? `<span class="job-label label-new">${esc(t("newTag"))}</span>` : ""}
             </div>
             ${subParts.length ? `<p class="job-sub">${subParts.join('<span class="sub-sep" aria-hidden="true">&middot;</span>')}</p>` : ""}
@@ -1889,6 +2031,7 @@
             <span class="job-posted">${esc(formatPosted(j))}</span>
           </div>
           <div class="job-actions">
+            <button type="button" class="icon-action-btn" data-detail-id="${esc(j.id)}">${esc(t("detailsBtn"))}</button>
             <button type="button" class="icon-action-btn" data-applied-id="${esc(j.id)}" aria-pressed="${isApplied}" aria-label="${esc(isApplied ? t("appliedRemoveAria")(j.title) : t("appliedAddAria")(j.title))}">
               ${buildAppliedSvg(isApplied)}
             </button>
@@ -1905,6 +2048,8 @@
     const grid = $("grid");
     const wrap = $("load-more-wrap");
     const shortlistBar = $("shortlist-bar");
+    const appliedSection = $("applied-section");
+    const appliedGrid = $("applied-grid");
 
     if ((f.saved || f.applied) && jobs.length > 0) {
       $("shortlist-info").textContent = f.applied ? t("shortlistAppliedInfo")(jobs.length) : t("shortlistSavedInfo")(jobs.length);
@@ -1915,18 +2060,14 @@
 
     if (!jobs.length) {
       wrap.hidden = true;
+      appliedSection.hidden = true;
+      appliedGrid.innerHTML = "";
       const isSavedEmpty = f.saved && !f.q && !f.category && !f.source && !f.type && !f.hasSalary && !f.fresh;
       const isAppliedEmpty = f.applied && !f.q && !f.category && !f.source && !f.type && !f.hasSalary && !f.fresh;
       const title = isAppliedEmpty ? t("emptyAppliedTitle") : (isSavedEmpty ? t("emptySavedTitle") : t("emptyFilterTitle"));
       const desc = isAppliedEmpty ? t("emptyAppliedDesc") : (isSavedEmpty ? t("emptySavedDesc") : t("emptyFilterDesc"));
-      const iconSvg = isAppliedEmpty
-        ? '<circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/>'
-        : isSavedEmpty
-          ? '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
-          : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>';
       grid.innerHTML = `
         <div class="state-box">
-          
           <h2>${esc(title)}</h2>
           <p>${esc(desc)}</p>
           <button type="button" class="reset-btn" id="reset-btn">${esc(t("resetFilters"))}</button>
@@ -1936,15 +2077,53 @@
       return;
     }
 
-    const slice = jobs.slice(0, CURRENT_LIMIT);
-    grid.innerHTML = slice.map(renderJobCard).join("");
+    // Explicit "Applied" view keeps a single flat list with shortlist actions.
+    if (f.applied) {
+      appliedSection.hidden = true;
+      appliedGrid.innerHTML = "";
+      const slice = jobs.slice(0, CURRENT_LIMIT);
+      grid.innerHTML = slice.map(renderJobCard).join("");
+      const remaining = jobs.length - slice.length;
+      if (remaining > 0) {
+        $("load-more-btn").textContent = t("showMore")(remaining);
+        wrap.hidden = false;
+      } else {
+        wrap.hidden = true;
+      }
+      return;
+    }
 
-    const remaining = jobs.length - slice.length;
-    if (remaining > 0) {
-      $("load-more-btn").textContent = t("showMore")(remaining);
-      wrap.hidden = false;
-    } else {
+    const unapplied = jobs.filter((j) => !APPLIED_IDS.has(j.id));
+    const applied = jobs.filter((j) => APPLIED_IDS.has(j.id));
+
+    if (!unapplied.length) {
       wrap.hidden = true;
+      grid.innerHTML = `
+        <div class="state-box">
+          <h2>${esc(t("allInAppliedTitle"))}</h2>
+          <p>${esc(t("allInAppliedDesc"))}</p>
+        </div>`;
+    } else {
+      const slice = unapplied.slice(0, CURRENT_LIMIT);
+      grid.innerHTML = slice.map(renderJobCard).join("");
+      const remaining = unapplied.length - slice.length;
+      if (remaining > 0) {
+        $("load-more-btn").textContent = t("showMore")(remaining);
+        wrap.hidden = false;
+      } else {
+        wrap.hidden = true;
+      }
+    }
+
+    if (applied.length > 0) {
+      $("applied-section-title").textContent = t("appliedSectionTitle")(applied.length);
+      $("applied-section-hint").textContent = appliedSection.open ? t("appliedSectionHide") : t("appliedSectionShow");
+      appliedGrid.innerHTML = applied.map(renderJobCard).join("");
+      appliedSection.hidden = false;
+    } else {
+      appliedSection.hidden = true;
+      appliedSection.open = false;
+      appliedGrid.innerHTML = "";
     }
   }
 
@@ -2182,6 +2361,91 @@
     });
   }
 
+  function openJobDetail(jobId){
+    const j = ALL.find((item) => item.id === jobId);
+    if (!j) return;
+    const isSaved = SAVED_IDS.has(j.id);
+    const isApplied = APPLIED_IDS.has(j.id);
+    const company = (j.company || "").trim();
+    const location = formatLocation(j.location);
+    const type = (j.employment_type || "").trim();
+    const subParts = [company, location, SOURCE_LABELS[j.source] || j.source, j.category ? catLabel(j.category) : "", type].filter(Boolean);
+    $("detail-dialog-title").textContent = j.title || "";
+    $("detail-dialog-sub").textContent = subParts.join(" · ");
+
+    const badges = [];
+    if (j.salary_text) badges.push(`<span class="job-salary-pill">${esc(j.salary_text)}</span>`);
+    if (j._idEligible) badges.push(`<span class="job-label label-id-ok">${esc(idBadgeText(j._idEligible))}</span>`);
+    if (j.yc_batch) badges.push(`<span class="job-label label-yc">YC ${esc(j.yc_batch)}</span>`);
+    if (j.ai_lab_alumni) badges.push(`<span class="job-label label-alumni">Ex-${esc(j.ai_lab_alumni)}</span>`);
+    if (isApplied) badges.push(`<span class="job-label label-applied">${esc(t("appliedLabel"))}</span>`);
+    badges.push(`<span class="job-posted">${esc(formatPosted(j))}</span>`);
+
+    const desc = (j.description || "").trim();
+    const descHtml = desc
+      ? `<p class="detail-desc">${esc(desc)}</p>`
+      : `<p class="detail-desc-empty">${esc(t("detailNoDesc"))}</p>`;
+
+    const skills = (j.skills || []).filter(Boolean);
+    const skillsHtml = skills.length
+      ? `<div><h3 class="detail-section-title">${esc(t("detailSkillsHeading"))}</h3><div class="detail-skills">${skills.map((s) => `<span class="skill">${esc(s)}</span>`).join("")}</div></div>`
+      : "";
+
+    $("detail-dialog-body").innerHTML = `
+      <div class="detail-meta-strip">${badges.join("")}</div>
+      <div>
+        <h3 class="detail-section-title">${esc(t("detailDescHeading"))}</h3>
+        ${descHtml}
+      </div>
+      ${skillsHtml}
+      <div class="detail-actions">
+        <button type="button" class="icon-action-btn" id="detail-mark-btn" aria-pressed="${isApplied}">${esc(buildAppliedSvg(isApplied))}</button>
+        <button type="button" class="icon-action-btn" id="detail-save-btn" aria-pressed="${isSaved}">${esc(buildBookmarkSvg(isSaved))}</button>
+        ${j.url ? `<a class="apply-btn" id="detail-apply-link" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(t("apply"))}</a>` : ""}
+      </div>
+    `;
+
+    $("detail-mark-btn").addEventListener("click", () => {
+      const was = APPLIED_IDS.has(j.id);
+      if (was) { APPLIED_IDS.delete(j.id); showToast(t("appliedRemovedToast")); }
+      else { APPLIED_IDS.add(j.id); showToast(t("appliedAddedToast")); }
+      persistIdSet(APPLIED_KEY, APPLIED_IDS);
+      updateChipCounts();
+      applyFilters(false, false);
+      openJobDetail(j.id);
+    });
+    $("detail-save-btn").addEventListener("click", () => {
+      const was = SAVED_IDS.has(j.id);
+      if (was) { SAVED_IDS.delete(j.id); showToast(t("savedRemovedToast")); }
+      else { SAVED_IDS.add(j.id); showToast(t("savedAddedToast")); }
+      persistIdSet(SAVED_KEY, SAVED_IDS);
+      updateChipCounts();
+      applyFilters(false, false);
+      openJobDetail(j.id);
+    });
+    const detailApply = $("detail-apply-link");
+    if (detailApply) {
+      detailApply.addEventListener("click", () => {
+        if (!APPLIED_IDS.has(j.id)) {
+          APPLIED_IDS.add(j.id);
+          persistIdSet(APPLIED_KEY, APPLIED_IDS);
+          updateChipCounts();
+          applyFilters(false, false);
+          showToast(t("appliedAddedToast"));
+          applyFilters(false, false);
+        }
+        track("apply_click", { source: j.source, category: j.category, region: j._region, has_salary: j._hasSalary, from: "detail_modal" });
+      });
+    }
+
+    const dlg = $("job-detail-dialog");
+    if (!dlg.open) {
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      else dlg.setAttribute("open", "");
+    }
+    track("job_detail_open", { source: j.source, category: j.category, has_desc: Boolean(desc) });
+  }
+
   function openDigestModal(){
     renderDigestModal();
     const dlg = $("digest-dialog");
@@ -2405,6 +2669,11 @@
 
   $("copy-shortlist").addEventListener("click", copyShortlist);
   $("export-csv").addEventListener("click", exportShortlistCsv);
+  $("detail-dialog-close").addEventListener("click", () => $("job-detail-dialog").close());
+  $("job-detail-dialog").addEventListener("click", (ev) => { if (ev.target === $("job-detail-dialog")) $("job-detail-dialog").close(); });
+  $("applied-section").addEventListener("toggle", () => {
+    $("applied-section-hint").textContent = $("applied-section").open ? t("appliedSectionHide") : t("appliedSectionShow");
+  });
   $("digest-modal-btn").addEventListener("click", openDigestModal);
   $("digest-dialog-close").addEventListener("click", () => $("digest-dialog").close());
   $("digest-dialog").addEventListener("click", (ev) => { if (ev.target === $("digest-dialog")) $("digest-dialog").close(); });
@@ -2412,7 +2681,12 @@
   $("salary-dialog-close").addEventListener("click", () => $("salary-dialog").close());
   $("salary-dialog").addEventListener("click", (ev) => { if (ev.target === $("salary-dialog")) $("salary-dialog").close(); });
 
-  $("grid").addEventListener("click", (ev) => {
+  $("controls-section").addEventListener("click", (ev) => {
+    const detailTrigger = ev.target.closest("[data-detail-id]");
+    if (detailTrigger) {
+      openJobDetail(detailTrigger.getAttribute("data-detail-id"));
+      return;
+    }
     const applyLink = ev.target.closest("[data-apply-id]");
     if (applyLink) {
       const id = applyLink.getAttribute("data-apply-id");
@@ -2452,7 +2726,8 @@
       updateChipCounts();
       track("applied_toggle", { action: wasApplied ? "remove" : "add", source: job ? job.source : "", category: job ? job.category : "" });
       if (APPLIED_ONLY) applyFilters(true, false);
-      else {
+      else applyFilters(false, false);
+      if (false) {
         const nowApplied = !wasApplied;
         appliedToggle.setAttribute("aria-pressed", String(nowApplied));
         appliedToggle.innerHTML = buildAppliedSvg(nowApplied);
