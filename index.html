@@ -20,35 +20,38 @@
 <meta name="twitter:description" content="Latest global remote jobs from 5 sources (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) with YC &amp; AI-lab startup badges. No login required.">
 <meta name="twitter:image" content="https://remotejobradar.me/og-image.png">
 <meta name="twitter:image:alt" content="RemoteJobRadar: latest global remote jobs from Indeed, LinkedIn, Upwork, Greenhouse and Glassdoor">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#F6F4EF">
 <link rel="alternate" type="application/rss+xml" title="RemoteJobRadar RSS Feed" href="https://remotejobradar.me/feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23141413'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%239BD9BF' stroke-opacity='.5' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%23C8ECDC' stroke-width='1.6'/%3E%3Cpath d='M16 16 L16 5.5 A10.5 10.5 0 0 1 25.1 10.75 Z' fill='%239BD9BF' fill-opacity='.4'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23F2F7F3'/%3E%3Ccircle cx='23.2' cy='12.2' r='1.7' fill='%23FF7A45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #FAFAF8;
+    --paper: #F6F4EF;
     --surface: #FFFFFF;
-    --surface-subtle: #F7F7F4;
-    --ink: #141413;
-    --ink-soft: #4A4A46;
-    --muted: #6C6C65;
-    --line: #E8E7E2;
-    --line-strong: #D2D0C8;
-    --pine: #0F5A46;
-    --pine-deep: #0A4233;
-    --pine-wash: #ECF5F1;
-    --pine-border: #C2DFD3;
-    --signal: #D9481B;
-    --signal-ink: #A83410;
-    --signal-wash: #FDF1EC;
-    --focus: #0F5A46;
+    --surface-subtle: #FBF9F5;
+    --ink: #181816;
+    --ink-hover: #2E2E2A;
+    --ink-soft: #4D4B45;
+    --muted: #6E6B63;
+    --line: #E5E1D8;
+    --line-strong: #CEC8BC;
+    --pine: #0E5A44;
+    --pine-deep: #094131;
+    --pine-wash: #E9F4EF;
+    --pine-border: #BBDACB;
+    --signal: #D4471C;
+    --signal-ink: #A63310;
+    --signal-wash: #FDEFE9;
+    --focus: #0E5A44;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --container: 76rem;
+    --container: 68rem;
     --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius-md: 9px;
+    --radius-lg: 14px;
     color-scheme: light;
   }
 
@@ -57,16 +60,16 @@
 
   body {
     margin: 0;
-    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 15px;
-    line-height: 1.48;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.5;
     background: var(--paper);
     color: var(--ink);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: #C8E6D8; color: var(--ink); }
+  ::selection { background: #D7E8DF; color: var(--ink); }
 
   a[href], button, summary, select, label[for], input[type="checkbox"] { cursor: pointer; }
   button, input, select { font-family: inherit; }
@@ -86,25 +89,31 @@
   .container {
     max-width: var(--container);
     margin-inline: auto;
-    padding-inline: clamp(0.9rem, 3vw, 1.5rem);
+    padding-inline: clamp(1rem, 3.2vw, 1.75rem);
   }
 
-  /* ── Single-Row Sticky App Header ─────────────────────────── */
+  /* ── Top Navigation Bar (56px) ────────────────────────────── */
   .app-header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(250, 250, 248, 0.96);
+    z-index: 25;
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
   }
 
   .header-inner {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
-    gap: 0.85rem 1.25rem;
-    min-height: 64px;
-    padding-block: 0.55rem;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
   }
 
   .brand {
@@ -113,100 +122,243 @@
     gap: 0.55rem;
     text-decoration: none;
     color: var(--ink);
-    min-height: 40px;
     white-space: nowrap;
   }
 
-  .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
 
   .brand-title {
-    margin: 0;
-    font-family: "Archivo", "Instrument Sans", sans-serif;
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: 1.12rem;
-    letter-spacing: -0.028em;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.025em;
     line-height: 1;
     color: var(--ink);
   }
 
-  .search-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 34rem;
-    min-width: 0;
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 0.82rem;
-    top: 50%;
-    transform: translateY(-50%);
+  .meta-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--line-strong);
+    font-family: var(--mono);
+    font-size: 0.7rem;
     color: var(--muted);
-    pointer-events: none;
-    width: 16px;
-    height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  input[type="search"] {
-    width: 100%;
-    min-height: 40px;
-    padding: 0.45rem 0.85rem 0.45rem 2.3rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 0.88rem;
-    box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  .meta-item { display: inline-flex; align-items: center; gap: 0.36rem; }
+
+  .live-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: var(--signal);
+    flex-shrink: 0;
+    animation: pulse-dot 2.6s ease-in-out infinite;
   }
 
-  input[type="search"]::placeholder { color: var(--muted); }
-  input[type="search"]:focus {
-    outline: none;
-    border-color: var(--pine);
-    box-shadow: 0 0 0 3px rgba(15, 90, 70, 0.1);
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
   }
 
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.2rem;
+    flex-shrink: 0;
   }
 
   .util-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.38rem;
-    min-height: 36px;
-    padding: 0 0.72rem;
-    border-radius: var(--radius-md);
+    gap: 0.36rem;
+    min-height: 34px;
+    padding: 0 0.68rem;
+    border-radius: var(--radius-sm);
     border: 1px solid transparent;
     background: transparent;
     color: var(--ink-soft);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 500;
     white-space: nowrap;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
   }
-
   .util-btn:hover {
-    border-color: var(--line);
+    border-color: var(--line-strong);
     background: var(--surface);
     color: var(--ink);
   }
+  .util-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.85; }
 
   #lang-toggle {
-    border-color: var(--line);
+    border-color: var(--line-strong);
     background: var(--surface);
     color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.72rem;
     font-weight: 600;
-    margin-left: 0.2rem;
+    margin-left: 0.25rem;
+    padding: 0 0.58rem;
   }
-  #lang-toggle:hover { border-color: var(--line-strong); }
+  #lang-toggle:hover { border-color: var(--ink); }
 
-  .util-icon { width: 15px; height: 15px; color: var(--ink-soft); flex-shrink: 0; }
+  /* ── Editorial Masthead ───────────────────────────────────── */
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1.25rem 2rem;
+    padding-block: 1.9rem 1.4rem;
+  }
+
+  .masthead-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+    line-height: 1.03;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .masthead-title em {
+    font-style: italic;
+    color: var(--pine);
+  }
+
+  .masthead-sub {
+    margin: 0.5rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    max-width: 36rem;
+  }
+
+  .masthead-stats {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .stat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.12rem;
+    padding: 0.65rem 1.05rem;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    min-width: 96px;
+    transition: background-color 0.14s ease;
+  }
+  .stat-btn + .stat-btn { border-left: 1px solid var(--line); }
+  .stat-btn:hover { background: var(--surface-subtle); }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.28rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-btn.stat-pine .stat-num { color: var(--pine); }
+  .stat-btn.stat-signal .stat-num { color: var(--signal-ink); }
+
+  .stat-lbl {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── Full-Width Sticky Command & Filter Bar ───────────────── */
+  .filter-bar-wrap {
+    position: sticky;
+    top: 56px;
+    z-index: 15;
+    background: var(--paper);
+    padding-bottom: 0.9rem;
+  }
+
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.7rem 0.85rem;
+    box-shadow: 0 2px 10px rgba(24, 24, 22, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .filter-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 280px;
+    min-width: 220px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    width: 15px;
+    height: 15px;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.4rem 0.78rem 0.4rem 2.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 0.85rem;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  input[type="search"]::placeholder { color: var(--muted); }
+  input[type="search"]:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(24, 24, 22, 0.06);
+  }
+
+  .styled-select {
+    min-height: 38px;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 500;
+    max-width: 155px;
+    text-overflow: ellipsis;
+  }
+  .styled-select:hover { border-color: var(--line-strong); }
+  .styled-select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(24, 24, 22, 0.06); }
 
   .mobile-filters-toggle { display: none; }
 
@@ -218,306 +370,175 @@
     height: 18px;
     padding: 0 0.3rem;
     border-radius: 999px;
-    background: var(--pine);
+    background: var(--ink);
     color: #FFFFFF;
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
   }
 
-  /* ── 2-Column App Shell ───────────────────────────────────── */
-  .app-shell {
-    display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: start;
-    padding-block: 1.1rem 2.5rem;
-  }
-
-  /* ── Frameless Sticky Left Filter Sidebar ─────────────────── */
-  .sidebar {
-    position: sticky;
-    top: 78px;
-    max-height: calc(100vh - 94px);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0.2rem 0.55rem 0.6rem 0;
+  .filter-row-pills {
     display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .sidebar::-webkit-scrollbar { width: 5px; }
-  .sidebar::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
-  .sidebar::-webkit-scrollbar-track { background: transparent; }
-
-  .side-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .side-group + .side-group {
-    padding-top: 0.85rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.6rem;
+    padding-top: 0.55rem;
     border-top: 1px solid var(--line);
   }
 
-  .side-heading {
-    margin: 0 0 0.3rem;
-    padding-inline: 0.5rem;
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.065em;
-    color: var(--muted);
+  .pills-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
   }
 
-  .side-item {
-    display: flex;
+  .pill-sep {
+    display: none;
+  }
+
+  .filter-pill {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    width: 100%;
-    min-height: 34px;
-    padding: 0.32rem 0.52rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    background: transparent;
+    gap: 0.36rem;
+    min-height: 30px;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
     color: var(--ink-soft);
-    font-size: 0.85rem;
+    font-size: 0.77rem;
     font-weight: 500;
-    text-align: left;
+    white-space: nowrap;
     transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
   }
-
-  .side-item:hover {
-    background: rgba(20, 20, 19, 0.04);
+  .filter-pill:hover {
+    border-color: var(--line-strong);
     color: var(--ink);
+    background: var(--surface-subtle);
   }
-
-  .side-item[aria-pressed="true"] {
-    background: var(--surface);
-    border-color: var(--line);
-    color: var(--pine-deep);
+  .filter-pill[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03);
   }
-
-  .side-item.chip-fresh[aria-pressed="true"] {
+  .filter-pill.pill-id[aria-pressed="true"] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #FFFFFF;
+  }
+  .filter-pill.chip-fresh[aria-pressed="true"] {
     background: var(--signal-wash);
-    border-color: #F4CFC1;
+    border-color: #F0C2B0;
     color: var(--signal-ink);
   }
 
-  .side-item-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.46rem;
-    min-width: 0;
-  }
-
-  .side-item-label svg { flex-shrink: 0; opacity: 0.78; }
-
   .side-count {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 500;
-    color: var(--muted);
+    opacity: 0.72;
     font-variant-numeric: tabular-nums;
   }
 
-  .side-item[aria-pressed="true"] .side-count {
-    color: inherit;
-    opacity: 0.85;
-  }
-
   .fresh-dot {
-    width: 7px;
-    height: 7px;
+    width: 6.5px;
+    height: 6.5px;
     border-radius: 50%;
     background: var(--signal);
     flex-shrink: 0;
   }
 
   .toggle-pill {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    min-height: 36px;
-    padding: 0.3rem 0.55rem;
-    border-radius: var(--radius-sm);
+    gap: 0.4rem;
+    min-height: 30px;
+    padding: 0.18rem 0.58rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
     color: var(--ink-soft);
-    font-size: 0.86rem;
+    font-size: 0.77rem;
     font-weight: 500;
     user-select: none;
+    white-space: nowrap;
   }
-
-  .toggle-pill:hover { background: var(--paper); color: var(--ink); }
-  .toggle-pill.active { color: var(--pine-deep); font-weight: 700; }
+  .toggle-pill:hover { border-color: var(--line-strong); color: var(--ink); }
+  .toggle-pill.active {
+    background: var(--pine-wash);
+    border-color: var(--pine-border);
+    color: var(--pine-deep);
+    font-weight: 600;
+  }
 
   .toggle-pill input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
     position: relative;
-    width: 34px;
-    height: 20px;
+    width: 26px;
+    height: 15px;
     margin: 0;
     border: 0;
     border-radius: 999px;
-    background: #C7D1C9;
+    background: #CEC8BC;
     flex-shrink: 0;
-    transition: background-color 0.16s ease;
+    transition: background-color 0.15s ease;
   }
-
   .toggle-pill input[type="checkbox"]::after {
     content: "";
     position: absolute;
     top: 2px; left: 2px;
-    width: 16px; height: 16px;
+    width: 11px; height: 11px;
     border-radius: 50%;
     background: #FFFFFF;
-    box-shadow: 0 1px 2px rgba(18, 33, 28, 0.28);
-    transition: transform 0.16s ease;
+    transition: transform 0.15s ease;
   }
-
   .toggle-pill input[type="checkbox"]:checked { background: var(--pine); }
-  .toggle-pill input[type="checkbox"]:checked::after { transform: translateX(14px); }
-
-  .side-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin-bottom: 0.55rem;
-  }
-  .side-field:last-child { margin-bottom: 0; }
-
-  .side-field label {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    padding-inline: 0.1rem;
-  }
-
-  /* Clean native single-arrow select */
-  .styled-select {
-    width: 100%;
-    min-height: 36px;
-    padding: 0.36rem 0.6rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background-color: var(--surface);
-    color: var(--ink);
-    font-size: 0.83rem;
-    font-weight: 500;
-    text-overflow: ellipsis;
-  }
-
-  .styled-select:hover { border-color: var(--line-strong); }
-  .styled-select:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(15, 90, 70, 0.1); }
+  .toggle-pill input[type="checkbox"]:checked::after { transform: translateX(11px); }
 
   .sidebar-reset-btn {
-    width: 100%;
-    min-height: 36px;
+    min-height: 28px;
+    padding: 0 0.6rem;
+    border: 0;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-  .sidebar-reset-btn:hover { border-color: var(--ink); background: var(--paper); }
-
-  .meta-line {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    background: transparent;
+    color: var(--signal-ink);
     font-size: 0.76rem;
-    color: var(--muted);
-    line-height: 1.4;
-    padding-inline: 0.2rem;
-  }
-
-  .meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--signal);
-    flex-shrink: 0;
-    animation: pulse-dot 2.6s ease-in-out infinite;
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.45; }
-  }
-
-  .side-rss {
-    color: var(--pine);
     font-weight: 600;
-    text-decoration: none;
-    font-size: 0.76rem;
-    padding-inline: 0.2rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
-  .side-rss:hover { text-decoration: underline; }
+  .sidebar-reset-btn:hover { background: var(--signal-wash); }
 
-  /* ── Right Feed Column ────────────────────────────────────── */
-  .feed-col { min-width: 0; }
+  /* ── Feed Meta Toolbar ────────────────────────────────────── */
+  .feed-col { padding-bottom: 3rem; }
 
   .feed-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem 1rem;
-    margin-bottom: 0.75rem;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.65rem;
+    padding-inline: 0.2rem;
   }
-
-  .toolbar-left { min-width: 0; }
 
   .count-text {
     margin: 0;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--ink-soft);
     font-variant-numeric: tabular-nums;
   }
 
   .salary-note {
     margin: 0.2rem 0 0;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--muted);
-    line-height: 1.4;
-  }
-
-  .sort-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-
-  .sort-wrap label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .sort-select {
-    width: auto;
-    min-width: 9.5rem;
-    background-color: var(--surface);
   }
 
   .shortlist-bar {
@@ -526,39 +547,38 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.6rem 1rem;
-    margin-bottom: 0.75rem;
-    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.8rem;
+    padding: 0.65rem 0.95rem;
     border-radius: var(--radius-md);
     background: var(--pine-wash);
     border: 1px solid var(--pine-border);
   }
-
-  .shortlist-info { font-size: 0.84rem; font-weight: 600; color: var(--pine-deep); }
+  .shortlist-info { font-size: 0.82rem; font-weight: 600; color: var(--pine-deep); }
   .shortlist-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
   .shortlist-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 36px;
-    padding: 0 0.8rem;
+    min-height: 34px;
+    padding: 0 0.78rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--pine);
     background: var(--surface);
     color: var(--pine-deep);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     transition: background-color 0.14s ease, color 0.14s ease;
   }
   .shortlist-btn:hover { background: var(--pine); color: #FFFFFF; }
 
-  /* ── Quiet, High-Craft Job Ledger ─────────────────────────── */
+  /* ── Airy Magazine-Grade Job Ledger ───────────────────────── */
   .ledger-shell {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(20, 20, 19, 0.035);
+    box-shadow: 0 1px 3px rgba(24, 24, 22, 0.03);
   }
 
   .ledger { display: flex; flex-direction: column; }
@@ -566,41 +586,40 @@
   .job-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.65rem 1.35rem;
+    gap: 0.7rem 1.5rem;
     align-items: center;
-    padding: 1.05rem 1.25rem;
+    padding: 1.15rem 1.4rem;
     transition: background-color 0.12s ease, box-shadow 0.12s ease;
   }
-
   .job-row + .job-row { border-top: 1px solid var(--line); }
   .job-row:hover {
-    background: #FCFDFB;
-    box-shadow: inset 3px 0 0 var(--pine);
+    background: #FDFCFA;
+    box-shadow: inset 3px 0 0 var(--ink);
   }
 
   .job-id {
     display: flex;
     align-items: flex-start;
-    gap: 0.85rem;
+    gap: 0.95rem;
     min-width: 0;
   }
 
   .monogram {
-    width: 34px;
-    height: 34px;
-    border-radius: 7px;
-    background: #F4F3EE;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #F3F0E8;
     border: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-family: "Archivo", "Instrument Sans", sans-serif;
-    font-size: 0.68rem;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    margin-top: 0.12rem;
+    margin-top: 0.1rem;
   }
 
   .job-main { flex: 1; min-width: 0; }
@@ -609,12 +628,12 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.25rem 0.55rem;
+    gap: 0.2rem 0.55rem;
   }
 
   .job-title {
     margin: 0;
-    font-size: 0.96rem;
+    font-size: 0.97rem;
     font-weight: 600;
     line-height: 1.32;
     letter-spacing: -0.014em;
@@ -627,27 +646,26 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.08rem 0.4rem;
+    gap: 0.08rem 0.42rem;
     font-size: 0.8rem;
     color: var(--muted);
     overflow-wrap: anywhere;
   }
-
-  .job-company { color: var(--ink); font-weight: 500; }
+  .job-company { color: var(--ink); font-weight: 600; }
   .sub-sep { color: var(--line-strong); user-select: none; }
 
   .job-signals {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.3rem 0.4rem;
-    margin-top: 0.46rem;
+    gap: 0.3rem 0.38rem;
+    margin-top: 0.48rem;
   }
 
-  .job-label { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 500; }
-  .label-new { color: var(--signal-ink); font-weight: 600; font-size: 0.7rem; }
+  .job-label { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.7rem; font-weight: 600; }
+  .label-new { color: var(--signal-ink); }
   .new-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); flex-shrink: 0; }
-  .label-applied { color: var(--pine-deep); font-weight: 600; }
+  .label-applied { color: var(--pine-deep); }
   .applied-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pine); flex-shrink: 0; }
 
   .label-id-ok {
@@ -655,182 +673,31 @@
     color: var(--pine-deep);
     border: 1px solid var(--pine-border);
     border-radius: 5px;
-    padding: 0.06rem 0.42rem;
-    font-weight: 600;
-    font-size: 0.7rem;
+    padding: 0.08rem 0.44rem;
   }
-
-  .digest-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .digest-tab {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 0.85rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--paper);
-    color: var(--ink-soft);
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-  }
-  .digest-tab:hover { border-color: var(--pine); color: var(--ink); }
-  .digest-tab[aria-selected="true"] {
-    background: var(--pine);
-    border-color: var(--pine);
-    color: #FFFFFF;
-  }
-
-  .digest-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .digest-item {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 0.5rem 0.75rem;
-    align-items: center;
-    padding: 0.65rem 0.85rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.84rem;
-  }
-  .digest-item:last-child { border-bottom: 0; }
-  .digest-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    background: var(--pine-wash);
-    color: var(--pine-deep);
-    font-size: 0.74rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-variant-numeric: tabular-nums;
-  }
-  .digest-main { min-width: 0; }
-  .digest-title {
-    margin: 0;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-  .digest-meta {
-    margin: 0.1rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.45rem;
-    font-size: 0.76rem;
-    color: var(--ink-soft);
-  }
-  .digest-apply {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--pine);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .digest-apply:hover { text-decoration: underline; }
-
-  .digest-share-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .digest-share-box label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ink-soft);
-  }
-  .digest-textarea {
-    width: 100%;
-    min-height: 165px;
-    padding: 0.75rem 0.85rem;
-    border-radius: 10px;
-    border: 1px solid var(--line-strong);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.78rem;
-    line-height: 1.48;
-    resize: vertical;
-  }
-  .digest-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .digest-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 0 1rem;
-    border-radius: 9px;
-    border: 1px solid var(--pine);
-    background: var(--pine);
-    color: #FFFFFF;
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-  .digest-btn-primary:hover { background: var(--pine-deep); }
-  .digest-btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 0 0.95rem;
-    border-radius: 9px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-  .digest-btn-secondary:hover { border-color: var(--ink); background: var(--paper); }
-
   .label-yc {
     background: #FEF3C7;
     color: #92400E;
     border: 1px solid #FCD34D;
     border-radius: 5px;
     padding: 0.08rem 0.42rem;
-    font-weight: 700;
-    font-size: 0.72rem;
   }
-
   .label-alumni {
     background: #EEF2FF;
     color: #3730A3;
     border: 1px solid #C7D2FE;
     border-radius: 5px;
     padding: 0.08rem 0.42rem;
-    font-weight: 700;
-    font-size: 0.72rem;
   }
 
   .skill {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 500;
     line-height: 1.3;
     color: var(--muted);
     background: transparent;
     border: 1px solid var(--line);
-    padding: 0.08rem 0.4rem;
+    padding: 0.08rem 0.42rem;
     border-radius: 5px;
   }
 
@@ -838,7 +705,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.48rem;
+    gap: 0.5rem;
     flex-shrink: 0;
   }
 
@@ -846,19 +713,19 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.6rem;
+    gap: 0.65rem;
     flex-wrap: wrap;
   }
 
   .job-salary-pill {
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     line-height: 1.25;
     color: var(--pine-deep);
     background: var(--pine-wash);
     border: 1px solid var(--pine-border);
-    padding: 0.16rem 0.48rem;
+    padding: 0.16rem 0.5rem;
     border-radius: 5px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -866,7 +733,7 @@
 
   .job-posted {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 500;
     color: var(--muted);
     white-space: nowrap;
@@ -892,7 +759,7 @@
     color: var(--muted);
     transition: background-color 0.14s ease, color 0.14s ease;
   }
-  .icon-action-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+  .icon-action-btn:hover { background: var(--paper); color: var(--ink); }
   .icon-action-btn[aria-pressed="true"] { color: var(--pine); background: var(--pine-wash); }
 
   .apply-btn {
@@ -900,10 +767,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.28rem;
-    min-height: 34px;
-    padding: 0 0.85rem;
-    border-radius: 7px;
-    background: var(--pine);
+    min-height: 36px;
+    padding: 0 0.92rem;
+    border-radius: 8px;
+    background: var(--ink);
     color: #FFFFFF;
     font-size: 0.8rem;
     font-weight: 600;
@@ -911,64 +778,60 @@
     white-space: nowrap;
     transition: background-color 0.14s ease;
   }
-  .apply-btn:hover { background: var(--pine-deep); }
+  .apply-btn:hover { background: var(--ink-hover); }
 
   /* ── States & Load More ───────────────────────────────────── */
   .state-box {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 3.2rem 1.4rem;
+    padding: 3.4rem 1.4rem;
     text-align: center;
   }
-
   .state-icon { width: 38px; height: 38px; margin-bottom: 0.75rem; color: var(--ink-soft); }
-  .state-box h2 { margin: 0 0 0.35rem; font-family: "Archivo", "Instrument Sans", sans-serif; font-weight: 800; font-size: 1.18rem; color: var(--ink); }
-  .state-box p { margin: 0 auto 1.05rem; max-width: 26rem; color: var(--ink-soft); font-size: 0.9rem; }
-  .state-box p:only-child { margin-bottom: 0; }
+  .state-box h2 { margin: 0 0 0.35rem; font-family: var(--serif); font-weight: 400; font-size: 1.65rem; color: var(--ink); }
+  .state-box p { margin: 0 auto 1.1rem; max-width: 26rem; color: var(--ink-soft); font-size: 0.88rem; }
 
   .reset-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
+    min-height: 40px;
     padding: 0 1.15rem;
-    border-radius: 9px;
-    border: 1px solid var(--pine);
-    background: var(--pine);
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
     color: #FFFFFF;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
   }
-  .reset-btn:hover { background: var(--pine-deep); }
+  .reset-btn:hover { background: var(--ink-hover); }
 
-  .load-more-wrap { margin-top: 1.1rem; display: flex; justify-content: center; }
-
+  .load-more-wrap { margin-top: 1.35rem; display: flex; justify-content: center; }
   .load-more-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 1.35rem;
+    min-height: 42px;
+    padding: 0 1.4rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--line-strong);
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
     transition: border-color 0.14s ease, background-color 0.14s ease;
   }
   .load-more-btn:hover { border-color: var(--ink); background: var(--surface-subtle); }
 
-  /* ── Compact Footer ───────────────────────────────────────── */
+  /* ── Footer ───────────────────────────────────────────────── */
   .site-footer {
     border-top: 1px solid var(--line);
-    padding-block: 1.25rem 1.8rem;
+    padding-block: 1.4rem 2.2rem;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     line-height: 1.5;
   }
-
   .footer-inner {
     display: flex;
     flex-wrap: wrap;
@@ -976,69 +839,122 @@
     justify-content: space-between;
     gap: 0.5rem 2rem;
   }
-
   .footer-inner p { margin: 0; }
-  .site-footer a { color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-  .site-footer a:hover { color: var(--pine-deep); }
+  .site-footer a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .site-footer a:hover { color: var(--pine); }
 
-  /* ── Salary Snapshot Dialog ───────────────────────────────── */
+  /* ── Modals (Digest & Salary Snapshot) ────────────────────── */
   .snapshot-dialog {
     width: min(44rem, calc(100vw - 1.5rem));
     max-height: calc(100vh - 2.5rem);
     overflow-y: auto;
     padding: 0;
     border: 1px solid var(--line-strong);
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 24px 60px rgba(20, 20, 19, 0.2);
+    box-shadow: 0 24px 60px rgba(24, 24, 22, 0.22);
   }
-  .snapshot-dialog::backdrop { background: rgba(20, 20, 19, 0.42); }
+  .snapshot-dialog::backdrop { background: rgba(24, 24, 22, 0.44); }
 
   .dialog-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.15rem 1.3rem 0.95rem;
+    padding: 1.15rem 1.35rem 0.95rem;
     border-bottom: 1px solid var(--line);
     position: sticky; top: 0;
     background: var(--surface); z-index: 2;
   }
-  .dialog-head h2 { margin: 0; font-family: "Archivo", "Instrument Sans", sans-serif; font-weight: 800; font-size: 1.28rem; color: var(--ink); }
-  .dialog-sub { margin: 0.2rem 0 0; font-size: 0.83rem; color: var(--ink-soft); }
+  .dialog-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1; color: var(--ink); }
+  .dialog-sub { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
 
   .dialog-close {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; flex-shrink: 0;
-    border-radius: 9px; border: 1px solid var(--line);
-    background: var(--paper); color: var(--ink);
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface-subtle); color: var(--ink);
   }
   .dialog-close:hover { border-color: var(--ink); }
 
-  .dialog-body { padding: 1.1rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: 1.15rem; }
+  .dialog-body { padding: 1.1rem 1.35rem 1.4rem; display: flex; flex-direction: column; gap: 1.15rem; }
+
+  .digest-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .digest-tab {
+    display: inline-flex; align-items: center; min-height: 34px; padding: 0 0.85rem;
+    border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--surface-subtle); color: var(--ink-soft);
+    font-size: 0.8rem; font-weight: 600;
+  }
+  .digest-tab:hover { border-color: var(--ink); color: var(--ink); }
+  .digest-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+  .digest-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .digest-item {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem; align-items: center;
+    padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--line); font-size: 0.84rem;
+  }
+  .digest-item:last-child { border-bottom: 0; }
+  .digest-num {
+    width: 24px; height: 24px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line);
+    color: var(--ink); font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .digest-main { min-width: 0; }
+  .digest-title { margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .digest-meta { margin: 0.12rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; font-size: 0.75rem; color: var(--muted); }
+  .digest-apply { font-size: 0.78rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .digest-apply:hover { color: var(--pine); }
+
+  .digest-share-box { display: flex; flex-direction: column; gap: 0.5rem; }
+  .digest-share-box label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+  .digest-textarea {
+    width: 100%; min-height: 165px; padding: 0.75rem 0.85rem;
+    border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--surface-subtle); color: var(--ink);
+    font-family: var(--mono); font-size: 0.76rem; line-height: 1.5; resize: vertical;
+  }
+  .digest-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .digest-btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 1rem; border-radius: 8px;
+    border: 1px solid var(--ink); background: var(--ink); color: #FFFFFF;
+    font-size: 0.8rem; font-weight: 600;
+  }
+  .digest-btn-primary:hover { background: var(--ink-hover); }
+  .digest-btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 0.95rem; border-radius: 8px;
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    font-size: 0.8rem; font-weight: 600;
+  }
+  .digest-btn-secondary:hover { border-color: var(--ink); background: var(--surface-subtle); }
+
   .snap-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-  .snap-kpi { padding: 0.75rem 0.85rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .snap-kpi { padding: 0.8rem 0.9rem; border-radius: 10px; background: var(--surface-subtle); border: 1px solid var(--line); }
   .snap-kpi-val { display: block; font-family: var(--mono); font-weight: 600; font-size: 1.24rem; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .snap-kpi-lbl { display: block; margin-top: 0.12rem; font-size: 0.73rem; color: var(--ink-soft); }
-  .snap-section h3 { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .snap-kpi-lbl { display: block; margin-top: 0.14rem; font-size: 0.72rem; color: var(--ink-soft); }
+  .snap-section h3 { margin: 0 0 0.48rem; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
   .snap-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-  .snap-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-  .snap-table th, .snap-table td { padding: 0.58rem 0.78rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  .snap-table th { background: var(--paper); font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); }
+  .snap-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .snap-table th, .snap-table td { padding: 0.56rem 0.78rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .snap-table th { background: var(--surface-subtle); font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); }
   .snap-table tr:last-child td { border-bottom: 0; }
   .snap-num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 500; text-align: right !important; }
-  .snap-note { margin: 0; font-size: 0.76rem; color: var(--muted); line-height: 1.48; }
+  .snap-note { margin: 0; font-size: 0.75rem; color: var(--muted); line-height: 1.48; }
 
   .toast {
     position: fixed;
     left: 50%; bottom: 1.25rem;
     transform: translate(-50%, 160%);
-    background: var(--ink); color: #F3F6F3;
-    padding: 0.65rem 1.05rem;
-    border-radius: 10px;
-    font-size: 0.85rem; font-weight: 600;
-    box-shadow: 0 12px 30px rgba(18, 33, 28, 0.2);
+    background: var(--ink); color: #F6F4EF;
+    padding: 0.62rem 1.05rem;
+    border-radius: 9px;
+    font-size: 0.83rem; font-weight: 600;
+    box-shadow: 0 12px 30px rgba(24, 24, 22, 0.22);
     transition: transform 0.2s ease, opacity 0.2s ease;
     opacity: 0; pointer-events: none; z-index: 30;
     max-width: calc(100vw - 2rem); text-align: center;
@@ -1046,66 +962,46 @@
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
   /* ── Responsive ───────────────────────────────────────────── */
-  @media (max-width: 899px) {
-    .header-inner {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        "brand actions"
-        "search search";
-      gap: 0.55rem 0.5rem;
-      padding-block: 0.55rem 0.7rem;
-    }
-    .brand { grid-area: brand; min-width: 0; }
-    .brand-title { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; }
-    .header-actions { grid-area: actions; justify-content: flex-end; gap: 0.28rem; min-width: 0; }
-    .search-wrap { grid-area: search; max-width: none; width: 100%; }
-
-    .mobile-filters-toggle { display: inline-flex; }
-
-    .app-shell {
+  @media (max-width: 820px) {
+    .meta-inline { display: none; }
+    .masthead {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.9rem;
-      padding-block: 0.85rem 2rem;
+      gap: 1rem;
+      padding-block: 1.35rem 1.1rem;
     }
+    .masthead-stats { width: 100%; }
+    .stat-btn { flex: 1 1 0; min-width: 0; padding: 0.6rem 0.75rem; }
+  }
 
-    .sidebar {
-      position: static;
-      max-height: none;
-      overflow: visible;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
-    }
-    .sidebar.mobile-collapsed { display: none; }
+  @media (max-width: 767px) {
+    .filter-bar-wrap { position: static; }
+    .mobile-filters-toggle { display: inline-flex; }
+    .filter-row-pills.mobile-collapsed { display: none; }
+    .pill-sep { display: none; }
   }
 
   @media (max-width: 639px) {
-    .brand-title { font-size: 0.94rem; }
-    .brand-mark { width: 25px; height: 25px; }
-    .header-actions { gap: 0.14rem; }
     .util-label-hide { display: none; }
     .util-btn { width: 34px; min-width: 34px; min-height: 36px; padding: 0; gap: 0; }
-    #lang-toggle { width: auto; min-width: 34px; padding: 0 0.42rem; margin-left: 0.08rem; font-size: 0.74rem; }
+    #lang-toggle { width: auto; min-width: 34px; padding: 0 0.44rem; margin-left: 0.1rem; }
     #lang-toggle .util-icon { display: none; }
+
+    .styled-select { flex: 1 1 45%; min-width: 0; }
+
     .job-row {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.65rem;
-      padding: 0.9rem 0.9rem;
+      gap: 0.7rem;
+      padding: 0.95rem 1rem;
     }
     .job-right {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding-top: 0.5rem;
+      padding-top: 0.55rem;
       border-top: 1px dashed var(--line);
     }
-    .job-right-meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.2rem;
-    }
+    .job-right-meta { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
     .job-salary-pill { white-space: normal; }
     .icon-action-btn, .apply-btn { min-height: 44px; }
     .icon-action-btn { width: 44px; }
@@ -1124,37 +1020,22 @@
 <body>
 <header class="app-header">
   <div class="container header-inner">
-    <a class="brand" href="./">
-      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="#12211C"/>
-        <circle cx="16" cy="16" r="10.5" stroke="#9BD9BF" stroke-opacity="0.5" stroke-width="1.6"/>
-        <circle cx="16" cy="16" r="5.5" stroke="#C8ECDC" stroke-width="1.6"/>
-        <path d="M16 16 L16 5.5 A10.5 10.5 0 0 1 25.1 10.75 Z" fill="#9BD9BF" fill-opacity="0.4"/>
-        <circle cx="16" cy="16" r="2.2" fill="#F2F7F3"/>
-        <circle cx="23.2" cy="12.2" r="1.7" fill="#FF7A45"/>
-      </svg>
-      <h1 class="brand-title">RemoteJobRadar</h1>
-    </a>
-
-    <div class="search-wrap">
-      <label for="q" class="sr-only" id="label-q">Search jobs</label>
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input type="search" id="q" placeholder="Search title, company, location, or skill..." autocomplete="off">
+    <div class="header-left">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#181816"/>
+          <circle cx="16" cy="16" r="10.5" stroke="#9BD9BF" stroke-opacity="0.5" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="5.5" stroke="#C8ECDC" stroke-width="1.6"/>
+          <path d="M16 16 L16 5.5 A10.5 10.5 0 0 1 25.1 10.75 Z" fill="#9BD9BF" fill-opacity="0.4"/>
+          <circle cx="16" cy="16" r="2.2" fill="#F2F7F3"/>
+          <circle cx="23.2" cy="12.2" r="1.7" fill="#FF7A45"/>
+        </svg>
+        <span class="brand-title">RemoteJobRadar</span>
+      </a>
+      <span id="meta" class="meta-inline" aria-live="polite">Loading...</span>
     </div>
 
     <div class="header-actions">
-      <button type="button" class="util-btn mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel" aria-label="Toggle filters">
-        <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" y1="6" x2="20" y2="6"/>
-          <line x1="7" y1="12" x2="17" y2="12"/>
-          <line x1="10" y1="18" x2="14" y2="18"/>
-        </svg>
-        <span id="filters-toggle-label" class="util-label-hide">Filters</span>
-        <span class="filter-badge-count" id="active-filter-badge" hidden>0</span>
-      </button>
       <button id="digest-modal-btn" class="util-btn" type="button" aria-haspopup="dialog" aria-controls="digest-dialog" aria-label="Open daily digest">
         <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="16" rx="2"/>
@@ -1191,87 +1072,44 @@
   </div>
 </header>
 
-<div class="container app-shell">
-  <aside class="sidebar mobile-collapsed" id="filters-panel" aria-label="Filters">
-    <div class="side-group" role="group" aria-label="Views" id="views-group">
-      <p class="side-heading" id="heading-views">Views</p>
-      <button type="button" class="side-item" data-region="all" aria-pressed="true">
-        <span class="side-item-label" data-i18n="region_all">All jobs</span>
-        <span class="side-count" id="rc-all">0</span>
-      </button>
-      <button type="button" class="side-item" id="f-saved" aria-pressed="false">
-        <span class="side-item-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+<section class="container masthead" aria-label="Overview">
+  <div>
+    <h1 class="masthead-title" id="masthead-title">Global remote roles, <em>curated daily.</em></h1>
+    <p class="masthead-sub" id="masthead-sub">From Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor. No login required.</p>
+  </div>
+  <div class="masthead-stats">
+    <button type="button" class="stat-btn" id="stat-btn-all">
+      <span class="stat-num" id="stat-total">-</span>
+      <span class="stat-lbl" id="stat-lbl-total">Active roles</span>
+    </button>
+    <button type="button" class="stat-btn stat-pine" id="stat-btn-id">
+      <span class="stat-num" id="stat-id-ok">-</span>
+      <span class="stat-lbl" id="stat-lbl-id">Open to Indonesia</span>
+    </button>
+    <button type="button" class="stat-btn stat-signal" id="stat-btn-fresh">
+      <span class="stat-num" id="stat-fresh">-</span>
+      <span class="stat-lbl" id="stat-lbl-fresh">Fresh (&lt; 3d)</span>
+    </button>
+  </div>
+</section>
+
+<div class="filter-bar-wrap">
+  <div class="container">
+    <div class="filter-bar" role="region" aria-label="Search and filters">
+      <div class="filter-row-main">
+        <div class="search-wrap">
+          <label for="q" class="sr-only" id="label-q">Search jobs</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <span id="saved-chip-label">Saved</span>
-        </span>
-        <span class="side-count" id="rc-saved">0</span>
-      </button>
-      <button type="button" class="side-item" id="f-applied" aria-pressed="false">
-        <span class="side-item-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span id="applied-chip-label">Applied</span>
-        </span>
-        <span class="side-count" id="rc-applied">0</span>
-      </button>
-    </div>
-
-    <div class="side-group">
-      <p class="side-heading" id="heading-quick">Quick Filters</p>
-      <button type="button" class="side-item" id="f-id-ok" aria-pressed="false">
-        <span class="side-item-label">
-          <span id="id-ok-chip-label">Open to Indonesia</span>
-        </span>
-        <span class="side-count" id="rc-id-ok">0</span>
-      </button>
-      <button type="button" class="side-item chip-fresh" id="f-fresh" aria-pressed="false">
-        <span class="side-item-label">
-          <span class="fresh-dot" aria-hidden="true"></span>
-          <span id="fresh-chip-label">Fresh (&lt; 3d)</span>
-        </span>
-        <span class="side-count" id="rc-fresh">0</span>
-      </button>
-      <button type="button" class="side-item" id="f-startup" aria-pressed="false">
-        <span class="side-item-label">
-          <span id="startup-chip-label">YC / AI Startup</span>
-        </span>
-        <span class="side-count" id="rc-startup">0</span>
-      </button>
-      <label class="toggle-pill" id="salary-pill" for="f-has-salary">
-        <span id="label-has-salary">Salary listed</span>
-        <input type="checkbox" id="f-has-salary">
-      </label>
-    </div>
-
-    <div class="side-group" role="group" aria-label="Region" id="region-group">
-      <p class="side-heading" id="heading-region">Region</p>
-      <button type="button" class="side-item" data-region="global" aria-pressed="false">
-        <span class="side-item-label" data-i18n="region_global">Worldwide / Upwork</span>
-        <span class="side-count" id="rc-global">0</span>
-      </button>
-      <button type="button" class="side-item" data-region="us" aria-pressed="false">
-        <span class="side-item-label" data-i18n="region_us">United States</span>
-        <span class="side-count" id="rc-us">0</span>
-      </button>
-      <button type="button" class="side-item" data-region="intl" aria-pressed="false">
-        <span class="side-item-label" data-i18n="region_intl">Europe &amp; Canada</span>
-        <span class="side-count" id="rc-intl">0</span>
-      </button>
-    </div>
-
-    <div class="side-group">
-      <p class="side-heading" id="heading-narrow">Narrow Down</p>
-      <div class="side-field">
-        <label for="f-category" id="label-category">Category</label>
+          <input type="search" id="q" placeholder="Search title, company, location, or skill..." autocomplete="off">
+        </div>
+        <label for="f-category" class="sr-only" id="label-category">Category</label>
         <select id="f-category" class="styled-select">
           <option value="">All categories</option>
         </select>
-      </div>
-      <div class="side-field">
-        <label for="f-source" id="label-source">Source</label>
+        <label for="f-source" class="sr-only" id="label-source">Source</label>
         <select id="f-source" class="styled-select">
           <option value="">All sources</option>
           <option value="indeed">Indeed</option>
@@ -1280,73 +1118,124 @@
           <option value="greenhouse">Greenhouse</option>
           <option value="glassdoor">Glassdoor</option>
         </select>
-      </div>
-      <div class="side-field">
-        <label for="f-type" id="label-type">Job type</label>
+        <label for="f-type" class="sr-only" id="label-type">Job type</label>
         <select id="f-type" class="styled-select">
           <option value="">All types</option>
         </select>
-      </div>
-    </div>
-
-    <div class="side-group">
-      <button type="button" class="sidebar-reset-btn" id="sidebar-reset" hidden>Reset filters</button>
-      <p id="meta" class="meta-line" aria-live="polite">Loading job data...</p>
-      <a href="feed.xml" type="application/rss+xml" class="side-rss">RSS Feed</a>
-    </div>
-  </aside>
-
-  <main class="feed-col" id="controls-section">
-    <div class="feed-toolbar">
-      <div class="toolbar-left">
-        <p id="count" class="count-text" aria-live="polite"></p>
-        <p id="salary-note" class="salary-note" hidden></p>
-      </div>
-      <div class="sort-wrap">
-        <label for="f-sort" id="label-sort">Sort by</label>
-        <select id="f-sort" class="styled-select sort-select">
+        <label for="f-sort" class="sr-only" id="label-sort">Sort by</label>
+        <select id="f-sort" class="styled-select">
           <option value="newest">Newest</option>
           <option value="salary_desc">Highest salary</option>
           <option value="oldest">Oldest</option>
           <option value="title">Title (A-Z)</option>
         </select>
-      </div>
-    </div>
-
-    <div class="shortlist-bar" id="shortlist-bar" hidden>
-      <span class="shortlist-info" id="shortlist-info"></span>
-      <div class="shortlist-actions">
-        <button type="button" class="shortlist-btn" id="copy-shortlist">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        <button type="button" class="util-btn mobile-filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel" aria-label="Toggle filters" style="border-color:var(--line);background:var(--surface);">
+          <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+            <line x1="10" y1="18" x2="14" y2="18"/>
           </svg>
-          <span id="copy-shortlist-label">Copy shortlist</span>
-        </button>
-        <button type="button" class="shortlist-btn" id="export-csv">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span id="export-csv-label">Export CSV</span>
+          <span id="filters-toggle-label">Filters</span>
+          <span class="filter-badge-count" id="active-filter-badge" hidden>0</span>
         </button>
       </div>
-    </div>
 
-    <div class="ledger-shell">
-      <section id="grid" class="ledger" aria-label="Remote job listings">
-        <div class="state-box">
-          <p id="loading-text">Loading job listings...</p>
+      <div class="filter-row-pills mobile-collapsed" id="filters-panel">
+        <div class="pills-cluster" id="views-group">
+          <span class="sr-only" id="heading-views">Views</span>
+          <span class="sr-only" id="heading-quick">Quick Filters</span>
+          <button type="button" class="filter-pill" data-region="all" aria-pressed="true">
+            <span data-i18n="region_all">All jobs</span>
+            <span class="side-count" id="rc-all">0</span>
+          </button>
+          <button type="button" class="filter-pill pill-id" id="f-id-ok" aria-pressed="false">
+            <span id="id-ok-chip-label">Open to Indonesia</span>
+            <span class="side-count" id="rc-id-ok">0</span>
+          </button>
+          <button type="button" class="filter-pill chip-fresh" id="f-fresh" aria-pressed="false">
+            <span class="fresh-dot" aria-hidden="true"></span>
+            <span id="fresh-chip-label">Fresh (&lt; 3d)</span>
+            <span class="side-count" id="rc-fresh">0</span>
+          </button>
+          <button type="button" class="filter-pill" id="f-startup" aria-pressed="false">
+            <span id="startup-chip-label">YC / AI Startup</span>
+            <span class="side-count" id="rc-startup">0</span>
+          </button>
+          <label class="toggle-pill" id="salary-pill" for="f-has-salary">
+            <span id="label-has-salary">Salary listed</span>
+            <input type="checkbox" id="f-has-salary">
+          </label>
+          <button type="button" class="filter-pill" id="f-saved" aria-pressed="false">
+            <span id="saved-chip-label">Saved</span>
+            <span class="side-count" id="rc-saved">0</span>
+          </button>
+          <button type="button" class="filter-pill" id="f-applied" aria-pressed="false">
+            <span id="applied-chip-label">Applied</span>
+            <span class="side-count" id="rc-applied">0</span>
+          </button>
+          <span class="pill-sep" aria-hidden="true"></span>
+          <div class="pills-cluster" role="group" aria-label="Region" id="region-group">
+            <span class="sr-only" id="heading-region">Region</span>
+            <span class="sr-only" id="heading-narrow">Narrow Down</span>
+            <button type="button" class="filter-pill" data-region="global" aria-pressed="false">
+              <span data-i18n="region_global">Worldwide / Upwork</span>
+              <span class="side-count" id="rc-global">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-region="us" aria-pressed="false">
+              <span data-i18n="region_us">United States</span>
+              <span class="side-count" id="rc-us">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-region="intl" aria-pressed="false">
+              <span data-i18n="region_intl">Europe &amp; Canada</span>
+              <span class="side-count" id="rc-intl">0</span>
+            </button>
+          </div>
         </div>
-      </section>
+        <button type="button" class="sidebar-reset-btn" id="sidebar-reset" hidden>Reset filters</button>
+      </div>
     </div>
-
-    <div class="load-more-wrap" id="load-more-wrap" hidden>
-      <button type="button" class="load-more-btn" id="load-more-btn">Show more jobs</button>
-    </div>
-  </main>
+  </div>
 </div>
+
+<main class="container feed-col" id="controls-section">
+  <div class="feed-toolbar">
+    <p id="count" class="count-text" aria-live="polite"></p>
+    <p id="salary-note" class="salary-note" hidden></p>
+  </div>
+
+  <div class="shortlist-bar" id="shortlist-bar" hidden>
+    <span class="shortlist-info" id="shortlist-info"></span>
+    <div class="shortlist-actions">
+      <button type="button" class="shortlist-btn" id="copy-shortlist">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="copy-shortlist-label">Copy shortlist</span>
+      </button>
+      <button type="button" class="shortlist-btn" id="export-csv">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span id="export-csv-label">Export CSV</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="ledger-shell">
+    <section id="grid" class="ledger" aria-label="Remote job listings">
+      <div class="state-box">
+        <p id="loading-text">Loading job listings...</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="load-more-wrap" id="load-more-wrap" hidden>
+    <button type="button" class="load-more-btn" id="load-more-btn">Show more jobs</button>
+  </div>
+</main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
@@ -1443,6 +1332,11 @@
       controlsAria: "Daftar dan filter loker",
       regionGroupAria: "Filter wilayah",
       gridAria: "Daftar loker remote",
+      mastheadTitleHtml: 'Loker remote global, <em>dikurasi harian.</em>',
+      mastheadSub: "Dari Indeed, LinkedIn, Upwork, Greenhouse, dan Glassdoor. Tanpa login, langsung lamar ke sumber.",
+      statLblTotal: "Loker aktif",
+      statLblId: "Bisa dari Indonesia",
+      statLblFresh: "Baru (< 3 hr)",
       headingViews: "Tampilan",
       headingQuick: "Filter Cepat",
       headingRegion: "Wilayah",
@@ -1572,6 +1466,11 @@
       controlsAria: "Job listings and sorting",
       regionGroupAria: "Region filter",
       gridAria: "Remote job listings",
+      mastheadTitleHtml: 'Global remote roles, <em>curated daily.</em>',
+      mastheadSub: "From Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor. No login required.",
+      statLblTotal: "Active roles",
+      statLblId: "Open to Indonesia",
+      statLblFresh: "Fresh (< 3d)",
       headingViews: "Views",
       headingQuick: "Quick Filters",
       headingRegion: "Region",
@@ -1905,6 +1804,11 @@
     $("controls-section").setAttribute("aria-label", t("controlsAria"));
     $("region-group").setAttribute("aria-label", t("regionGroupAria"));
     $("grid").setAttribute("aria-label", t("gridAria"));
+    $("masthead-title").innerHTML = t("mastheadTitleHtml");
+    $("masthead-sub").textContent = t("mastheadSub");
+    $("stat-lbl-total").textContent = t("statLblTotal");
+    $("stat-lbl-id").textContent = t("statLblId");
+    $("stat-lbl-fresh").textContent = t("statLblFresh");
     $("heading-views").textContent = t("headingViews");
     $("heading-quick").textContent = t("headingQuick");
     $("heading-region").textContent = t("headingRegion");
@@ -1970,7 +1874,7 @@
     const parts = [];
     const when = formatUpdatedTimestamp(META_FETCHED_AT);
     if (when) parts.push(`<span class="meta-item"><span class="live-dot" aria-hidden="true"></span><span>${esc(t("metaUpdated")(when))}</span></span>`);
-    parts.push(`<span class="meta-item">${esc(t("metaSource"))}</span>`);
+    // Source kept in masthead subtitle & footer for clean single-line header
     $("meta").innerHTML = parts.join("");
   }
 
@@ -1998,6 +1902,9 @@
       if (j.yc_batch || j.ai_lab_alumni) counts.startup++;
     }
     $("rc-all").textContent = String(counts.all);
+    $("stat-total").textContent = String(counts.all);
+    $("stat-id-ok").textContent = String(counts.idOk);
+    $("stat-fresh").textContent = String(counts.fresh);
     $("rc-global").textContent = String(counts.global);
     $("rc-us").textContent = String(counts.us);
     $("rc-intl").textContent = String(counts.intl);
@@ -2565,6 +2472,9 @@
   });
 
   $("sidebar-reset").addEventListener("click", resetFilters);
+  $("stat-btn-all").addEventListener("click", () => { resetFilters(); });
+  $("stat-btn-id").addEventListener("click", () => { $("f-id-ok").click(); });
+  $("stat-btn-fresh").addEventListener("click", () => { $("f-fresh").click(); });
 
   $("load-more-btn").addEventListener("click", () => {
     CURRENT_LIMIT += PAGE_SIZE;
