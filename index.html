@@ -634,6 +634,159 @@
   .label-source.src-greenhouse .src-dot { background: #0F766E; }
   .label-source.src-glassdoor .src-dot { background: #15803D; }
 
+  .label-id-ok {
+    background: #E6F4F1;
+    color: #0A4737;
+    border: 1px solid #A7D7CC;
+    border-radius: 5px;
+    padding: 0.08rem 0.42rem;
+    font-weight: 700;
+    font-size: 0.72rem;
+  }
+
+  .digest-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .digest-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .digest-tab:hover { border-color: var(--pine); color: var(--ink); }
+  .digest-tab[aria-selected="true"] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #FFFFFF;
+  }
+
+  .digest-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .digest-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.84rem;
+  }
+  .digest-item:last-child { border-bottom: 0; }
+  .digest-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--pine-wash);
+    color: var(--pine-deep);
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .digest-main { min-width: 0; }
+  .digest-title {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .digest-meta {
+    margin: 0.1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.45rem;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+  .digest-apply {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--pine);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .digest-apply:hover { text-decoration: underline; }
+
+  .digest-share-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .digest-share-box label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .digest-textarea {
+    width: 100%;
+    min-height: 165px;
+    padding: 0.75rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    resize: vertical;
+  }
+  .digest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .digest-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border-radius: 9px;
+    border: 1px solid var(--pine);
+    background: var(--pine);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .digest-btn-primary:hover { background: var(--pine-deep); }
+  .digest-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 0.95rem;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .digest-btn-secondary:hover { border-color: var(--ink); background: var(--paper); }
+
   .label-yc {
     background: #FEF3C7;
     color: #92400E;
@@ -983,6 +1136,15 @@
         <span id="filters-toggle-label" class="util-label-hide">Filters</span>
         <span class="filter-badge-count" id="active-filter-badge" hidden>0</span>
       </button>
+      <button id="digest-modal-btn" class="util-btn" type="button" aria-haspopup="dialog" aria-controls="digest-dialog" aria-label="Open daily digest">
+        <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <line x1="7" y1="9" x2="17" y2="9"/>
+          <line x1="7" y1="13" x2="17" y2="13"/>
+          <line x1="7" y1="17" x2="12" y2="17"/>
+        </svg>
+        <span id="digest-modal-btn-text" class="util-label-hide">Daily Digest</span>
+      </button>
       <button id="salary-modal-btn" class="util-btn" type="button" aria-haspopup="dialog" aria-controls="salary-dialog" aria-label="Open salary snapshot">
         <svg class="util-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="20" x2="18" y2="10"/>
@@ -1040,6 +1202,12 @@
 
     <div class="side-group">
       <p class="side-heading" id="heading-quick">Quick Filters</p>
+      <button type="button" class="side-item" id="f-id-ok" aria-pressed="false">
+        <span class="side-item-label">
+          <span id="id-ok-chip-label">Open to Indonesia</span>
+        </span>
+        <span class="side-count" id="rc-id-ok">0</span>
+      </button>
       <button type="button" class="side-item chip-fresh" id="f-fresh" aria-pressed="false">
         <span class="side-item-label">
           <span class="fresh-dot" aria-hidden="true"></span>
@@ -1168,6 +1336,22 @@
   </div>
 </footer>
 
+<dialog id="digest-dialog" class="snapshot-dialog" aria-labelledby="digest-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="digest-dialog-title">Daily Digest</h2>
+      <p class="dialog-sub" id="digest-dialog-sub">Top 10 newest remote jobs, ready to share on X or Threads.</p>
+    </div>
+    <button type="button" class="dialog-close" id="digest-dialog-close" aria-label="Close daily digest">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="dialog-body" id="digest-dialog-body"></div>
+</dialog>
+
 <dialog id="salary-dialog" class="snapshot-dialog" aria-labelledby="salary-dialog-title">
   <div class="dialog-head">
     <div>
@@ -1254,6 +1438,28 @@
       regionUs: "Amerika (US)",
       regionIntl: "Eropa & Kanada",
       savedLabel: "Tersimpan",
+      idOkLabel: "Bisa dari Indonesia",
+      idBadgeIndonesia: "Indonesia",
+      idBadgeWorldwide: "Worldwide",
+      idBadgeApac: "APAC",
+      digestBtn: "Digest Harian",
+      digestAria: "Buka digest harian untuk dibagikan",
+      digestTitle: "Digest Harian",
+      digestSub: (dateStr, freshCount) => `${dateStr} · ${freshCount} loker baru (< 3 hari). Siap dibagikan ke X atau Threads.`,
+      digestCloseAria: "Tutup digest harian",
+      digestTabAll: "Semua Terbaru",
+      digestTabId: "Bisa dari Indonesia",
+      digestTabStartup: "Startup YC / AI",
+      digestShareLabel: "Draft posting X / Threads",
+      digestCopyText: "Salin untuk X / Threads",
+      digestCopyLink: "Salin tautan digest",
+      digestOpenView: "Buka hasil filter",
+      digestCopiedTextToast: "Draft digest disalin ke clipboard.",
+      digestCopiedLinkToast: "Tautan digest disalin.",
+      digestHeadlineAll: "10 loker remote baru hari ini:",
+      digestHeadlineId: "10 loker remote baru hari ini (Bisa dari Indonesia):",
+      digestHeadlineStartup: "10 loker remote baru dari startup YC / AI:",
+      digestFooterCta: "Cek & filter langsung:",
       freshLabel: "Baru (< 3 hr)",
       startupLabel: "Startup YC / AI",
       appliedLabel: "Dilamar",
@@ -1361,6 +1567,28 @@
       regionUs: "United States",
       regionIntl: "Europe & Canada",
       savedLabel: "Saved",
+      idOkLabel: "Open to Indonesia",
+      idBadgeIndonesia: "Indonesia",
+      idBadgeWorldwide: "Worldwide",
+      idBadgeApac: "APAC",
+      digestBtn: "Daily Digest",
+      digestAria: "Open shareable daily digest",
+      digestTitle: "Daily Digest",
+      digestSub: (dateStr, freshCount) => `${dateStr} · ${freshCount} fresh jobs (< 3 days). Ready to share on X or Threads.`,
+      digestCloseAria: "Close daily digest",
+      digestTabAll: "All Newest",
+      digestTabId: "Open to Indonesia",
+      digestTabStartup: "YC / AI Startups",
+      digestShareLabel: "Ready-to-post draft for X / Threads",
+      digestCopyText: "Copy for X / Threads",
+      digestCopyLink: "Copy digest link",
+      digestOpenView: "Open filtered view",
+      digestCopiedTextToast: "Digest draft copied to clipboard.",
+      digestCopiedLinkToast: "Digest link copied.",
+      digestHeadlineAll: "10 fresh remote jobs today:",
+      digestHeadlineId: "10 fresh remote jobs today (Open to Indonesia):",
+      digestHeadlineStartup: "10 fresh remote jobs from YC / AI startups:",
+      digestFooterCta: "Browse & filter live:",
       freshLabel: "Fresh (< 3d)",
       startupLabel: "YC / AI Startup",
       appliedLabel: "Applied",
@@ -1454,10 +1682,12 @@
   let META_FETCHED_AT = null;
   let CURRENT_LANG = detectInitialLang();
   let ACTIVE_REGION = "all";
+  let ID_OK_ONLY = false;
   let FRESH_ONLY = false;
   let STARTUP_ONLY = false;
   let SAVED_ONLY = false;
   let APPLIED_ONLY = false;
+  let DIGEST_SCOPE = "id_ok";
   let SAVED_IDS = loadIdSet(SAVED_KEY);
   let APPLIED_IDS = loadIdSet(APPLIED_KEY);
   let toastTimer = null;
@@ -1504,6 +1734,26 @@
       return words[0].slice(0, 2).toUpperCase();
     }
     return { indeed: "IN", linkedin: "LI", upwork: "UP", greenhouse: "GH", glassdoor: "GD" }[source] || "RJ";
+  }
+
+  function classifyIdEligibility(job){
+    const raw = (job.id_eligibility || "").trim().toLowerCase();
+    if (raw === "indonesia" || raw === "worldwide" || raw === "apac") return raw;
+    const loc = (job.location || "").trim();
+    const src = (job.source || "").toLowerCase();
+    if (/\b(indonesia|jakarta|bandung|surabaya|bali|yogyakarta|jogja|semarang|medan|tangerang|bekasi|depok|bogor)\b/i.test(loc)) return "indonesia";
+    if (src === "upwork") return "worldwide";
+    const restricted = /\b(united states|usa|u\.s\.|canada|germany|deutschland|uk|united kingdom|france|spain|netherlands|poland|italy|sweden|ireland|switzerland|europe|emea|north america|latam|mexico|colombia|brazil)\b|,\s*(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b/i.test(loc);
+    if ((/\b(worldwide|global|anywhere|work from anywhere|distributed|everywhere|international)\b/i.test(loc) || loc.toLowerCase() === "remote") && !restricted) return "worldwide";
+    if (/\b(apac|asia|southeast asia|singapore|malaysia|philippines|vietnam|thailand|australia|utc\+[6789]|gmt\+[6789]|wib|wita|wit)\b/i.test(loc) && !/\b(hybrid|in-office|on-site|onsite)\b/i.test(loc)) return "apac";
+    return "";
+  }
+
+  function idBadgeText(elig){
+    if (elig === "indonesia") return t("idBadgeIndonesia");
+    if (elig === "worldwide") return t("idBadgeWorldwide");
+    if (elig === "apac") return t("idBadgeApac");
+    return "";
   }
 
   function classifyRegion(job){
@@ -1630,12 +1880,17 @@
     $("q").placeholder = t("searchPlaceholder");
     $("share-label").textContent = t("shareLabel");
     $("share").setAttribute("aria-label", t("shareAria"));
+    $("id-ok-chip-label").textContent = t("idOkLabel");
     $("fresh-chip-label").textContent = t("freshLabel");
     $("startup-chip-label").textContent = t("startupLabel");
     $("saved-chip-label").textContent = t("savedLabel");
     $("applied-chip-label").textContent = t("appliedLabel");
     $("copy-shortlist-label").textContent = t("copyShortlist");
     $("export-csv-label").textContent = t("exportCsv");
+    $("digest-modal-btn-text").textContent = t("digestBtn");
+    $("digest-modal-btn").setAttribute("aria-label", t("digestAria"));
+    $("digest-dialog-title").textContent = t("digestTitle");
+    $("digest-dialog-close").setAttribute("aria-label", t("digestCloseAria"));
     $("salary-modal-btn-text").textContent = t("salarySnapBtn");
     $("salary-modal-btn").setAttribute("aria-label", t("salarySnapAria"));
     $("salary-dialog-title").textContent = t("salarySnapTitle");
@@ -1699,12 +1954,13 @@
   }
 
   function updateChipCounts(){
-    const counts = { all: ALL.length, global: 0, us: 0, intl: 0, fresh: 0, startup: 0 };
+    const counts = { all: ALL.length, global: 0, us: 0, intl: 0, idOk: 0, fresh: 0, startup: 0 };
     const now = Date.now();
     for (const j of ALL) {
       if (j._region === "global") counts.global++;
       else if (j._region === "us") counts.us++;
       else if (j._region === "intl") counts.intl++;
+      if (j._idEligible) counts.idOk++;
       if (j._postedTs > 0 && (now - j._postedTs) <= NEW_THRESHOLD_MS) counts.fresh++;
       if (j.yc_batch || j.ai_lab_alumni) counts.startup++;
     }
@@ -1712,6 +1968,7 @@
     $("rc-global").textContent = String(counts.global);
     $("rc-us").textContent = String(counts.us);
     $("rc-intl").textContent = String(counts.intl);
+    $("rc-id-ok").textContent = String(counts.idOk);
     $("rc-fresh").textContent = String(counts.fresh);
     $("rc-startup").textContent = String(counts.startup);
     $("rc-saved").textContent = String(ALL.filter((j) => SAVED_IDS.has(j.id)).length);
@@ -1724,6 +1981,7 @@
     if (f.source) active++;
     if (f.type) active++;
     if (f.hasSalary) active++;
+    if (f.idOk) active++;
     if (f.fresh) active++;
     if (f.startup) active++;
     if (f.region !== "all") active++;
@@ -1738,6 +1996,7 @@
     document.querySelectorAll("[data-region]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(!SAVED_ONLY && !APPLIED_ONLY && btn.dataset.region === ACTIVE_REGION));
     });
+    $("f-id-ok").setAttribute("aria-pressed", String(ID_OK_ONLY));
     $("f-fresh").setAttribute("aria-pressed", String(FRESH_ONLY));
     $("f-startup").setAttribute("aria-pressed", String(STARTUP_ONLY));
     $("f-saved").setAttribute("aria-pressed", String(SAVED_ONLY));
@@ -1748,6 +2007,7 @@
     return {
       q: $("q").value.trim().toLowerCase(),
       region: ACTIVE_REGION,
+      idOk: ID_OK_ONLY,
       fresh: FRESH_ONLY,
       startup: STARTUP_ONLY,
       saved: SAVED_ONLY,
@@ -1795,6 +2055,7 @@
             <h2 class="job-title">${esc(j.title)}</h2>
             ${subParts.length ? `<p class="job-sub">${subParts.join('<span class="sub-sep" aria-hidden="true">&middot;</span>')}</p>` : ""}
             <div class="job-labels">
+              ${j._idEligible ? `<span class="job-label label-id-ok">${esc(idBadgeText(j._idEligible))}</span>` : ""}
               ${j.yc_batch ? `<span class="job-label label-yc">YC ${esc(j.yc_batch)}</span>` : ""}
               ${j.ai_lab_alumni ? `<span class="job-label label-alumni">Ex-${esc(j.ai_lab_alumni)}</span>` : ""}
               ${isApplied ? `<span class="job-label label-applied"><span class="applied-dot" aria-hidden="true"></span>${esc(t("appliedLabel"))}</span>` : ""}
@@ -1889,6 +2150,7 @@
       if (f.saved && !SAVED_IDS.has(j.id)) return false;
       if (f.applied && !APPLIED_IDS.has(j.id)) return false;
       if (!f.saved && !f.applied && f.region !== "all" && j._region !== f.region) return false;
+      if (f.idOk && !j._idEligible) return false;
       if (f.fresh && !(j._postedTs > 0 && (nowTs - j._postedTs) <= NEW_THRESHOLD_MS)) return false;
       if (f.startup && !(j.yc_batch || j.ai_lab_alumni)) return false;
       if (f.category && j.category !== f.category) return false;
@@ -1932,6 +2194,7 @@
       if (f.saved) params.set("tersimpan", "1");
       else if (f.applied) params.set("dilamar", "1");
       else if (f.region !== "all") params.set("wilayah", f.region);
+      if (f.idOk) params.set("id_ok", "1");
       if (f.fresh) params.set("baru", "1");
       if (f.startup) params.set("startup", "1");
       if (f.category) params.set("kategori", f.category);
@@ -1948,6 +2211,7 @@
   function resetFilters(){
     $("q").value = "";
     ACTIVE_REGION = "all";
+    ID_OK_ONLY = false;
     FRESH_ONLY = false;
     STARTUP_ONLY = false;
     SAVED_ONLY = false;
@@ -1964,6 +2228,7 @@
   function initFromUrl(){
     const p = new URLSearchParams(location.search);
     if (p.get("q")) $("q").value = p.get("q");
+    if (p.get("id_ok") === "1") ID_OK_ONLY = true;
     if (p.get("baru") === "1") FRESH_ONLY = true;
     if (p.get("startup") === "1") STARTUP_ONLY = true;
     if (p.get("tersimpan") === "1") SAVED_ONLY = true;
@@ -1978,6 +2243,135 @@
     if (p.get("gaji") === "1") $("f-has-salary").checked = true;
     if (p.get("urut")) $("f-sort").value = p.get("urut");
     syncChipPressed();
+  }
+
+  function getDigestPool(scope){
+    let pool = ALL.slice();
+    if (scope === "id_ok") pool = pool.filter((j) => Boolean(j._idEligible));
+    else if (scope === "startup") pool = pool.filter((j) => Boolean(j.yc_batch || j.ai_lab_alumni));
+    pool.sort((a, b) => b._postedTs - a._postedTs);
+    return pool.slice(0, 10);
+  }
+
+  function getDigestUrl(scope){
+    const origin = (location.origin && location.origin !== "null" && /^https?:/.test(location.origin))
+      ? location.origin
+      : "https://remotejobradar.me";
+    const params = new URLSearchParams();
+    params.set("baru", "1");
+    if (scope === "id_ok") params.set("id_ok", "1");
+    if (scope === "startup") params.set("startup", "1");
+    params.set("lang", CURRENT_LANG);
+    return `${origin}/?${params.toString()}`;
+  }
+
+  function buildDigestShareText(scope, items, url){
+    const headline = scope === "id_ok" ? t("digestHeadlineId")
+      : scope === "startup" ? t("digestHeadlineStartup")
+      : t("digestHeadlineAll");
+    const lines = items.map((j, i) => {
+      const comp = (j.company || "").trim();
+      const sal = (j.salary_text || "").trim();
+      const badge = j._idEligible ? `[${idBadgeText(j._idEligible)}] ` : "";
+      const meta = [comp, sal].filter(Boolean).join(" · ");
+      return `${i + 1}. ${badge}${j.title}${meta ? " | " + meta : ""}`;
+    });
+    return `${headline}\n\n${lines.join("\n")}\n\n${t("digestFooterCta")} ${url}`;
+  }
+
+  function renderDigestModal(){
+    const now = Date.now();
+    const freshCount = ALL.filter((j) => j._postedTs > 0 && (now - j._postedTs) <= NEW_THRESHOLD_MS).length;
+    const dateStr = new Date().toLocaleDateString(CURRENT_LANG === "id" ? "id-ID" : "en-US", {
+      day: "numeric", month: "short", year: "numeric"
+    });
+    $("digest-dialog-sub").textContent = t("digestSub")(dateStr, freshCount);
+
+    const items = getDigestPool(DIGEST_SCOPE);
+    const shareUrl = getDigestUrl(DIGEST_SCOPE);
+    const shareText = buildDigestShareText(DIGEST_SCOPE, items, shareUrl);
+
+    const listHtml = items.map((j, i) => {
+      const comp = (j.company || "").trim();
+      const sal = (j.salary_text || "").trim();
+      const badge = j._idEligible ? `<span class="job-label label-id-ok">${esc(idBadgeText(j._idEligible))}</span>` : "";
+      return `
+        <li class="digest-item">
+          <span class="digest-num">${i + 1}</span>
+          <div class="digest-main">
+            <p class="digest-title">${esc(j.title)}</p>
+            <div class="digest-meta">
+              ${badge}
+              ${comp ? `<span>${esc(comp)}</span>` : ""}
+              ${sal ? `<span class="job-salary-pill">${esc(sal)}</span>` : ""}
+              <span>${esc(formatPosted(j))}</span>
+            </div>
+          </div>
+          ${j.url ? `<a class="digest-apply" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(t("apply"))}</a>` : ""}
+        </li>`;
+    }).join("");
+
+    $("digest-dialog-body").innerHTML = `
+      <div class="digest-tabs" role="tablist" aria-label="${esc(t("digestTitle"))}">
+        <button type="button" class="digest-tab" role="tab" data-digest-scope="all" aria-selected="${DIGEST_SCOPE === "all"}">${esc(t("digestTabAll"))}</button>
+        <button type="button" class="digest-tab" role="tab" data-digest-scope="id_ok" aria-selected="${DIGEST_SCOPE === "id_ok"}">${esc(t("digestTabId"))}</button>
+        <button type="button" class="digest-tab" role="tab" data-digest-scope="startup" aria-selected="${DIGEST_SCOPE === "startup"}">${esc(t("digestTabStartup"))}</button>
+      </div>
+      <ol class="digest-list">${listHtml || `<li class="digest-item"><div class="digest-main"><p class="digest-title">${esc(t("emptyFilterTitle"))}</p></div></li>`}</ol>
+      <div class="digest-share-box">
+        <label for="digest-share-textarea">${esc(t("digestShareLabel"))}</label>
+        <textarea id="digest-share-textarea" class="digest-textarea" readonly>${esc(shareText)}</textarea>
+        <div class="digest-actions">
+          <button type="button" class="digest-btn-primary" id="digest-copy-text">${esc(t("digestCopyText"))}</button>
+          <button type="button" class="digest-btn-secondary" id="digest-copy-link">${esc(t("digestCopyLink"))}</button>
+          <button type="button" class="digest-btn-secondary" id="digest-open-view">${esc(t("digestOpenView"))}</button>
+        </div>
+      </div>
+    `;
+
+    $("digest-dialog-body").querySelectorAll("[data-digest-scope]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        DIGEST_SCOPE = tab.getAttribute("data-digest-scope") || "all";
+        renderDigestModal();
+      });
+    });
+
+    const copyStr = async (str, toastMsg) => {
+      try { await navigator.clipboard.writeText(str); }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = str; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      showToast(toastMsg);
+    };
+
+    $("digest-copy-text").addEventListener("click", () => {
+      copyStr(shareText, t("digestCopiedTextToast"));
+      track("digest_copy_text", { scope: DIGEST_SCOPE });
+    });
+    $("digest-copy-link").addEventListener("click", () => {
+      copyStr(shareUrl, t("digestCopiedLinkToast"));
+      track("digest_copy_link", { scope: DIGEST_SCOPE });
+    });
+    $("digest-open-view").addEventListener("click", () => {
+      resetFilters();
+      FRESH_ONLY = true;
+      if (DIGEST_SCOPE === "id_ok") ID_OK_ONLY = true;
+      if (DIGEST_SCOPE === "startup") STARTUP_ONLY = true;
+      syncChipPressed();
+      applyFilters();
+      $("digest-dialog").close();
+      track("digest_open_view", { scope: DIGEST_SCOPE });
+    });
+  }
+
+  function openDigestModal(){
+    renderDigestModal();
+    const dlg = $("digest-dialog");
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+    track("digest_open", { scope: DIGEST_SCOPE });
   }
 
   function medianOf(nums){
@@ -2092,6 +2486,7 @@
         const s = (j.salary_text || "").trim();
         return Object.assign({}, j, {
           _region: classifyRegion(j),
+          _idEligible: classifyIdEligibility(j),
           _hasSalary: s.length > 0,
           _salaryUsd: parseSalaryMonthlyUsd(s),
           _postedTs: parsePosted(j.posted)
@@ -2105,6 +2500,7 @@
       updateChipCounts();
       initFromUrl();
       applyFilters(false);
+      if (new URLSearchParams(location.search).get("digest") === "1") openDigestModal();
     } catch (err) {
       $("meta").textContent = t("metaError");
       $("grid").innerHTML = `<div class="state-box"><h2>${esc(t("errorTitle"))}</h2><p>${esc(t("errorDesc")(err.message))}</p></div>`;
@@ -2151,6 +2547,13 @@
     });
   });
 
+  $("f-id-ok").addEventListener("click", () => {
+    ID_OK_ONLY = !ID_OK_ONLY;
+    syncChipPressed();
+    applyFilters();
+    track("id_ok_filter", { enabled: ID_OK_ONLY });
+  });
+
   $("f-fresh").addEventListener("click", () => {
     FRESH_ONLY = !FRESH_ONLY;
     syncChipPressed();
@@ -2183,6 +2586,9 @@
 
   $("copy-shortlist").addEventListener("click", copyShortlist);
   $("export-csv").addEventListener("click", exportShortlistCsv);
+  $("digest-modal-btn").addEventListener("click", openDigestModal);
+  $("digest-dialog-close").addEventListener("click", () => $("digest-dialog").close());
+  $("digest-dialog").addEventListener("click", (ev) => { if (ev.target === $("digest-dialog")) $("digest-dialog").close(); });
   $("salary-modal-btn").addEventListener("click", openSalarySnapshot);
   $("salary-dialog-close").addEventListener("click", () => $("salary-dialog").close());
   $("salary-dialog").addEventListener("click", (ev) => { if (ev.target === $("salary-dialog")) $("salary-dialog").close(); });

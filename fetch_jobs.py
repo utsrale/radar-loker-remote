@@ -25,8 +25,9 @@ Autentikasi: MINDCASE_API_KEY (mis. GitHub Actions secret), atau fallback ke
 helper lokal custom.mindcase. API key tidak pernah ditulis di repo.
 
 Usage:
-  python3 fetch_jobs.py            # fetch Mindcase -> data/jobs.json + feed.xml
-  python3 fetch_jobs.py --rss-only # generate feed.xml dari data/jobs.json yang ada
+  python3 fetch_jobs.py              # fetch Mindcase -> data/jobs.json + feed.xml
+  python3 fetch_jobs.py --clean-only # bersihkan, dedupe, tag ID & regen feed.xml
+  python3 fetch_jobs.py --rss-only   # generate feed.xml dari data/jobs.json yang ada
 """
 import hashlib
 import json
@@ -39,7 +40,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import format_datetime
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
@@ -72,16 +73,28 @@ PRICE = {
 }
 LINKEDIN_FLAT = 0.001  # biaya flat per run LinkedIn
 
-INDEED_PER_QUERY = 25
-LINKEDIN_US_PER_QUERY = 12
+INDEED_PER_QUERY = 15
+LINKEDIN_US_PER_QUERY = 10
 LINKEDIN_EU_PER_QUERY = 8
+LINKEDIN_ID_PER_QUERY = 8
 UPWORK_PER_QUERY = 8
-GLASSDOOR_PER_QUERY = 8
-GREENHOUSE_PER_BOARD = 8
+GLASSDOOR_PER_QUERY = 12
+GREENHOUSE_PER_BOARD = 15
+MAX_JOB_AGE_DAYS = 30
+
+SOURCE_PRIORITY = {
+    "greenhouse": 5,
+    "linkedin": 4,
+    "glassdoor": 3,
+    "indeed": 2,
+    "upwork": 1,
+}
 
 GREENHOUSE_BOARDS = [
     "gitlab", "vercel", "figma", "stripe", "anthropic",
     "cloudflare", "datadog", "hubspot", "webflow", "zapier",
+    "coinbase", "airtable", "brex", "gusto", "plaid",
+    "retool", "scaleai", "discord",
 ]
 
 
@@ -270,6 +283,62 @@ def norm_company(name):
     return s.strip()
 
 
+def norm_title(title):
+    if not title:
+        return ""
+    s = re.sub(r"[^a-z0-9]+", " ", str(title).lower())
+    return re.sub(r"\s+", " ", s).strip()
+
+
+NON_TARGET_TITLE_RE = re.compile(
+    r"\b(account executive|business development|bdr|sdr|sales rep|enterprise sales|"
+    r"commercial sales|sales manager|sales director|recruiter|talent acquisition|"
+    r"human resources|legal counsel|attorney|paralegal|registered nurse|physician|"
+    r"therapist|accountant|bookkeeper|tax manager|payroll)\b",
+    re.I,
+)
+
+ID_LOC_RE = re.compile(
+    r"\b(indonesia|jakarta|bandung|surabaya|bali|yogyakarta|jogja|semarang|"
+    r"medan|tangerang|bekasi|depok|bogor)\b",
+    re.I,
+)
+
+APAC_LOC_RE = re.compile(
+    r"\b(apac|asia|southeast asia|singapore|malaysia|philippines|vietnam|"
+    r"thailand|australia|utc\+[6789]|gmt\+[6789]|wib|wita|wit)\b",
+    re.I,
+)
+
+WW_LOC_RE = re.compile(
+    r"\b(worldwide|global|anywhere|work from anywhere|distributed|everywhere|international)\b",
+    re.I,
+)
+
+RESTRICTED_REGION_RE = re.compile(
+    r"\b(united states|usa|u\.s\.|canada|germany|deutschland|uk|united kingdom|"
+    r"france|spain|netherlands|poland|italy|sweden|ireland|switzerland|europe|"
+    r"emea|north america|latam|mexico|colombia|brazil)\b|,\s*(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b",
+    re.I,
+)
+
+HYBRID_ONLY_RE = re.compile(r"\b(hybrid|in-office|on-site|onsite)\b", re.I)
+
+
+def classify_id_eligibility(job):
+    loc = clean(job.get("location"))
+    src = clean(job.get("source")).lower()
+    if ID_LOC_RE.search(loc):
+        return "indonesia"
+    if src == "upwork":
+        return "worldwide"
+    if (WW_LOC_RE.search(loc) or loc.lower() == "remote") and not RESTRICTED_REGION_RE.search(loc):
+        return "worldwide"
+    if APAC_LOC_RE.search(loc) and not HYBRID_ONLY_RE.search(loc):
+        return "apac"
+    return ""
+
+
 def infer_category(title, department=""):
     hay = f"{title} {department}".lower()
     rules = [
@@ -282,11 +351,89 @@ def infer_category(title, department=""):
         ("content-writer", ("writer", "copywriter", "editor", "content ", "technical writing", "documentation")),
         ("digital-marketing", ("marketing", "seo", "growth", "paid social", "demand gen", "social media", "communications")),
         ("video-editor", ("video", "motion", "multimedia", "animator")),
+        ("web-developer", (
+            "developer", "engineer", "frontend", "front-end", "backend", "back-end",
+            "full stack", "fullstack", "software", "devops", "sre", "site reliability",
+            "qa ", "quality assurance", "security", "platform", "infrastructure", "web ",
+            "react", "node", "typescript", "javascript", "python", "ruby", "golang",
+            "java", "ios", "android", "mobile", "cloud", "architect", "systems",
+        )),
     ]
     for cat, kws in rules:
         if any(kw in hay for kw in kws):
             return cat
-    return "web-developer"
+    return None
+
+
+def is_fresh_enough(job, now_dt=None):
+    now_dt = now_dt or datetime.now(timezone.utc)
+    dt = _parse_posted_dt(job.get("posted"), now_dt=now_dt)
+    if dt is None:
+        return job.get("source") in ("upwork", "glassdoor")
+    return (now_dt - dt).days <= MAX_JOB_AGE_DAYS
+
+
+def _job_score(job, now_dt):
+    score = SOURCE_PRIORITY.get(job.get("source"), 0)
+    if clean(job.get("salary_text")):
+        score += 4
+    if job.get("yc_batch") or job.get("ai_lab_alumni"):
+        score += 3
+    dt = _parse_posted_dt(job.get("posted"), now_dt=now_dt)
+    ts = dt.timestamp() if dt else 0.0
+    return (score, ts)
+
+
+def dedupe_jobs(jobs, now_dt=None):
+    now_dt = now_dt or datetime.now(timezone.utc)
+    by_url = {}
+    url_order = []
+    for job in jobs:
+        ukey = job["url"].split("?")[0].lower() if clean(job.get("url")) else ""
+        if ukey:
+            if ukey in by_url:
+                if _job_score(job, now_dt) > _job_score(by_url[ukey], now_dt):
+                    by_url[ukey] = job
+            else:
+                by_url[ukey] = job
+                url_order.append(ukey)
+        else:
+            url_order.append(job)
+
+    candidates = [by_url[k] if isinstance(k, str) else k for k in url_order]
+    by_tc = {}
+    for job in candidates:
+        nt = norm_title(job.get("title"))
+        nc = norm_company(job.get("company"))
+        if nc:
+            tckey = ("tc", nt, nc)
+        else:
+            tckey = ("ts", nt, clean(job.get("source")).lower())
+        if tckey in by_tc:
+            if _job_score(job, now_dt) > _job_score(by_tc[tckey], now_dt):
+                by_tc[tckey] = job
+        else:
+            by_tc[tckey] = job
+    return list(by_tc.values())
+
+
+def clean_and_enrich_job(job, now_dt=None):
+    title = clean(job.get("title"))
+    if not title:
+        return None
+    src = clean(job.get("source")).lower()
+    inferred = infer_category(title, job.get("employment_type", ""))
+    if src == "greenhouse":
+        if inferred is None:
+            return None
+        job["category"] = inferred
+    if NON_TARGET_TITLE_RE.search(title):
+        if job.get("category") == "web-developer" or inferred is None:
+            return None
+    if not is_fresh_enough(job, now_dt=now_dt):
+        return None
+    job["id_eligibility"] = classify_id_eligibility(job)
+    return job
 
 
 def load_startup_signals():
@@ -361,6 +508,8 @@ def normalize(row, source, category):
         remote_type = "remote" if (row.get("remoteAllowed") or "remote" in location.lower()) else "other"
         employment = clean(row.get("department"))
         category = category or infer_category(title, employment)
+        if not category:
+            return None
     elif source == "glassdoor":
         location = clean(row.get("location")) or location_text(row, "Remote")
         remote_type = "remote"
@@ -412,13 +561,13 @@ def build_queries():
     }, "greenhouse", "", False))
 
     for category, query in CATEGORIES:
-        # Indeed global: US, Canada, Germany (UK kurang stabil di upstream Mindcase).
-        for country in ("US", "CA", "DE"):
+        # Indeed global: US, Canada, Germany, Indonesia (UK kurang stabil di upstream Mindcase).
+        for country in ("US", "CA", "DE", "ID"):
             queries.append((f"indeed/{country}/{category}", "indeed/jobs", {
                 "keyword": query, "country": country, "remote": "remote",
                 "sort": "date", "maxItems": INDEED_PER_QUERY,
-            }, "indeed", category, False))
-        # LinkedIn global: United States & European Union; filter remote masih
+            }, "indeed", category, country == "ID"))
+        # LinkedIn global: United States, European Union, Indonesia; filter remote masih
         # meloloskan hybrid, jadi disaring ulang di add_rows().
         queries.append((f"linkedin/US/{category}", "linkedin/jobs", {
             "jobTitles": query, "locations": "United States",
@@ -427,6 +576,10 @@ def build_queries():
         queries.append((f"linkedin/EU/{category}", "linkedin/jobs", {
             "jobTitles": query, "locations": "European Union",
             "workplaceType": ["remote"], "maxResults": LINKEDIN_EU_PER_QUERY,
+        }, "linkedin", category, False))
+        queries.append((f"linkedin/ID/{category}", "linkedin/jobs", {
+            "jobTitles": query, "locations": "Indonesia",
+            "workplaceType": ["remote"], "maxResults": LINKEDIN_ID_PER_QUERY,
         }, "linkedin", category, False))
         # Glassdoor global: Remote, 7 hari terakhir
         queries.append((f"glassdoor/{category}", "glassdoor/jobs", {
@@ -440,10 +593,29 @@ def build_queries():
     return queries
 
 
-def _parse_posted_dt(raw):
+def _parse_posted_dt(raw, now_dt=None):
     text = clean(raw)
     if not text:
         return None
+    low = text.lower()
+    now_dt = now_dt or datetime.now(timezone.utc)
+    if low in ("today", "just now", "baru"):
+        return now_dt
+    if low in ("yesterday", "kemarin"):
+        return now_dt - timedelta(days=1)
+    rel = re.search(r"(\d+)\s*(min|hour|jam|day|hari|week|minggu|month|bulan)", low)
+    if rel and not re.match(r"^\d{4}-\d{2}-\d{2}", low):
+        n = int(rel.group(1))
+        u = rel.group(2)
+        if u in ("min",):
+            return now_dt - timedelta(minutes=n)
+        if u in ("hour", "jam"):
+            return now_dt - timedelta(hours=n)
+        if u in ("day", "hari"):
+            return now_dt - timedelta(days=n)
+        if u in ("week", "minggu"):
+            return now_dt - timedelta(weeks=n)
+        return now_dt - timedelta(days=30 * n)
     for fmt in ("%Y-%m-%d", "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ"):
         try:
             dt = datetime.strptime(text, fmt)
@@ -516,8 +688,41 @@ def main():
         write_rss(data.get("jobs", []), (data.get("meta") or {}).get("fetched_at"))
         return 0
 
+    if "--clean-only" in sys.argv[1:]:
+        if not OUT.exists():
+            print(f"Data tidak ditemukan: {OUT}")
+            return 1
+        now_dt = datetime.now(timezone.utc)
+        data = json.loads(OUT.read_text(encoding="utf-8"))
+        raw_jobs = data.get("jobs", [])
+        cleaned = []
+        for j in raw_jobs:
+            res = clean_and_enrich_job(dict(j), now_dt=now_dt)
+            if res is not None:
+                cleaned.append(res)
+        jobs = dedupe_jobs(cleaned, now_dt=now_dt)
+        per_source = {}
+        id_friendly_count = 0
+        for j in jobs:
+            per_source[j["source"]] = per_source.get(j["source"], 0) + 1
+            if j.get("id_eligibility"):
+                id_friendly_count += 1
+        meta = dict(data.get("meta") or {})
+        meta["total"] = len(jobs)
+        meta["per_source"] = per_source
+        meta["id_friendly_count"] = id_friendly_count
+        meta["cleaned_at"] = now_dt.isoformat()
+        payload = {"meta": meta, "jobs": jobs}
+        OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_rss(jobs, meta.get("fetched_at") or meta["cleaned_at"])
+        print(f"Cleaned: {len(raw_jobs)} -> {len(jobs)} loker unik (<= {MAX_JOB_AGE_DAYS} hari)")
+        print(f"Per sumber: {per_source}")
+        print(f"Bisa dari Indonesia (id/worldwide/apac): {id_friendly_count}")
+        return 0
+
     jobs, seen, stats, errors = [], set(), {}, []
     est_cost, actual_costs = 0.0, []
+    now_dt = datetime.now(timezone.utc)
 
     def add_rows(rows, source, category, saring_remote):
         added = 0
@@ -529,6 +734,9 @@ def main():
                 continue
             if source == "linkedin" and job["remote_type"] != "remote":
                 continue
+            job = clean_and_enrich_job(job, now_dt=now_dt)
+            if not job:
+                continue
             key = job["url"].split("?")[0].lower() if job["url"] else \
                 f"{job['title'].lower()}|{job['company'].lower()}|{source}"
             if key in seen:
@@ -539,7 +747,7 @@ def main():
         return added
 
     queries = build_queries()
-    # 4 worker paralel: 32 query sekuensial memakan ~7 menit.
+    # 4 worker paralel: query sekuensial memakan waktu lama.
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda q: run_api(q[1], q[2]), queries))
 
@@ -569,16 +777,22 @@ def main():
             job["ai_lab_alumni"] = alumni_map[key]["lab"]
             alumni_hits += 1
 
+    jobs = dedupe_jobs(jobs, now_dt=now_dt)
+
     per_source = {}
+    id_friendly_count = 0
     for job in jobs:
         per_source[job["source"]] = per_source.get(job["source"], 0) + 1
+        if job.get("id_eligibility"):
+            id_friendly_count += 1
 
     payload = {
         "meta": {
-            "fetched_at": datetime.now(timezone.utc).isoformat(),
+            "fetched_at": now_dt.isoformat(),
             "source": "Mindcase APIs (indeed/jobs, linkedin/jobs, upwork/jobs, greenhouse/jobs, glassdoor/jobs, ycombinator/founders-dataset, startups/ai-lab-alumni)",
             "total": len(jobs),
             "per_source": per_source,
+            "id_friendly_count": id_friendly_count,
             "yc_matches": yc_hits,
             "ai_lab_alumni_matches": alumni_hits,
             "estimated_cost_usd": round(est_cost, 4),
