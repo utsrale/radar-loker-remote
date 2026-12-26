@@ -1391,7 +1391,7 @@
       copyShortlistToast: "Shortlist disalin ke clipboard.",
       exportCsv: "Export CSV",
       emptyAppliedTitle: "Belum ada loker yang ditandai dilamar",
-      emptyAppliedDesc: "Saat kamu klik tombol Lamar atau ikon centang di loker, statusnya otomatis tersimpan di sini.",
+      emptyAppliedDesc: "Klik tombol Tandai pada loker yang sudah benar-benar kamu lamar agar tersimpan di sini.",
       salarySnapBtn: "Ringkasan Gaji",
       salarySnapAria: "Buka ringkasan gaji dari dataset saat ini",
       salarySnapTitle: "Ringkasan Gaji",
@@ -1535,7 +1535,7 @@
       copyShortlistToast: "Shortlist copied to clipboard.",
       exportCsv: "Export CSV",
       emptyAppliedTitle: "No applied jobs tracked yet",
-      emptyAppliedDesc: "Clicking Apply or the checkmark icon on any listing tracks it here on your device.",
+      emptyAppliedDesc: "Click the Mark button on any listing after you finish applying to track it here.",
       salarySnapBtn: "Salary Snapshot",
       salarySnapAria: "Open salary snapshot from live dataset",
       salarySnapTitle: "Salary Snapshot",
@@ -2426,13 +2426,6 @@
     const detailApply = $("detail-apply-link");
     if (detailApply) {
       detailApply.addEventListener("click", () => {
-        if (!APPLIED_IDS.has(j.id)) {
-          APPLIED_IDS.add(j.id);
-          persistIdSet(APPLIED_KEY, APPLIED_IDS);
-          updateChipCounts();
-          showToast(t("appliedAddedToast"));
-          setTimeout(() => applyFilters(false, false), 0);
-        }
         track("apply_click", { source: j.source, category: j.category, region: j._region, has_salary: j._hasSalary, from: "detail_modal" });
       });
     }
@@ -2691,25 +2684,6 @@
       const id = applyLink.getAttribute("data-apply-id");
       const applyJob = ALL.find((j) => j.id === id);
       if (applyJob) {
-        if (!APPLIED_IDS.has(id)) {
-          APPLIED_IDS.add(id);
-          persistIdSet(APPLIED_KEY, APPLIED_IDS);
-          updateChipCounts();
-          const row = applyLink.closest(".job-row");
-          const appliedBtn = row ? row.querySelector("[data-applied-id]") : null;
-          if (appliedBtn) {
-            appliedBtn.setAttribute("aria-pressed", "true");
-            appliedBtn.innerHTML = buildAppliedSvg(true);
-            appliedBtn.setAttribute("aria-label", t("appliedRemoveAria")(applyJob.title));
-          }
-          const labels = row ? row.querySelector(".job-signals") : null;
-          if (labels && !labels.querySelector(".label-applied")) {
-            labels.hidden = false;
-            labels.insertAdjacentHTML("afterbegin", `<span class="job-label label-applied">${esc(t("appliedLabel"))}</span>`);
-          }
-          showToast(t("appliedAddedToast"));
-          setTimeout(() => applyFilters(false, false), 0);
-        }
         track("apply_click", { source: applyJob.source, category: applyJob.category, region: applyJob._region, has_salary: applyJob._hasSalary });
       }
       return;
