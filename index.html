@@ -1391,7 +1391,7 @@
       copyShortlistToast: "Shortlist disalin ke clipboard.",
       exportCsv: "Export CSV",
       emptyAppliedTitle: "Belum ada loker yang ditandai dilamar",
-      emptyAppliedDesc: "Klik tombol Tandai pada loker yang sudah benar-benar kamu lamar agar tersimpan di sini.",
+      emptyAppliedDesc: "Klik tombol Dilamar pada loker yang sudah benar-benar kamu lamar agar tersimpan di sini.",
       salarySnapBtn: "Ringkasan Gaji",
       salarySnapAria: "Buka ringkasan gaji dari dataset saat ini",
       salarySnapTitle: "Ringkasan Gaji",
@@ -1432,7 +1432,7 @@
         : `${shown} dari ${total} loker`,
       showMore: (rem) => `Tampilkan lebih banyak (${rem} tersisa)`,
       newTag: "Baru",
-      apply: "Lamar",
+      apply: "Buka loker ↗",
       saveAddAria: (title) => `Simpan loker: ${title}`,
       saveRemoveAria: (title) => `Hapus dari tersimpan: ${title}`,
       savedAddedToast: "Loker disimpan.",
@@ -1535,7 +1535,7 @@
       copyShortlistToast: "Shortlist copied to clipboard.",
       exportCsv: "Export CSV",
       emptyAppliedTitle: "No applied jobs tracked yet",
-      emptyAppliedDesc: "Click the Mark button on any listing after you finish applying to track it here.",
+      emptyAppliedDesc: "Click the Applied button on any listing after you finish applying to track it here.",
       salarySnapBtn: "Salary Snapshot",
       salarySnapAria: "Open salary snapshot from live dataset",
       salarySnapTitle: "Salary Snapshot",
@@ -1576,7 +1576,7 @@
         : `${shown} of ${total} jobs`,
       showMore: (rem) => `Show more jobs (${rem} remaining)`,
       newTag: "New",
-      apply: "Apply",
+      apply: "View job ↗",
       saveAddAria: (title) => `Save job: ${title}`,
       saveRemoveAria: (title) => `Remove saved job: ${title}`,
       savedAddedToast: "Job saved.",
@@ -1983,8 +1983,8 @@
   }
 
   function buildAppliedSvg(applied){
-    if (CURRENT_LANG === "id") return applied ? "Dilamar" : "Tandai";
-    return applied ? "Applied" : "Mark";
+    if (CURRENT_LANG === "id") return applied ? "✓ Dilamar" : "Dilamar";
+    return applied ? "✓ Applied" : "Applied";
   }
 
   function renderJobCard(j){
