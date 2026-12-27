@@ -1118,13 +1118,10 @@
   }
   .role-strip-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
+    gap: 6px 8px;
   }
-  .role-strip-bar::-webkit-scrollbar { display: none; }
   .role-strip-label {
     font-size: 12px;
     font-weight: 500;
@@ -1289,7 +1286,7 @@
     </div>
     <div class="role-strip-bar" id="role-strip-bar" role="group" aria-label="Pick your role">
       <span class="role-strip-label" id="role-strip-label">Pick your role:</span>
-      <div class="pills-cluster" id="role-strip" style="flex-wrap: nowrap;"></div>
+      <div class="pills-cluster" id="role-strip"></div>
     </div>
   </div>
 
@@ -1486,6 +1483,7 @@
   "use strict";
 
   const IDR_PER_USD = 16000;
+  const MIN_SANE_MONTHLY_USD = 200;
   const MAX_SANE_MONTHLY_USD = 30000;
   const PAGE_SIZE = 30;
   const NEW_THRESHOLD_MS = 3 * 86400e3;
@@ -1643,7 +1641,7 @@
       snapColCount: "Jumlah",
       snapColMedian: "Median (est.)",
       snapColRange: "Rentang (est.)",
-      snapNote: "Estimasi dihitung dari teks gaji yang dapat diparse ke USD/bulan (kurs Rp16.000/USD). Nilai di atas USD 30.000/bulan dikecualikan dari statistik dan urutan.",
+      snapNote: "Estimasi dihitung dari teks gaji yang dapat diparse ke USD/bulan (kurs Rp16.000/USD). Anggaran proyek fixed-price serta nilai di bawah USD 200/bulan atau di atas USD 30.000/bulan dikecualikan dari statistik dan urutan.",
       filtersToggle: "Filter",
       labelCategory: "Kategori",
       allCategories: "Semua kategori",
@@ -1801,7 +1799,7 @@
       snapColCount: "Count",
       snapColMedian: "Median (est.)",
       snapColRange: "Range (est.)",
-      snapNote: "Estimates are parsed to USD/month (reference rate Rp16,000/USD). Values above USD 30,000/month are excluded from sorting and snapshot stats.",
+      snapNote: "Estimates are parsed to USD/month (reference rate Rp16,000/USD). Fixed-price project budgets and values below USD 200/month or above USD 30,000/month are excluded from sorting and snapshot stats.",
       filtersToggle: "Filters",
       labelCategory: "Category",
       allCategories: "All categories",
@@ -1979,6 +1977,8 @@
     if (!text) return null;
     const raw = String(text).trim();
     if (!raw) return null;
+    const lower = raw.toLowerCase();
+    if (/\b(fixed|project|proyek)\b/.test(lower)) return null;
     const isIdr = /\b(rp|idr)\b/i.test(raw) || /\brp\.?\s*\d/i.test(raw);
     const isUsd = /\$|\busd\b/i.test(raw);
     if (!isIdr && !isUsd) return null;
@@ -2003,16 +2003,16 @@
     let amount = nums.length >= 2 ? (nums[0] + nums[1]) / 2 : nums[0];
     if (isIdr) amount = amount / IDR_PER_USD;
 
-    const lower = raw.toLowerCase();
     let monthly;
-    if (/\b(year|tahun|yr|annum|annually)\b/.test(lower)) monthly = amount / 12;
-    else if (/\b(week|minggu|wk)\b/.test(lower)) monthly = amount * 4.33;
-    else if (/\b(day|hari)\b/.test(lower)) monthly = amount * 22;
-    else if (/\b(hour|jam|hr)\b/.test(lower)) monthly = amount * 160;
+    if (/\b(year|yearly|tahun|tahunan|yr|annum|annual|annually)\b/.test(lower)) monthly = amount / 12;
+    else if (/\b(month|monthly|bulan|bulanan|mo)\b/.test(lower)) monthly = amount;
+    else if (/\b(week|weekly|minggu|mingguan|wk)\b/.test(lower)) monthly = amount * 4.33;
+    else if (/\b(day|daily|hari|harian)\b/.test(lower)) monthly = amount * 22;
+    else if (/\b(hour|hourly|jam|hr|hrs)\b/.test(lower)) monthly = amount * 160;
     else if (!isIdr && amount >= 10000) monthly = amount / 12;
     else monthly = amount;
 
-    if (!Number.isFinite(monthly) || monthly <= 0 || monthly > MAX_SANE_MONTHLY_USD) return null;
+    if (!Number.isFinite(monthly) || monthly < MIN_SANE_MONTHLY_USD || monthly > MAX_SANE_MONTHLY_USD) return null;
     return monthly;
   }
 
@@ -2281,8 +2281,12 @@
   }
 
   function syncChipPressed(){
+    const isAllClean = !SAVED_ONLY && !APPLIED_ONLY && !ID_OK_ONLY && !FRESH_ONLY && !STARTUP_ONLY && ACTIVE_REGION === "all";
     document.querySelectorAll("[data-region]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(!SAVED_ONLY && !APPLIED_ONLY && btn.dataset.region === ACTIVE_REGION));
+      const pressed = btn.dataset.region === "all"
+        ? isAllClean
+        : (!SAVED_ONLY && !APPLIED_ONLY && btn.dataset.region === ACTIVE_REGION);
+      btn.setAttribute("aria-pressed", String(pressed));
     });
     $("f-id-ok").setAttribute("aria-pressed", String(ID_OK_ONLY));
     $("f-fresh").setAttribute("aria-pressed", String(FRESH_ONLY));
@@ -3053,6 +3057,11 @@
       SAVED_ONLY = false;
       APPLIED_ONLY = false;
       ACTIVE_REGION = btn.dataset.region;
+      if (ACTIVE_REGION === "all") {
+        ID_OK_ONLY = false;
+        FRESH_ONLY = false;
+        STARTUP_ONLY = false;
+      }
       syncChipPressed();
       withMindcase(() => applyFilters());
       track("region_filter", { region: ACTIVE_REGION });
