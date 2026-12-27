@@ -1078,6 +1078,136 @@
     padding-top: 14px;
     border-top: 1px solid var(--color-hairline);
   }
+
+  /* ── 1-Click Instant Presets & Role Insight Card ──────────── */
+  .instant-wrap { margin-bottom: 12px; }
+  .instant-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .instant-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-interactive);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: var(--shadow-subtle);
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .instant-btn:hover { background: var(--color-surface-alt); border-color: #d4d4d4; }
+  .instant-btn[aria-pressed="true"] {
+    background: var(--color-ink-soft);
+    border-color: var(--color-ink-soft);
+    color: var(--color-surface-alt);
+  }
+  .instant-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .role-strip-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .role-strip-bar::-webkit-scrollbar { display: none; }
+  .role-strip-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-mid-gray);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border-radius: var(--radius-interactive);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .role-pill:hover { background: var(--color-canvas); }
+  .role-pill[aria-pressed="true"] {
+    background: var(--color-ink-soft);
+    border-color: var(--color-ink-soft);
+    color: var(--color-surface-alt);
+  }
+  .role-insight-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 12px;
+    padding: 14px 20px;
+    border-radius: var(--radius-cards);
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    box-shadow: var(--shadow-subtle);
+  }
+  .role-insight-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .role-insight-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--color-ink); }
+  .role-insight-metrics {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-mid-gray);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .role-insight-metrics strong { color: var(--color-ink); font-weight: 600; }
+  .role-insight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .x-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: var(--radius-interactive);
+    background: var(--color-ink);
+    color: var(--color-surface-alt);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .x-share-btn:hover { background: #262626; }
+  .snap-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-hairline);
+  }
+  @media (max-width: 760px) {
+    .instant-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -1138,6 +1268,31 @@
 </section>
 
 <div class="container filter-bar-wrap">
+  <div class="instant-wrap" aria-label="Quick presets">
+    <div class="instant-strip" id="instant-strip">
+      <button type="button" class="instant-btn" id="preset-top-pay" aria-pressed="false">
+        <span id="preset-top-pay-label">Highest Salary</span>
+        <span class="instant-count" id="preset-pay-count">0</span>
+      </button>
+      <button type="button" class="instant-btn" id="preset-id-ok" aria-pressed="false">
+        <span id="preset-id-ok-label">Open to Indonesia</span>
+        <span class="instant-count" id="preset-id-count">0</span>
+      </button>
+      <button type="button" class="instant-btn" id="preset-startup" aria-pressed="false">
+        <span id="preset-startup-label">YC &amp; AI Startups</span>
+        <span class="instant-count" id="preset-startup-count">0</span>
+      </button>
+      <button type="button" class="instant-btn" id="preset-salary-snap" aria-haspopup="dialog" aria-controls="salary-dialog">
+        <span id="preset-salary-snap-label">Pay by Role</span>
+        <span class="instant-count" aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <div class="role-strip-bar" id="role-strip-bar" role="group" aria-label="Pick your role">
+      <span class="role-strip-label" id="role-strip-label">Pick your role:</span>
+      <div class="pills-cluster" id="role-strip" style="flex-wrap: nowrap;"></div>
+    </div>
+  </div>
+
   <div class="filter-bar" role="region" aria-label="Search and filters">
     <div class="filter-row-main">
       <div class="search-wrap">
@@ -1248,6 +1403,17 @@
       <button type="button" class="shortlist-btn" id="export-csv">
         <span id="export-csv-label">Export CSV</span>
       </button>
+    </div>
+  </div>
+
+  <div class="role-insight-card" id="role-insight-card" hidden>
+    <div class="role-insight-main">
+      <p class="role-insight-title" id="role-insight-title"></p>
+      <p class="role-insight-metrics" id="role-insight-metrics"></p>
+    </div>
+    <div class="role-insight-actions">
+      <a class="x-share-btn" id="role-share-x" href="#" target="_blank" rel="noopener noreferrer">Share on X</a>
+      <button type="button" class="shortlist-btn" id="role-clear-btn">All roles</button>
     </div>
   </div>
 
@@ -1523,6 +1689,19 @@
       footerAttributionHtml: `Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a>`,
       footerDisclaimer: "Lokasi dan syarat wilayah ditampilkan apa adanya dari sumber. Pastikan syarat negara atau zona waktu langsung di halaman lowongan aslinya.",
       footerPrivacy: "Privasi: Tanpa akun atau login. Situs ini memakai analitik anonim dan badge Mindcase yang menjalankan cek bot serta menyimpan IP yang diacak (hashed).",
+      presetTopPay: "Gaji Tertinggi",
+      presetIdOk: "Bisa dari Indonesia",
+      presetStartup: "Startup YC & AI",
+      presetSalarySnap: "Cek Gaji per Role",
+      roleStripLabel: "Pilih bidangmu:",
+      roleStripAria: "Pilih bidang pekerjaan",
+      roleClearBtn: "Semua bidang",
+      shareOnX: "Bagikan ke X",
+      roleInsightJobs: (n) => `${n} loker aktif`,
+      roleInsightMedian: (val) => `Median est. ${val}/bln`,
+      roleInsightIdOk: (n) => `${n} bisa dari Indonesia`,
+      roleShareText: (role, total, medianStr, idCount) => `Loker remote ${role} aktif sekarang: ${total} posisi${medianStr ? ` (median est. ${medianStr}/bln)` : ""}${idCount ? `, ${idCount} bisa dari Indonesia` : ""}. Filter gratis tanpa login:`,
+      salaryShareText: (count, medianStr) => `Estimasi median gaji remote global dari ${count} loker aktif minggu ini: ${medianStr}/bln. Cek gaji per bidang tanpa login:`,
       categories: {
         "data-analyst": "Data Analyst",
         "web-developer": "Web Developer",
@@ -1668,6 +1847,19 @@
       footerAttributionHtml: `Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a>`,
       footerDisclaimer: "Locations and regional eligibility are shown verbatim from the source. Always verify country or timezone requirements on the original listing.",
       footerPrivacy: "Privacy: No account or login required. This site uses anonymous analytics and the Mindcase badge, which runs bot checks and stores hashed IP addresses.",
+      presetTopPay: "Highest Salary",
+      presetIdOk: "Open to Indonesia",
+      presetStartup: "YC & AI Startups",
+      presetSalarySnap: "Pay by Role",
+      roleStripLabel: "Pick your role:",
+      roleStripAria: "Pick your role",
+      roleClearBtn: "All roles",
+      shareOnX: "Share on X",
+      roleInsightJobs: (n) => `${n} active roles`,
+      roleInsightMedian: (val) => `Est. median ${val}/mo`,
+      roleInsightIdOk: (n) => `${n} open to Indonesia`,
+      roleShareText: (role, total, medianStr, idCount) => `${role} remote jobs right now: ${total} active roles${medianStr ? ` (est. median ${medianStr}/mo)` : ""}${idCount ? `, ${idCount} open to Indonesia` : ""}. Browse & filter free:`,
+      salaryShareText: (count, medianStr) => `Live remote salary snapshot across ${count} active listings: ${medianStr}/mo median. Check pay by role free:`,
       categories: {
         "data-analyst": "Data Analyst",
         "web-developer": "Web Developer",
@@ -1932,6 +2124,14 @@
     $("footer-attribution").innerHTML = t("footerAttributionHtml");
     $("footer-disclaimer").textContent = t("footerDisclaimer");
     $("footer-privacy").textContent = t("footerPrivacy");
+    $("preset-top-pay-label").textContent = t("presetTopPay");
+    $("preset-id-ok-label").textContent = t("presetIdOk");
+    $("preset-startup-label").textContent = t("presetStartup");
+    $("preset-salary-snap-label").textContent = t("presetSalarySnap");
+    $("role-strip-label").textContent = t("roleStripLabel");
+    $("role-strip-bar").setAttribute("aria-label", t("roleStripAria"));
+    $("role-share-x").textContent = t("shareOnX");
+    $("role-clear-btn").textContent = t("roleClearBtn");
     $("lang-toggle-text").textContent = t("langToggleText");
     $("lang-toggle").setAttribute("aria-label", t("langToggleAria"));
 
@@ -1956,6 +2156,10 @@
     sortEl.options[3].textContent = t("sortTitle");
     sortEl.value = curSort;
 
+    if (ALL.length) {
+      renderRoleStrip();
+      updateRoleInsight($("f-category").value);
+    }
     updateMetaLine();
   }
 
@@ -1980,8 +2184,58 @@
       types.map((tp) => `<option value="${esc(tp.toLowerCase())}">${esc(tp)}</option>`).join("");
   }
 
+  function buildXIntentUrl(text, url){
+    return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  }
+
+  function getSiteOrigin(){
+    return (location.origin && location.origin !== "null" && /^https?:/.test(location.origin))
+      ? location.origin
+      : "https://remotejobradar.me";
+  }
+
+  function renderRoleStrip(){
+    const counts = new Map();
+    for (const j of ALL) {
+      if (!j.category) continue;
+      counts.set(j.category, (counts.get(j.category) || 0) + 1);
+    }
+    const curCat = $("f-category").value;
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    $("role-strip").innerHTML = sorted.map(([cat, count]) => `
+      <button type="button" class="role-pill" data-role-cat="${esc(cat)}" aria-pressed="${String(curCat === cat)}">
+        <span>${esc(catLabel(cat))}</span>
+        <span class="side-count">${count}</span>
+      </button>`).join("");
+  }
+
+  function updateRoleInsight(cat){
+    const card = $("role-insight-card");
+    if (!cat || !ALL.length) {
+      card.hidden = true;
+      return;
+    }
+    const roleJobs = ALL.filter((j) => j.category === cat);
+    const total = roleJobs.length;
+    const median = medianOf(roleJobs.map((j) => j._salaryUsd).filter((v) => v != null));
+    const medianStr = median != null ? fmtUsd(median) : "";
+    const idCount = roleJobs.filter((j) => Boolean(j._idEligible)).length;
+    const roleName = catLabel(cat);
+
+    $("role-insight-title").textContent = roleName;
+    const parts = [`<span><strong>${total}</strong> ${esc(t("roleInsightJobs")(total).replace(/^\d+\s*/, ""))}</span>`];
+    if (medianStr) parts.push(`<span>·</span><span><strong>${esc(medianStr)}</strong>/mo (${esc(CURRENT_LANG === "id" ? "median est." : "est. median")})</span>`);
+    if (idCount) parts.push(`<span>·</span><span><strong>${idCount}</strong> ${esc(CURRENT_LANG === "id" ? "bisa dari Indonesia" : "open to Indonesia")}</span>`);
+    $("role-insight-metrics").innerHTML = parts.join("");
+
+    const shareUrl = `${getSiteOrigin()}/?kategori=${encodeURIComponent(cat)}&lang=${CURRENT_LANG}`;
+    const shareText = t("roleShareText")(roleName, total, medianStr, idCount);
+    $("role-share-x").href = buildXIntentUrl(shareText, shareUrl);
+    card.hidden = false;
+  }
+
   function updateChipCounts(){
-    const counts = { all: ALL.length, global: 0, us: 0, intl: 0, idOk: 0, fresh: 0, startup: 0 };
+    const counts = { all: ALL.length, global: 0, us: 0, intl: 0, idOk: 0, fresh: 0, startup: 0, hasPay: 0 };
     const now = Date.now();
     for (const j of ALL) {
       if (j._region === "global") counts.global++;
@@ -1990,11 +2244,15 @@
       if (j._idEligible) counts.idOk++;
       if (j._postedTs > 0 && (now - j._postedTs) <= NEW_THRESHOLD_MS) counts.fresh++;
       if (j.yc_batch || j.ai_lab_alumni) counts.startup++;
+      if (j._hasSalary) counts.hasPay++;
     }
     $("rc-all").textContent = String(counts.all);
     $("stat-total").textContent = String(counts.all);
     $("stat-id-ok").textContent = String(counts.idOk);
     $("stat-fresh").textContent = String(counts.fresh);
+    $("preset-pay-count").textContent = String(counts.hasPay);
+    $("preset-id-count").textContent = String(counts.idOk);
+    $("preset-startup-count").textContent = String(counts.startup);
     $("rc-global").textContent = String(counts.global);
     $("rc-us").textContent = String(counts.us);
     $("rc-intl").textContent = String(counts.intl);
@@ -2031,6 +2289,14 @@
     $("f-startup").setAttribute("aria-pressed", String(STARTUP_ONLY));
     $("f-saved").setAttribute("aria-pressed", String(SAVED_ONLY));
     $("f-applied").setAttribute("aria-pressed", String(APPLIED_ONLY));
+    const topPayActive = $("f-has-salary").checked && $("f-sort").value === "salary_desc";
+    $("preset-top-pay").setAttribute("aria-pressed", String(topPayActive));
+    $("preset-id-ok").setAttribute("aria-pressed", String(ID_OK_ONLY));
+    $("preset-startup").setAttribute("aria-pressed", String(STARTUP_ONLY));
+    const curCat = $("f-category").value;
+    $("role-strip").querySelectorAll("[data-role-cat]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-role-cat") === curCat));
+    });
   }
 
   function currentFilters(){
@@ -2254,6 +2520,8 @@
     if (f.sort === "salary_desc") { noteEl.textContent = t("salaryNote"); noteEl.hidden = false; }
     else { noteEl.hidden = true; }
 
+    syncChipPressed();
+    updateRoleInsight(f.category);
     renderGrid(jobs, f);
 
     if (pushUrl) {
@@ -2358,6 +2626,11 @@
     const items = getDigestPool(DIGEST_SCOPE);
     const shareUrl = getDigestUrl(DIGEST_SCOPE);
     const shareText = buildDigestShareText(DIGEST_SCOPE, items, shareUrl);
+    const xHeadline = DIGEST_SCOPE === "id_ok" ? t("digestHeadlineId")
+      : DIGEST_SCOPE === "startup" ? t("digestHeadlineStartup")
+      : t("digestHeadlineAll");
+    const xPreview = items.slice(0, 3).map((j, i) => `${i + 1}. ${j.title}${j.salary_text ? " (" + j.salary_text + ")" : ""}`).join("\n");
+    const digestXUrl = buildXIntentUrl(`${xHeadline}\n\n${xPreview}\n\n${t("digestFooterCta")}`, shareUrl);
 
     const listHtml = items.map((j, i) => {
       const comp = (j.company || "").trim();
@@ -2390,6 +2663,7 @@
         <label for="digest-share-textarea">${esc(t("digestShareLabel"))}</label>
         <textarea id="digest-share-textarea" class="digest-textarea" readonly>${esc(shareText)}</textarea>
         <div class="digest-actions">
+          <a class="x-share-btn" id="digest-share-x" href="${esc(digestXUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("shareOnX"))}</a>
           <button type="button" class="digest-btn-primary" id="digest-copy-text">${esc(t("digestCopyText"))}</button>
           <button type="button" class="digest-btn-secondary" id="digest-copy-link">${esc(t("digestCopyLink"))}</button>
           <button type="button" class="digest-btn-secondary" id="digest-open-view">${esc(t("digestOpenView"))}</button>
@@ -2414,6 +2688,9 @@
       showToast(toastMsg);
     };
 
+    $("digest-share-x").addEventListener("click", () => {
+      track("digest_share_x", { scope: DIGEST_SCOPE });
+    });
     $("digest-copy-text").addEventListener("click", () => {
       copyStr(shareText, t("digestCopiedTextToast"));
       track("digest_copy_text", { scope: DIGEST_SCOPE });
@@ -2584,7 +2861,14 @@
         <div class="snap-table-wrap"><table class="snap-table"><thead><tr><th>${esc(t("snapColSource"))}</th><th class="snap-num">${esc(t("snapColCount"))}</th><th class="snap-num">${esc(t("snapColMedian"))}</th><th class="snap-num">${esc(t("snapColRange"))}</th></tr></thead><tbody>${renderRows(bySrc)}</tbody></table></div>
       </div>
       <p class="snap-note">${esc(t("snapNote"))}</p>
+      <div class="snap-footer-actions">
+        <a class="x-share-btn" id="salary-share-x" href="${esc(buildXIntentUrl(t("salaryShareText")(valid.length, fmtUsd(overallMedian)), `${getSiteOrigin()}/?lang=${CURRENT_LANG}`))}" target="_blank" rel="noopener noreferrer">${esc(t("shareOnX"))}</a>
+      </div>
     `;
+
+    $("salary-share-x").addEventListener("click", () => {
+      track("salary_share_x", { valid_count: valid.length });
+    });
 
     const dlg = $("salary-dialog");
     if (typeof dlg.showModal === "function") dlg.showModal();
@@ -2661,6 +2945,7 @@
       });
 
       populateCategoryOptions();
+      renderRoleStrip();
       populateTypeOptions();
       updateMetaLine();
       updateMetaDescription();
@@ -2707,6 +2992,50 @@
   });
 
   $("sidebar-reset").addEventListener("click", resetFilters);
+  $("preset-top-pay").addEventListener("click", () => {
+    const active = $("f-has-salary").checked && $("f-sort").value === "salary_desc";
+    if (active) {
+      $("f-has-salary").checked = false;
+      $("f-sort").value = "newest";
+    } else {
+      SAVED_ONLY = false;
+      APPLIED_ONLY = false;
+      $("f-has-salary").checked = true;
+      $("f-sort").value = "salary_desc";
+    }
+    withMindcase(() => applyFilters());
+    track("preset_top_pay", { enabled: !active });
+  });
+  $("preset-id-ok").addEventListener("click", () => {
+    ID_OK_ONLY = !ID_OK_ONLY;
+    if (ID_OK_ONLY) { SAVED_ONLY = false; APPLIED_ONLY = false; }
+    withMindcase(() => applyFilters());
+    track("preset_id_ok", { enabled: ID_OK_ONLY });
+  });
+  $("preset-startup").addEventListener("click", () => {
+    STARTUP_ONLY = !STARTUP_ONLY;
+    if (STARTUP_ONLY) { SAVED_ONLY = false; APPLIED_ONLY = false; }
+    withMindcase(() => applyFilters());
+    track("preset_startup", { enabled: STARTUP_ONLY });
+  });
+  $("preset-salary-snap").addEventListener("click", openSalarySnapshot);
+  $("role-strip").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-role-cat]");
+    if (!btn) return;
+    const cat = btn.getAttribute("data-role-cat");
+    $("f-category").value = ($("f-category").value === cat) ? "" : cat;
+    withMindcase(() => applyFilters());
+    track("role_pill_click", { category: $("f-category").value });
+  });
+  $("role-clear-btn").addEventListener("click", () => {
+    $("f-category").value = "";
+    withMindcase(() => applyFilters());
+  });
+  $("role-share-x").addEventListener("click", () => {
+    mindcaseStart();
+    track("role_share_x", { category: $("f-category").value });
+    mindcaseFinish();
+  });
   $("stat-btn-all").addEventListener("click", () => { resetFilters(); });
   $("stat-btn-id").addEventListener("click", () => { $("f-id-ok").click(); });
   $("stat-btn-fresh").addEventListener("click", () => { $("f-fresh").click(); });
