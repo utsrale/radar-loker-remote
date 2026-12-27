@@ -66,6 +66,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://api.mindcase.co/badge.js" data-key="f3ed89890ae745aeaddcdffbdcb66012" defer></script>
 <style>
   :root {
     --color-canvas: #f5f5f5;
@@ -1275,6 +1276,7 @@
   <div class="container footer-inner">
     <p id="footer-attribution">Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a></p>
     <p id="footer-disclaimer">Locations and regional eligibility are shown verbatim from the source. Always verify country or timezone requirements on the original listing.</p>
+    <p id="footer-privacy">Privacy: No account or login required. This site uses anonymous analytics and the Mindcase badge, which runs bot checks and stores hashed IP addresses.</p>
   </div>
 </footer>
 
@@ -1351,6 +1353,22 @@
       if (typeof window.va === "function") window.va("event", { name: eventName, data: props });
       if (window.umami && typeof window.umami.track === "function") window.umami.track(eventName, props);
     } catch (e) {}
+  }
+
+  let searchMindcaseStarted = false;
+
+  function mindcaseStart(){
+    try { window.mindcase?.start(); } catch (e) {}
+  }
+
+  function mindcaseFinish(){
+    try { window.mindcase?.finish(); } catch (e) {}
+  }
+
+  function withMindcase(fn){
+    mindcaseStart();
+    try { return fn(); }
+    finally { mindcaseFinish(); }
   }
 
   let LAST_SHOWN_COUNT = 0;
@@ -1492,6 +1510,7 @@
       langToggleAria: "Switch interface language to English",
       footerAttributionHtml: `Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a>`,
       footerDisclaimer: "Lokasi dan syarat wilayah ditampilkan apa adanya dari sumber. Pastikan syarat negara atau zona waktu langsung di halaman lowongan aslinya.",
+      footerPrivacy: "Privasi: Tanpa akun atau login. Situs ini memakai analitik anonim dan badge Mindcase yang menjalankan cek bot serta menyimpan IP yang diacak (hashed).",
       categories: {
         "data-analyst": "Data Analyst",
         "web-developer": "Web Developer",
@@ -1636,6 +1655,7 @@
       langToggleAria: "Ganti bahasa antarmuka ke Bahasa Indonesia",
       footerAttributionHtml: `Data via <a href="https://mindcase.co" target="_blank" rel="noopener noreferrer">Mindcase APIs</a> (Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor) · <a href="feed.xml" type="application/rss+xml">RSS Feed</a>`,
       footerDisclaimer: "Locations and regional eligibility are shown verbatim from the source. Always verify country or timezone requirements on the original listing.",
+      footerPrivacy: "Privacy: No account or login required. This site uses anonymous analytics and the Mindcase badge, which runs bot checks and stores hashed IP addresses.",
       categories: {
         "data-analyst": "Data Analyst",
         "web-developer": "Web Developer",
@@ -1899,6 +1919,7 @@
     $("sidebar-reset").textContent = t("resetFilters");
     $("footer-attribution").innerHTML = t("footerAttributionHtml");
     $("footer-disclaimer").textContent = t("footerDisclaimer");
+    $("footer-privacy").textContent = t("footerPrivacy");
     $("lang-toggle-text").textContent = t("langToggleText");
     $("lang-toggle").setAttribute("aria-label", t("langToggleAria"));
 
@@ -2401,9 +2422,10 @@
     });
   }
 
-  function openJobDetail(jobId){
+  function openJobDetail(jobId, recordMindcase = true){
     const j = ALL.find((item) => item.id === jobId);
     if (!j) return;
+    if (recordMindcase) mindcaseStart();
     const isSaved = SAVED_IDS.has(j.id);
     const isApplied = APPLIED_IDS.has(j.id);
     const company = (j.company || "").trim();
@@ -2446,27 +2468,33 @@
     `;
 
     $("detail-mark-btn").addEventListener("click", () => {
-      const was = APPLIED_IDS.has(j.id);
-      if (was) { APPLIED_IDS.delete(j.id); showToast(t("appliedRemovedToast")); }
-      else { APPLIED_IDS.add(j.id); showToast(t("appliedAddedToast")); }
-      persistIdSet(APPLIED_KEY, APPLIED_IDS);
-      updateChipCounts();
-      applyFilters(false, false);
-      openJobDetail(j.id);
+      withMindcase(() => {
+        const was = APPLIED_IDS.has(j.id);
+        if (was) { APPLIED_IDS.delete(j.id); showToast(t("appliedRemovedToast")); }
+        else { APPLIED_IDS.add(j.id); showToast(t("appliedAddedToast")); }
+        persistIdSet(APPLIED_KEY, APPLIED_IDS);
+        updateChipCounts();
+        applyFilters(false, false);
+        openJobDetail(j.id, false);
+      });
     });
     $("detail-save-btn").addEventListener("click", () => {
-      const was = SAVED_IDS.has(j.id);
-      if (was) { SAVED_IDS.delete(j.id); showToast(t("savedRemovedToast")); }
-      else { SAVED_IDS.add(j.id); showToast(t("savedAddedToast")); }
-      persistIdSet(SAVED_KEY, SAVED_IDS);
-      updateChipCounts();
-      applyFilters(false, false);
-      openJobDetail(j.id);
+      withMindcase(() => {
+        const was = SAVED_IDS.has(j.id);
+        if (was) { SAVED_IDS.delete(j.id); showToast(t("savedRemovedToast")); }
+        else { SAVED_IDS.add(j.id); showToast(t("savedAddedToast")); }
+        persistIdSet(SAVED_KEY, SAVED_IDS);
+        updateChipCounts();
+        applyFilters(false, false);
+        openJobDetail(j.id, false);
+      });
     });
     const detailApply = $("detail-apply-link");
     if (detailApply) {
       detailApply.addEventListener("click", () => {
+        mindcaseStart();
         track("apply_click", { source: j.source, category: j.category, region: j._region, has_salary: j._hasSalary, from: "detail_modal" });
+        mindcaseFinish();
       });
     }
 
@@ -2475,14 +2503,17 @@
       if (typeof dlg.showModal === "function") dlg.showModal();
       else dlg.setAttribute("open", "");
     }
+    if (recordMindcase) mindcaseFinish();
     track("job_detail_open", { source: j.source, category: j.category, has_desc: Boolean(desc) });
   }
 
-  function openDigestModal(){
+  function openDigestModal(recordMindcase = true){
+    if (recordMindcase) mindcaseStart();
     renderDigestModal();
     const dlg = $("digest-dialog");
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
+    if (recordMindcase) mindcaseFinish();
     track("digest_open", { scope: DIGEST_SCOPE });
   }
 
@@ -2499,6 +2530,7 @@
   }
 
   function openSalarySnapshot(){
+    mindcaseStart();
     const valid = ALL.filter((j) => j._salaryUsd != null);
     const overallMedian = medianOf(valid.map((j) => j._salaryUsd));
     const sourcesCount = new Set(valid.map((j) => j.source)).size;
@@ -2545,6 +2577,7 @@
     const dlg = $("salary-dialog");
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
+    mindcaseFinish();
     track("salary_snapshot_open", { valid_count: valid.length });
   }
 
@@ -2555,35 +2588,45 @@
 
   async function copyShortlist(){
     if (!FILTERED_CACHE.length) return;
-    const lines = FILTERED_CACHE.map((j, i) => {
-      const parts = [j.title, j.company, j.salary_text, formatLocation(j.location)].map((x) => (x || "").trim()).filter(Boolean);
-      return `${i + 1}. ${parts.join(" | ")}${j.url ? `\n   ${j.url}` : ""}`;
-    });
-    const text = `RemoteJobRadar Shortlist (${FILTERED_CACHE.length}):\n\n${lines.join("\n\n")}`;
-    try { await navigator.clipboard.writeText(text); }
-    catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta);
+    mindcaseStart();
+    try {
+      const lines = FILTERED_CACHE.map((j, i) => {
+        const parts = [j.title, j.company, j.salary_text, formatLocation(j.location)].map((x) => (x || "").trim()).filter(Boolean);
+        return `${i + 1}. ${parts.join(" | ")}${j.url ? `\n   ${j.url}` : ""}`;
+      });
+      const text = `RemoteJobRadar Shortlist (${FILTERED_CACHE.length}):\n\n${lines.join("\n\n")}`;
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      showToast(t("copyShortlistToast"));
+      track("shortlist_copy", { count: FILTERED_CACHE.length });
+    } finally {
+      mindcaseFinish();
     }
-    showToast(t("copyShortlistToast"));
-    track("shortlist_copy", { count: FILTERED_CACHE.length });
   }
 
   function exportShortlistCsv(){
     if (!FILTERED_CACHE.length) return;
-    const header = ["Title", "Company", "Source", "Category", "Location", "Employment Type", "Salary", "Posted", "Status", "URL"];
-    const rows = FILTERED_CACHE.map((j) => {
-      const status = [SAVED_IDS.has(j.id) ? "Saved" : "", APPLIED_IDS.has(j.id) ? "Applied" : ""].filter(Boolean).join("+");
-      return [j.title, j.company, j.source, j.category, j.location, j.employment_type, j.salary_text, j.posted, status, j.url].map(csvCell).join(",");
-    });
-    const blob = new Blob([[header.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "remotejobradar-shortlist.csv";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    track("shortlist_csv", { count: FILTERED_CACHE.length });
+    mindcaseStart();
+    try {
+      const header = ["Title", "Company", "Source", "Category", "Location", "Employment Type", "Salary", "Posted", "Status", "URL"];
+      const rows = FILTERED_CACHE.map((j) => {
+        const status = [SAVED_IDS.has(j.id) ? "Saved" : "", APPLIED_IDS.has(j.id) ? "Applied" : ""].filter(Boolean).join("+");
+        return [j.title, j.company, j.source, j.category, j.location, j.employment_type, j.salary_text, j.posted, status, j.url].map(csvCell).join(",");
+      });
+      const blob = new Blob([[header.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "remotejobradar-shortlist.csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      track("shortlist_csv", { count: FILTERED_CACHE.length });
+    } finally {
+      mindcaseFinish();
+    }
   }
 
   async function load(){
@@ -2612,23 +2655,34 @@
       updateChipCounts();
       initFromUrl();
       applyFilters(false);
-      if (new URLSearchParams(location.search).get("digest") === "1") openDigestModal();
+      if (new URLSearchParams(location.search).get("digest") === "1") openDigestModal(false);
     } catch (err) {
       $("meta").textContent = t("metaError");
       $("grid").innerHTML = `<div class="state-box"><h2>${esc(t("errorTitle"))}</h2><p>${esc(t("errorDesc")(err.message))}</p></div>`;
     }
   }
 
-  ["q", "f-category", "f-source", "f-type", "f-sort", "f-has-salary"].forEach((id) => {
-    $(id).addEventListener("input", () => applyFilters());
-    $(id).addEventListener("change", () => applyFilters());
+  $("q").addEventListener("input", () => applyFilters());
+  ["f-category", "f-source", "f-type", "f-sort", "f-has-salary"].forEach((id) => {
+    $(id).addEventListener("change", () => withMindcase(() => applyFilters()));
   });
 
   $("q").addEventListener("input", () => {
+    const hasQuery = $("q").value.trim().length > 0;
+    if (hasQuery && !searchMindcaseStarted) {
+      mindcaseStart();
+      searchMindcaseStarted = true;
+    }
     clearTimeout(searchTrackTimer);
     searchTrackTimer = setTimeout(() => {
       const qLen = $("q").value.trim().length;
-      if (qLen > 0) track("search_query", { q_len: qLen, results: LAST_SHOWN_COUNT, region: ACTIVE_REGION });
+      if (qLen > 0) {
+        track("search_query", { q_len: qLen, results: LAST_SHOWN_COUNT, region: ACTIVE_REGION });
+      }
+      if (searchMindcaseStarted) {
+        mindcaseFinish();
+        searchMindcaseStarted = false;
+      }
     }, 900);
   });
 
@@ -2646,8 +2700,10 @@
   $("stat-btn-fresh").addEventListener("click", () => { $("f-fresh").click(); });
 
   $("load-more-btn").addEventListener("click", () => {
-    CURRENT_LIMIT += PAGE_SIZE;
-    renderGrid(FILTERED_CACHE, currentFilters());
+    withMindcase(() => {
+      CURRENT_LIMIT += PAGE_SIZE;
+      renderGrid(FILTERED_CACHE, currentFilters());
+    });
     track("load_more", { shown: Math.min(CURRENT_LIMIT, FILTERED_CACHE.length), total: FILTERED_CACHE.length });
   });
 
@@ -2657,7 +2713,7 @@
       APPLIED_ONLY = false;
       ACTIVE_REGION = btn.dataset.region;
       syncChipPressed();
-      applyFilters();
+      withMindcase(() => applyFilters());
       track("region_filter", { region: ACTIVE_REGION });
     });
   });
@@ -2665,21 +2721,21 @@
   $("f-id-ok").addEventListener("click", () => {
     ID_OK_ONLY = !ID_OK_ONLY;
     syncChipPressed();
-    applyFilters();
+    withMindcase(() => applyFilters());
     track("id_ok_filter", { enabled: ID_OK_ONLY });
   });
 
   $("f-fresh").addEventListener("click", () => {
     FRESH_ONLY = !FRESH_ONLY;
     syncChipPressed();
-    applyFilters();
+    withMindcase(() => applyFilters());
     track("fresh_filter", { enabled: FRESH_ONLY });
   });
 
   $("f-startup").addEventListener("click", () => {
     STARTUP_ONLY = !STARTUP_ONLY;
     syncChipPressed();
-    applyFilters();
+    withMindcase(() => applyFilters());
     track("startup_filter", { enabled: STARTUP_ONLY });
   });
 
@@ -2687,7 +2743,7 @@
     SAVED_ONLY = !SAVED_ONLY;
     if (SAVED_ONLY) APPLIED_ONLY = false;
     syncChipPressed();
-    applyFilters();
+    withMindcase(() => applyFilters());
     track("saved_filter", { enabled: SAVED_ONLY });
   });
 
@@ -2695,7 +2751,7 @@
     APPLIED_ONLY = !APPLIED_ONLY;
     if (APPLIED_ONLY) SAVED_ONLY = false;
     syncChipPressed();
-    applyFilters();
+    withMindcase(() => applyFilters());
     track("applied_filter", { enabled: APPLIED_ONLY });
   });
 
@@ -2706,7 +2762,7 @@
   $("applied-section").addEventListener("toggle", () => {
     $("applied-section-hint").textContent = $("applied-section").open ? t("appliedSectionHide") : t("appliedSectionShow");
   });
-  $("digest-modal-btn").addEventListener("click", openDigestModal);
+  $("digest-modal-btn").addEventListener("click", () => openDigestModal(true));
   $("digest-dialog-close").addEventListener("click", () => $("digest-dialog").close());
   $("digest-dialog").addEventListener("click", (ev) => { if (ev.target === $("digest-dialog")) $("digest-dialog").close(); });
   $("salary-modal-btn").addEventListener("click", openSalarySnapshot);
@@ -2724,43 +2780,55 @@
       const id = applyLink.getAttribute("data-apply-id");
       const applyJob = ALL.find((j) => j.id === id);
       if (applyJob) {
+        mindcaseStart();
         track("apply_click", { source: applyJob.source, category: applyJob.category, region: applyJob._region, has_salary: applyJob._hasSalary });
+        mindcaseFinish();
       }
       return;
     }
 
     const appliedToggle = ev.target.closest("[data-applied-id]");
     if (appliedToggle) {
-      const id = appliedToggle.getAttribute("data-applied-id");
-      const job = ALL.find((j) => j.id === id);
-      const wasApplied = APPLIED_IDS.has(id);
-      if (wasApplied) { APPLIED_IDS.delete(id); showToast(t("appliedRemovedToast")); }
-      else { APPLIED_IDS.add(id); showToast(t("appliedAddedToast")); }
-      persistIdSet(APPLIED_KEY, APPLIED_IDS);
-      updateChipCounts();
-      track("applied_toggle", { action: wasApplied ? "remove" : "add", source: job ? job.source : "", category: job ? job.category : "" });
-      if (APPLIED_ONLY) applyFilters(true, false);
-      else applyFilters(false, false);
+      mindcaseStart();
+      try {
+        const id = appliedToggle.getAttribute("data-applied-id");
+        const job = ALL.find((j) => j.id === id);
+        const wasApplied = APPLIED_IDS.has(id);
+        if (wasApplied) { APPLIED_IDS.delete(id); showToast(t("appliedRemovedToast")); }
+        else { APPLIED_IDS.add(id); showToast(t("appliedAddedToast")); }
+        persistIdSet(APPLIED_KEY, APPLIED_IDS);
+        updateChipCounts();
+        track("applied_toggle", { action: wasApplied ? "remove" : "add", source: job ? job.source : "", category: job ? job.category : "" });
+        if (APPLIED_ONLY) applyFilters(true, false);
+        else applyFilters(false, false);
+      } finally {
+        mindcaseFinish();
+      }
       return;
     }
 
     const btn = ev.target.closest("[data-save-id]");
     if (!btn) return;
-    const id = btn.getAttribute("data-save-id");
-    const job = ALL.find((j) => j.id === id);
-    const wasSaved = SAVED_IDS.has(id);
-    if (wasSaved) { SAVED_IDS.delete(id); showToast(t("savedRemovedToast")); }
-    else { SAVED_IDS.add(id); showToast(t("savedAddedToast")); }
-    track("bookmark_toggle", { action: wasSaved ? "remove" : "save", source: job ? job.source : "", category: job ? job.category : "" });
-    persistIdSet(SAVED_KEY, SAVED_IDS);
-    updateChipCounts();
+    mindcaseStart();
+    try {
+      const id = btn.getAttribute("data-save-id");
+      const job = ALL.find((j) => j.id === id);
+      const wasSaved = SAVED_IDS.has(id);
+      if (wasSaved) { SAVED_IDS.delete(id); showToast(t("savedRemovedToast")); }
+      else { SAVED_IDS.add(id); showToast(t("savedAddedToast")); }
+      track("bookmark_toggle", { action: wasSaved ? "remove" : "save", source: job ? job.source : "", category: job ? job.category : "" });
+      persistIdSet(SAVED_KEY, SAVED_IDS);
+      updateChipCounts();
 
-    if (SAVED_ONLY) applyFilters(true, false);
-    else {
-      const nowSaved = !wasSaved;
-      btn.setAttribute("aria-pressed", String(nowSaved));
-      btn.innerHTML = buildBookmarkSvg(nowSaved);
-      if (job) btn.setAttribute("aria-label", nowSaved ? t("saveRemoveAria")(job.title) : t("saveAddAria")(job.title));
+      if (SAVED_ONLY) applyFilters(true, false);
+      else {
+        const nowSaved = !wasSaved;
+        btn.setAttribute("aria-pressed", String(nowSaved));
+        btn.innerHTML = buildBookmarkSvg(nowSaved);
+        if (job) btn.setAttribute("aria-label", nowSaved ? t("saveRemoveAria")(job.title) : t("saveAddAria")(job.title));
+      }
+    } finally {
+      mindcaseFinish();
     }
   });
 
