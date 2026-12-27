@@ -1363,12 +1363,14 @@
 
   function mindcaseStart(){
     if (mindcaseCounted || mindcasePairOpen) return;
+    if (!window.mindcase || typeof window.mindcase.start !== "function") return;
     mindcasePairOpen = true;
     try { window.mindcase?.start(); } catch (e) {}
   }
 
   function mindcaseFinish(){
     if (!mindcasePairOpen) return;
+    if (!window.mindcase || typeof window.mindcase.finish !== "function") { mindcasePairOpen = false; return; }
     mindcasePairOpen = false;
     mindcaseCounted = true;
     try { sessionStorage.setItem("mindcase_counted", "1"); } catch (e) {}
