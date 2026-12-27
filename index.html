@@ -1356,12 +1356,22 @@
   }
 
   let searchMindcaseStarted = false;
+  // Count each visitor once per session: only the first main action reports to the badge.
+  let mindcaseCounted = false;
+  try { mindcaseCounted = sessionStorage.getItem("mindcase_counted") === "1"; } catch (e) {}
+  let mindcasePairOpen = false;
 
   function mindcaseStart(){
+    if (mindcaseCounted || mindcasePairOpen) return;
+    mindcasePairOpen = true;
     try { window.mindcase?.start(); } catch (e) {}
   }
 
   function mindcaseFinish(){
+    if (!mindcasePairOpen) return;
+    mindcasePairOpen = false;
+    mindcaseCounted = true;
+    try { sessionStorage.setItem("mindcase_counted", "1"); } catch (e) {}
     try { window.mindcase?.finish(); } catch (e) {}
   }
 
