@@ -80,8 +80,8 @@ LINKEDIN_US_PER_QUERY = 10
 LINKEDIN_EU_PER_QUERY = 8
 LINKEDIN_ID_PER_QUERY = 8
 UPWORK_PER_QUERY = 5
-GLASSDOOR_PER_QUERY = 8
-GREENHOUSE_PER_BOARD = 15
+GLASSDOOR_PER_QUERY = 4
+GREENHOUSE_PER_BOARD = 6
 MAX_JOB_AGE_DAYS = 30
 
 SOURCE_PRIORITY = {
@@ -599,10 +599,6 @@ def build_queries():
         queries.append((f"linkedin/US/{category}", "linkedin/jobs", {
             "jobTitles": query, "locations": "United States",
             "workplaceType": ["remote"], "maxResults": LINKEDIN_US_PER_QUERY,
-        }, "linkedin", category, False))
-        queries.append((f"linkedin/EU/{category}", "linkedin/jobs", {
-            "jobTitles": query, "locations": "European Union",
-            "workplaceType": ["remote"], "maxResults": LINKEDIN_EU_PER_QUERY,
         }, "linkedin", category, False))
         queries.append((f"linkedin/ID/{category}", "linkedin/jobs", {
             "jobTitles": query, "locations": "Indonesia",
