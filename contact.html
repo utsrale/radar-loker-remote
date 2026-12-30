@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — RemoteJobRadar</title>
+<meta name="description" content="Contact RemoteJobRadar for job sponsorship inquiries, listing reports, or general feedback via hello@remotejobradar.me.">
+<link rel="canonical" href="https://remotejobradar.me/contact.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fafafa' stroke-opacity='.45' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23fafafa' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fafafa'/%3E%3Ccircle cx='22.2' cy='11.5' r='1.8' fill='%23e7000b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-canvas: #f5f5f5;
+    --color-paper: #ffffff;
+    --color-surface-alt: #fafafa;
+    --color-ink: #0a0a0a;
+    --color-ink-soft: #171717;
+    --color-mid-gray: #737373;
+    --color-hairline: #e5e5e5;
+    --color-ember: #e7000b;
+    --font-geist: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius-cards: 24px;
+    --radius-interactive: 18px;
+    --shadow-subtle: 0 0 0 1px rgba(23, 23, 23, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+    --container: 54rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-geist);
+    font-size: 15px;
+    line-height: 1.65;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 1.5rem); }
+  .app-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 56px; flex-wrap: wrap; padding-block: 8px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--color-ink); }
+  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
+  .brand-title { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-link {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+    border-radius: var(--radius-interactive); text-decoration: none;
+    color: var(--color-mid-gray); font-size: 13px; font-weight: 500;
+  }
+  .nav-link:hover { background: var(--color-canvas); color: var(--color-ink); }
+  .nav-link[aria-current="page"] { background: var(--color-ink); color: var(--color-surface-alt); }
+  main { padding-block: 36px 56px; }
+  .page-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-cards);
+    box-shadow: var(--shadow-subtle);
+    padding: clamp(22px, 4vw, 36px);
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; }
+  .lead { margin: 0 0 24px; color: var(--color-mid-gray); font-size: 15px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .contact-box {
+    padding: 16px 18px; border-radius: 16px;
+    background: var(--color-surface-alt); border: 1px solid var(--color-hairline);
+  }
+  .contact-box h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  .contact-box p { margin: 0; font-size: 13.5px; color: var(--color-ink-soft); }
+  .mono-link { font-family: var(--font-mono); font-size: 13px; }
+  h2 { margin: 22px 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  p { margin: 0 0 14px; color: var(--color-ink-soft); }
+  a { color: var(--color-ink); text-underline-offset: 2px; }
+  .site-footer {
+    background: var(--color-surface-alt);
+    border-top: 1px solid var(--color-hairline);
+    padding-block: 24px 32px;
+    font-size: 12px; color: var(--color-mid-gray);
+  }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+  .site-footer a { color: var(--color-ink); font-weight: 500; }
+  @media (max-width: 639px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="container header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#0a0a0a"/>
+        <circle cx="16" cy="16" r="9" stroke="#fafafa" stroke-opacity="0.45" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="4.5" stroke="#fafafa" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="2" fill="#fafafa"/>
+        <circle cx="22.2" cy="11.5" r="1.8" fill="#e7000b"/>
+      </svg>
+      <span class="brand-title">RemoteJobRadar</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="./">Jobs</a>
+      <a class="nav-link" href="guide.html">Guide</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="privacy.html">Privacy</a>
+      <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="page-card">
+    <h1>Contact</h1>
+    <p class="lead">Questions, sponsorship inquiries, or listing reports? We typically reply within 24 hours.</p>
+
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h2>Email</h2>
+        <p><a class="mono-link" href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a></p>
+      </div>
+      <div class="contact-box">
+        <h2>Threads</h2>
+        <p><a class="mono-link" href="https://www.threads.net/@pncraura" target="_blank" rel="noopener noreferrer">@pncraura</a></p>
+      </div>
+    </div>
+
+    <h2>For Companies &amp; Recruiters</h2>
+    <p>To submit a paid job listing or sponsor slot, use the <strong>Post a job</strong> button on the <a href="./">main page</a> or email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role title, apply URL or contact, and preferred package. All submissions are reviewed before publishing.</p>
+
+    <h2>Report a Listing</h2>
+    <p>Applying for jobs on RemoteJobRadar is always free. If you spot a broken link, expired role, or suspicious listing that asks applicants for upfront fees, please send the job title and URL to <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> so we can review and remove it.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 RemoteJobRadar</span>
+    <span>
+      <a href="./">Jobs</a> &middot;
+      <a href="guide.html">Guide</a> &middot;
+      <a href="about.html">About</a> &middot;
+      <a href="privacy.html">Privacy</a> &middot;
+      <a href="contact.html">Contact</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

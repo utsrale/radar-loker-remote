@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — RemoteJobRadar</title>
+<meta name="description" content="Privacy Policy for RemoteJobRadar covering browser localStorage, analytics, Mindcase bot checks, live search rate limiting, and advertising cookies.">
+<link rel="canonical" href="https://remotejobradar.me/privacy.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fafafa' stroke-opacity='.45' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23fafafa' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fafafa'/%3E%3Ccircle cx='22.2' cy='11.5' r='1.8' fill='%23e7000b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-canvas: #f5f5f5;
+    --color-paper: #ffffff;
+    --color-surface-alt: #fafafa;
+    --color-ink: #0a0a0a;
+    --color-ink-soft: #171717;
+    --color-mid-gray: #737373;
+    --color-hairline: #e5e5e5;
+    --color-ember: #e7000b;
+    --font-geist: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --radius-cards: 24px;
+    --radius-interactive: 18px;
+    --shadow-subtle: 0 0 0 1px rgba(23, 23, 23, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+    --container: 54rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-geist);
+    font-size: 15px;
+    line-height: 1.65;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 1.5rem); }
+  .app-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 56px; flex-wrap: wrap; padding-block: 8px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--color-ink); }
+  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
+  .brand-title { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-link {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+    border-radius: var(--radius-interactive); text-decoration: none;
+    color: var(--color-mid-gray); font-size: 13px; font-weight: 500;
+  }
+  .nav-link:hover { background: var(--color-canvas); color: var(--color-ink); }
+  .nav-link[aria-current="page"] { background: var(--color-ink); color: var(--color-surface-alt); }
+  main { padding-block: 36px 56px; }
+  .page-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-cards);
+    box-shadow: var(--shadow-subtle);
+    padding: clamp(22px, 4vw, 36px);
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; }
+  .lead { margin: 0 0 24px; color: var(--color-mid-gray); font-size: 14px; }
+  h2 { margin: 26px 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  p { margin: 0 0 14px; color: var(--color-ink-soft); }
+  ul { margin: 0 0 16px; padding-left: 20px; color: var(--color-ink-soft); }
+  li { margin-bottom: 6px; }
+  a { color: var(--color-ink); text-underline-offset: 2px; }
+  .site-footer {
+    background: var(--color-surface-alt);
+    border-top: 1px solid var(--color-hairline);
+    padding-block: 24px 32px;
+    font-size: 12px; color: var(--color-mid-gray);
+  }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+  .site-footer a { color: var(--color-ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="container header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#0a0a0a"/>
+        <circle cx="16" cy="16" r="9" stroke="#fafafa" stroke-opacity="0.45" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="4.5" stroke="#fafafa" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="2" fill="#fafafa"/>
+        <circle cx="22.2" cy="11.5" r="1.8" fill="#e7000b"/>
+      </svg>
+      <span class="brand-title">RemoteJobRadar</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="./">Jobs</a>
+      <a class="nav-link" href="guide.html">Guide</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="privacy.html" aria-current="page">Privacy</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="page-card">
+    <h1>Privacy Policy</h1>
+    <p class="lead">Effective date: December 31, 2026 &middot; Applies to remotejobradar.me</p>
+
+    <h2>1. No Account Required &amp; Local Storage</h2>
+    <p>RemoteJobRadar does not require registration or login. When you save jobs, mark roles as applied, or switch interface language, those preferences are stored locally in your own browser via <code>localStorage</code> and <code>sessionStorage</code>. They are never uploaded to a user profile database.</p>
+
+    <h2>2. Analytics &amp; Bot Verification</h2>
+    <p>We use privacy-friendly, cookieless aggregated analytics (Vercel Web Analytics) to understand page traffic and filter usage without tracking individuals across sites. We also load the Mindcase verification badge, which performs automated bot checks and stores hashed IP addresses in accordance with Mindcase's security practices.</p>
+
+    <h2>3. Live Search Endpoint</h2>
+    <p>When you click <strong>Live search</strong>, your search keyword is sent to our serverless endpoint (<code>/api/live-search</code>) to query Indeed remote listings. Search keywords may be cached temporarily in memory (up to 1 hour) to reduce redundant API calls, and request IPs are checked transiently in memory for rate limiting.</p>
+
+    <h2>4. Advertising &amp; Third-Party Cookies</h2>
+    <p>RemoteJobRadar may display advertisements served by third-party ad networks, including <strong>Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
+    <ul>
+      <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</li>
+      <li>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+      <li>You can also opt out of third-party vendor cookie use for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>.</li>
+    </ul>
+
+    <h2>5. External Job Links</h2>
+    <p>Job listings link out to third-party platforms and company career pages (such as Indeed, LinkedIn, Upwork, Greenhouse, Glassdoor, or direct company sites). Once you leave RemoteJobRadar, those external sites' own privacy policies apply.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have privacy questions or requests, email us at <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 RemoteJobRadar</span>
+    <span>
+      <a href="./">Jobs</a> &middot;
+      <a href="guide.html">Guide</a> &middot;
+      <a href="about.html">About</a> &middot;
+      <a href="privacy.html">Privacy</a> &middot;
+      <a href="contact.html">Contact</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

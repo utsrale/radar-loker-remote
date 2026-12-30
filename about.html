@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About RemoteJobRadar — Global Remote Jobs &amp; Startup Signals</title>
+<meta name="description" content="Learn how RemoteJobRadar aggregates global remote jobs daily from Indeed, LinkedIn, Upwork, Greenhouse, and Glassdoor with startup badges and Indonesia eligibility tags.">
+<link rel="canonical" href="https://remotejobradar.me/about.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fafafa' stroke-opacity='.45' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23fafafa' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fafafa'/%3E%3Ccircle cx='22.2' cy='11.5' r='1.8' fill='%23e7000b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-canvas: #f5f5f5;
+    --color-paper: #ffffff;
+    --color-surface-alt: #fafafa;
+    --color-ink: #0a0a0a;
+    --color-ink-soft: #171717;
+    --color-mid-gray: #737373;
+    --color-hairline: #e5e5e5;
+    --color-ember: #e7000b;
+    --font-geist: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius-cards: 24px;
+    --radius-interactive: 18px;
+    --shadow-subtle: 0 0 0 1px rgba(23, 23, 23, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+    --container: 54rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-geist);
+    font-size: 15px;
+    line-height: 1.65;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: var(--container); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 1.5rem); }
+  .app-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 56px; flex-wrap: wrap; padding-block: 8px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--color-ink); }
+  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
+  .brand-title { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-link {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
+    border-radius: var(--radius-interactive); text-decoration: none;
+    color: var(--color-mid-gray); font-size: 13px; font-weight: 500;
+  }
+  .nav-link:hover { background: var(--color-canvas); color: var(--color-ink); }
+  .nav-link[aria-current="page"] { background: var(--color-ink); color: var(--color-surface-alt); }
+  main { padding-block: 36px 56px; }
+  .page-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-cards);
+    box-shadow: var(--shadow-subtle);
+    padding: clamp(22px, 4vw, 36px);
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; }
+  .lead { margin: 0 0 24px; color: var(--color-mid-gray); font-size: 15px; }
+  h2 { margin: 26px 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  p { margin: 0 0 14px; color: var(--color-ink-soft); }
+  ul { margin: 0 0 16px; padding-left: 20px; color: var(--color-ink-soft); }
+  li { margin-bottom: 6px; }
+  a { color: var(--color-ink); text-underline-offset: 2px; }
+  .cta-row { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-hairline); display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px;
+    border-radius: var(--radius-interactive); background: var(--color-ink); color: var(--color-surface-alt);
+    text-decoration: none; font-size: 13px; font-weight: 500;
+  }
+  .btn-primary:hover { background: #262626; }
+  .site-footer {
+    background: var(--color-surface-alt);
+    border-top: 1px solid var(--color-hairline);
+    padding-block: 24px 32px;
+    font-size: 12px; color: var(--color-mid-gray);
+  }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+  .site-footer a { color: var(--color-ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="container header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#0a0a0a"/>
+        <circle cx="16" cy="16" r="9" stroke="#fafafa" stroke-opacity="0.45" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="4.5" stroke="#fafafa" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="2" fill="#fafafa"/>
+        <circle cx="22.2" cy="11.5" r="1.8" fill="#e7000b"/>
+      </svg>
+      <span class="brand-title">RemoteJobRadar</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="./">Jobs</a>
+      <a class="nav-link" href="guide.html">Guide</a>
+      <a class="nav-link" href="about.html" aria-current="page">About</a>
+      <a class="nav-link" href="privacy.html">Privacy</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="page-card">
+    <h1>About RemoteJobRadar</h1>
+    <p class="lead">A fast, no-login global remote job board built for software engineers, analysts, designers, and remote operators worldwide.</p>
+
+    <h2>What We Do</h2>
+    <p>RemoteJobRadar brings together remote job openings from five major sources—<strong>Indeed</strong>, <strong>LinkedIn</strong>, <strong>Upwork</strong>, <strong>Greenhouse</strong>, and <strong>Glassdoor</strong>—into a single fast, filterable feed. No account or sign-up is required to browse, filter, bookmark, or apply.</p>
+
+    <h2>How Listings Are Collected &amp; Enriched</h2>
+    <ul>
+      <li><strong>Daily automated refresh:</strong> Listings are fetched and deduplicated daily, keeping only recent openings (within 30 days) and removing duplicate URLs or cross-posted roles.</li>
+      <li><strong>On-demand live search:</strong> Visitors can also run live keyword searches on demand for fresh US remote Indeed listings.</li>
+      <li><strong>Startup signals:</strong> Companies are cross-referenced against Y Combinator founder datasets and AI-lab alumni records so applicants can spot early-stage and high-growth teams quickly.</li>
+      <li><strong>Indonesia &amp; APAC eligibility tags:</strong> Roles explicitly open to Worldwide, APAC, or Indonesia-based applicants are tagged so international candidates do not waste time on US-only listings.</li>
+      <li><strong>Monthly USD salary normalization:</strong> Where salary ranges are provided, RemoteJobRadar estimates a comparable monthly USD figure for sorting while keeping the original salary text verbatim.</li>
+    </ul>
+
+    <h2>Sponsored &amp; Paid Listings</h2>
+    <p>Browsing and applying on RemoteJobRadar is always free for job seekers. Companies and individual recruiters can purchase paid featured placements or sponsorship slots. Every paid submission is reviewed manually before publishing, and sponsored placements are clearly labeled.</p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="./">Browse active remote jobs</a>
+      <a class="btn-primary" href="guide.html">Read the remote job guide</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 RemoteJobRadar</span>
+    <span>
+      <a href="./">Jobs</a> &middot;
+      <a href="guide.html">Guide</a> &middot;
+      <a href="about.html">About</a> &middot;
+      <a href="privacy.html">Privacy</a> &middot;
+      <a href="contact.html">Contact</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
