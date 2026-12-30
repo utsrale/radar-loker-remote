@@ -1281,6 +1281,7 @@
     color: var(--color-ink-soft);
   }
   .post-field input,
+  .post-field select,
   .post-field textarea {
     width: 100%;
     padding: 9px 12px;
@@ -1292,6 +1293,7 @@
     font-size: 13px;
   }
   .post-field input:focus,
+  .post-field select:focus,
   .post-field textarea:focus {
     outline: none;
     background: var(--color-paper);
@@ -1301,22 +1303,121 @@
     min-height: 84px;
     resize: vertical;
   }
-  .post-featured-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
+  #post-job-dialog {
+    width: min(50rem, calc(100vw - 1.5rem));
+  }
+  .post-section-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-mid-gray);
+  }
+  .post-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .post-proof-card {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-hairline);
+  }
+  .post-proof-val {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
-    user-select: none;
+    font-variant-numeric: tabular-nums;
   }
-  .post-featured-check input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
+  .post-proof-lbl {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-mid-gray);
+  }
+  .post-packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .post-pkg-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    text-align: left;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .post-pkg-card:hover {
+    background: var(--color-surface-alt);
+    border-color: #d4d4d4;
+  }
+  .post-pkg-card[aria-pressed="true"] {
+    background: var(--color-surface-alt);
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+  .post-pkg-head {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .post-pkg-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .post-pkg-price {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    background: var(--color-canvas);
+    padding: 2px 8px;
+    border-radius: var(--radius-interactive);
+  }
+  .post-pkg-list {
     margin: 0;
-    accent-color: var(--color-ink);
+    padding-left: 16px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-mid-gray);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
+  .post-order-box {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-hairline);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .post-order-box p { margin: 0; }
+  .post-order-box a { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 639px) {
-    .post-job-grid { grid-template-columns: 1fr; }
+    .post-job-grid,
+    .post-proof-grid,
+    .post-packages-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -1607,7 +1708,71 @@
     <button type="button" class="dialog-close" id="post-job-dialog-close" aria-label="Close post a job">×</button>
   </div>
   <div class="dialog-body">
-    <p class="post-job-callout" id="post-job-callout">Featured placement available for hiring teams. Send your role details below and we will reply by email.</p>
+    <div>
+      <h3 class="post-section-label" id="post-proof-heading">Audience reach</h3>
+      <div class="post-proof-grid">
+        <div class="post-proof-card">
+          <span class="post-proof-val" id="post-proof-users-val">3,800+</span>
+          <span class="post-proof-lbl" id="post-proof-users-lbl">Users counted during Mindcase Break the Feed</span>
+        </div>
+        <div class="post-proof-card">
+          <span class="post-proof-val" id="post-proof-threads-val">165,964 views</span>
+          <span class="post-proof-lbl" id="post-proof-threads-lbl">Threads launch post · 4,396 link clicks</span>
+        </div>
+        <div class="post-proof-card">
+          <span class="post-proof-val" id="post-proof-jobs-val">400+ roles</span>
+          <span class="post-proof-lbl" id="post-proof-jobs-lbl">Remote jobs · 100+ open to Indonesia</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="post-section-label" id="post-packages-heading">Sponsorship packages</h3>
+      <div class="post-packages-grid" role="group" aria-labelledby="post-packages-heading">
+        <button type="button" class="post-pkg-card" data-post-pkg="featured" aria-pressed="true">
+          <div class="post-pkg-head">
+            <span class="post-pkg-name" id="post-pkg-featured-name">Featured Job</span>
+            <span class="post-pkg-price" id="post-pkg-featured-price">$29 / 30 days</span>
+          </div>
+          <ul class="post-pkg-list" id="post-pkg-featured-list">
+            <li>Pinned at top of the job list with a Featured badge</li>
+            <li>Included in the Daily Digest</li>
+            <li>Direct apply link to your company careers page</li>
+          </ul>
+        </button>
+
+        <button type="button" class="post-pkg-card" data-post-pkg="sponsor" aria-pressed="false">
+          <div class="post-pkg-head">
+            <span class="post-pkg-name" id="post-pkg-sponsor-name">Sponsor Slot</span>
+            <span class="post-pkg-price" id="post-pkg-sponsor-price">$99 / 7 days</span>
+          </div>
+          <ul class="post-pkg-list" id="post-pkg-sponsor-list">
+            <li>Banner above the job list</li>
+            <li>One sponsored post on Threads @pncraura</li>
+            <li>Includes Featured Job</li>
+          </ul>
+        </button>
+
+        <button type="button" class="post-pkg-card" data-post-pkg="custom" aria-pressed="false">
+          <div class="post-pkg-head">
+            <span class="post-pkg-name" id="post-pkg-custom-name">Custom</span>
+            <span class="post-pkg-price" id="post-pkg-custom-price">Contact us</span>
+          </div>
+          <ul class="post-pkg-list" id="post-pkg-custom-list">
+            <li>Category sponsorship</li>
+            <li>Multi-role bundles</li>
+            <li>Longer campaign duration — contact us</li>
+          </ul>
+        </button>
+      </div>
+    </div>
+
+    <div class="post-order-box">
+      <p id="post-order-howto"><strong>How to order:</strong> Email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role, apply URL, and chosen package — or use the form below.</p>
+      <p id="post-order-payment"><strong>Payment options:</strong> USDC via Solana, PayPal, or bank transfer. Payment details are sent by email after your order.</p>
+      <p id="post-order-policy">Listings go live within 24 hours after payment confirmation, and sponsored listings are clearly labeled.</p>
+    </div>
+
     <form id="post-job-form" class="post-job-form">
       <div class="post-job-grid">
         <div class="post-field">
@@ -1629,18 +1794,24 @@
           <input type="url" id="post-url" required maxlength="300" placeholder="https://company.com/careers/role">
         </div>
       </div>
-      <div class="post-field">
-        <label for="post-location" id="post-location-label">Location / timezone (optional)</label>
-        <input type="text" id="post-location" maxlength="120" placeholder="Worldwide / US / APAC">
+      <div class="post-job-grid">
+        <div class="post-field">
+          <label for="post-package" id="post-package-label">Selected package</label>
+          <select id="post-package">
+            <option value="featured">Featured Job ($29 / 30 days)</option>
+            <option value="sponsor">Sponsor Slot ($99 / 7 days)</option>
+            <option value="custom">Custom (Contact us)</option>
+          </select>
+        </div>
+        <div class="post-field">
+          <label for="post-location" id="post-location-label">Location / timezone (optional)</label>
+          <input type="text" id="post-location" maxlength="120" placeholder="Worldwide / US / APAC">
+        </div>
       </div>
       <div class="post-field">
         <label for="post-notes" id="post-notes-label">Role summary or notes (optional)</label>
-        <textarea id="post-notes" maxlength="1200" placeholder="Short description, stack, or timezone notes..."></textarea>
+        <textarea id="post-notes" maxlength="1200" placeholder="Short description, preferred payment method, or notes..."></textarea>
       </div>
-      <label class="post-featured-check" for="post-featured">
-        <input type="checkbox" id="post-featured">
-        <span id="post-featured-label">Interested in featured placement</span>
-      </label>
       <div class="digest-actions">
         <button type="submit" class="digest-btn-primary" id="post-submit-btn">Open email draft</button>
         <button type="button" class="digest-btn-secondary" id="post-copy-btn">Copy email details</button>
@@ -1757,18 +1928,49 @@
       liveRateLimitToast: "Batas pencarian live tercapai. Coba lagi nanti.",
       liveErrorToast: "Pencarian live gagal. Coba lagi nanti.",
       postJobBtn: "Pasang loker",
-      postJobAria: "Buka form pasang loker perusahaan",
+      postJobAria: "Buka paket iklan dan form pasang loker",
       postJobTitle: "Pasang loker",
-      postJobSub: "Kirim lowongan remote perusahaan via email — featured placement available.",
+      postJobSub: "Jangkau pencari kerja remote global dan Indonesia lewat paket sponsor.",
       postJobCloseAria: "Tutup form pasang loker",
-      postJobCallout: "Featured placement available untuk tim rekrutmen. Tanpa checkout atau pembayaran di muka — kirim detail lowongan di bawah dan kami akan membalas via email.",
+      postProofHeading: "Bukti audiens",
+      postProofUsersVal: "3.800+",
+      postProofUsersLbl: "User terhitung selama Mindcase Break the Feed",
+      postProofThreadsVal: "165.964 views",
+      postProofThreadsLbl: "Postingan peluncuran Threads · 4.396 klik link",
+      postProofJobsVal: "400+ loker",
+      postProofJobsLbl: "Loker remote aktif · 100+ bisa dari Indonesia",
+      postPackagesHeading: "Paket iklan perusahaan",
+      postPkgFeaturedName: "Featured Job",
+      postPkgFeaturedPrice: "$29 / 30 hari",
+      postPkgFeaturedItems: [
+        "Pinned di atas daftar loker dengan badge Featured",
+        "Masuk ke Daily Digest",
+        "Link apply langsung ke careers page perusahaan"
+      ],
+      postPkgSponsorName: "Sponsor Slot",
+      postPkgSponsorPrice: "$99 / 7 hari",
+      postPkgSponsorItems: [
+        "Banner di atas daftar loker",
+        "Satu postingan sponsor di Threads @pncraura",
+        "Sudah termasuk Featured Job"
+      ],
+      postPkgCustomName: "Custom",
+      postPkgCustomPrice: "Hubungi kami",
+      postPkgCustomItems: [
+        "Sponsorship kategori",
+        "Multi-role sekaligus",
+        "Durasi lebih lama — hubungi kami"
+      ],
+      postOrderHowtoHtml: '<strong>Cara order:</strong> Email ke <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> berisi role, URL apply, dan paket pilihan — atau isi form di bawah.',
+      postOrderPaymentHtml: "<strong>Pilihan pembayaran:</strong> USDC via Solana, PayPal, atau transfer bank. Detail pembayaran dikirim lewat email setelah order.",
+      postOrderPolicy: "Listing tayang maksimal 24 jam setelah pembayaran terkonfirmasi dan listing sponsor diberi label.",
+      postPackageLabel: "Paket pilihan",
       postCompanyLabel: "Nama perusahaan",
       postEmailLabel: "Email perusahaan",
       postTitleLabel: "Judul posisi",
       postUrlLabel: "URL pendaftaran",
       postLocationLabel: "Lokasi / zona waktu (opsional)",
       postNotesLabel: "Ringkasan atau catatan (opsional)",
-      postFeaturedLabel: "Tertarik dengan featured placement",
       postSubmitBtn: "Buka draft email",
       postCopyBtn: "Salin detail email",
       postCopiedToast: "Detail email disalin. Kirim ke hello@remotejobradar.me.",
@@ -1944,18 +2146,49 @@
       liveRateLimitToast: "Live search limit reached. Please try again later.",
       liveErrorToast: "Live search failed. Please try again later.",
       postJobBtn: "Post a job",
-      postJobAria: "Open employer job posting form",
+      postJobAria: "Open employer sponsorship packages and job form",
       postJobTitle: "Post a job",
-      postJobSub: "Submit your remote role by email — featured placement available.",
+      postJobSub: "Reach global and Indonesia-friendly remote talent with featured placement.",
       postJobCloseAria: "Close post a job",
-      postJobCallout: "Featured placement available for hiring teams. Send your role details below and we will reply by email.",
+      postProofHeading: "Audience reach",
+      postProofUsersVal: "3,800+",
+      postProofUsersLbl: "Users counted during Mindcase Break the Feed",
+      postProofThreadsVal: "165,964 views",
+      postProofThreadsLbl: "Threads launch post · 4,396 link clicks",
+      postProofJobsVal: "400+ roles",
+      postProofJobsLbl: "Remote jobs · 100+ open to Indonesia",
+      postPackagesHeading: "Sponsorship packages",
+      postPkgFeaturedName: "Featured Job",
+      postPkgFeaturedPrice: "$29 / 30 days",
+      postPkgFeaturedItems: [
+        "Pinned at the top of the job list with a Featured badge",
+        "Included in the Daily Digest",
+        "Direct apply link to your company careers page"
+      ],
+      postPkgSponsorName: "Sponsor Slot",
+      postPkgSponsorPrice: "$99 / 7 days",
+      postPkgSponsorItems: [
+        "Banner above the job list",
+        "One sponsored post on Threads @pncraura",
+        "Includes Featured Job"
+      ],
+      postPkgCustomName: "Custom",
+      postPkgCustomPrice: "Contact us",
+      postPkgCustomItems: [
+        "Category sponsorship",
+        "Multi-role listings",
+        "Longer duration — contact us"
+      ],
+      postOrderHowtoHtml: '<strong>How to order:</strong> Email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role, apply URL, and chosen package — or use the form below.',
+      postOrderPaymentHtml: "<strong>Payment options:</strong> USDC via Solana, PayPal, or bank transfer. Payment details are sent by email after your order.",
+      postOrderPolicy: "Listings go live within 24 hours after payment confirmation, and sponsored listings are clearly labeled.",
+      postPackageLabel: "Selected package",
       postCompanyLabel: "Company name",
       postEmailLabel: "Company email",
       postTitleLabel: "Role title",
       postUrlLabel: "Application URL",
       postLocationLabel: "Location / timezone (optional)",
       postNotesLabel: "Role summary or notes (optional)",
-      postFeaturedLabel: "Interested in featured placement",
       postSubmitBtn: "Open email draft",
       postCopyBtn: "Copy email details",
       postCopiedToast: "Email details copied. Send to hello@remotejobradar.me.",
@@ -2332,14 +2565,37 @@
     $("post-job-dialog-title").textContent = t("postJobTitle");
     $("post-job-dialog-sub").textContent = t("postJobSub");
     $("post-job-dialog-close").setAttribute("aria-label", t("postJobCloseAria"));
-    $("post-job-callout").textContent = t("postJobCallout");
+    $("post-proof-heading").textContent = t("postProofHeading");
+    $("post-proof-users-val").textContent = t("postProofUsersVal");
+    $("post-proof-users-lbl").textContent = t("postProofUsersLbl");
+    $("post-proof-threads-val").textContent = t("postProofThreadsVal");
+    $("post-proof-threads-lbl").textContent = t("postProofThreadsLbl");
+    $("post-proof-jobs-val").textContent = t("postProofJobsVal");
+    $("post-proof-jobs-lbl").textContent = t("postProofJobsLbl");
+    $("post-packages-heading").textContent = t("postPackagesHeading");
+    $("post-pkg-featured-name").textContent = t("postPkgFeaturedName");
+    $("post-pkg-featured-price").textContent = t("postPkgFeaturedPrice");
+    $("post-pkg-featured-list").innerHTML = t("postPkgFeaturedItems").map((x) => `<li>${esc(x)}</li>`).join("");
+    $("post-pkg-sponsor-name").textContent = t("postPkgSponsorName");
+    $("post-pkg-sponsor-price").textContent = t("postPkgSponsorPrice");
+    $("post-pkg-sponsor-list").innerHTML = t("postPkgSponsorItems").map((x) => `<li>${esc(x)}</li>`).join("");
+    $("post-pkg-custom-name").textContent = t("postPkgCustomName");
+    $("post-pkg-custom-price").textContent = t("postPkgCustomPrice");
+    $("post-pkg-custom-list").innerHTML = t("postPkgCustomItems").map((x) => `<li>${esc(x)}</li>`).join("");
+    $("post-order-howto").innerHTML = t("postOrderHowtoHtml");
+    $("post-order-payment").innerHTML = t("postOrderPaymentHtml");
+    $("post-order-policy").textContent = t("postOrderPolicy");
+    $("post-package-label").textContent = t("postPackageLabel");
+    const pkgSel = $("post-package");
+    pkgSel.options[0].textContent = `${t("postPkgFeaturedName")} (${t("postPkgFeaturedPrice")})`;
+    pkgSel.options[1].textContent = `${t("postPkgSponsorName")} (${t("postPkgSponsorPrice")})`;
+    pkgSel.options[2].textContent = `${t("postPkgCustomName")} (${t("postPkgCustomPrice")})`;
     $("post-company-label").textContent = t("postCompanyLabel");
     $("post-email-label").textContent = t("postEmailLabel");
     $("post-title-label").textContent = t("postTitleLabel");
     $("post-url-label").textContent = t("postUrlLabel");
     $("post-location-label").textContent = t("postLocationLabel");
     $("post-notes-label").textContent = t("postNotesLabel");
-    $("post-featured-label").textContent = t("postFeaturedLabel");
     $("post-submit-btn").textContent = t("postSubmitBtn");
     $("post-copy-btn").textContent = t("postCopyBtn");
     $("share-label").textContent = t("shareLabel");
@@ -3298,6 +3554,14 @@
     }
   }
 
+  function syncPostPackageSelection(pkg){
+    const val = pkg || "featured";
+    $("post-package").value = val;
+    document.querySelectorAll("[data-post-pkg]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-post-pkg") === val));
+    });
+  }
+
   function buildPostJobEmailParts(){
     const company = $("post-company").value.trim();
     const email = $("post-email").value.trim();
@@ -3305,18 +3569,23 @@
     const url = $("post-url").value.trim();
     const location = $("post-location").value.trim();
     const notes = $("post-notes").value.trim();
-    const featured = $("post-featured").checked;
-    const subject = `[RemoteJobRadar] Job submission: ${title || "Remote Role"} — ${company || "Company"}`;
+    const pkgKey = $("post-package").value || "featured";
+    const pkgLabel = pkgKey === "sponsor"
+      ? "Sponsor Slot ($99 / 7 days)"
+      : pkgKey === "custom"
+        ? "Custom"
+        : "Featured Job ($29 / 30 days)";
+    const subject = `[RemoteJobRadar] ${pkgLabel}: ${title || "Remote Role"} — ${company || "Company"}`;
     const body = [
+      `Package: ${pkgLabel}`,
       `Company: ${company}`,
       `Company email: ${email}`,
       `Role title: ${title}`,
       `Application URL: ${url}`,
       location ? `Location / timezone: ${location}` : "",
-      `Featured placement inquiry: ${featured ? "Yes (featured placement available)" : "Standard listing"}`,
       notes ? `\nNotes:\n${notes}` : ""
     ].filter(Boolean).join("\n");
-    return { subject, body };
+    return { subject, body, pkgKey };
   }
 
   function openPostJobModal(){
@@ -3510,16 +3779,24 @@
   $("post-job-btn").addEventListener("click", openPostJobModal);
   $("post-job-dialog-close").addEventListener("click", () => $("post-job-dialog").close());
   $("post-job-dialog").addEventListener("click", (ev) => { if (ev.target === $("post-job-dialog")) $("post-job-dialog").close(); });
+  document.querySelectorAll("[data-post-pkg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      syncPostPackageSelection(btn.getAttribute("data-post-pkg"));
+    });
+  });
+  $("post-package").addEventListener("change", (ev) => {
+    syncPostPackageSelection(ev.target.value);
+  });
   $("post-job-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const { subject, body } = buildPostJobEmailParts();
-    track("post_job_submit", { featured: $("post-featured").checked });
+    const { subject, body, pkgKey } = buildPostJobEmailParts();
+    track("post_job_submit", { package: pkgKey });
     window.location.href = `mailto:hello@remotejobradar.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     showToast(t("postMailOpenedToast"));
   });
   $("post-copy-btn").addEventListener("click", async () => {
     if (!$("post-job-form").reportValidity()) return;
-    const { subject, body } = buildPostJobEmailParts();
+    const { subject, body, pkgKey } = buildPostJobEmailParts();
     const text = `To: hello@remotejobradar.me\nSubject: ${subject}\n\n${body}`;
     try { await navigator.clipboard.writeText(text); }
     catch (_) {
@@ -3528,7 +3805,7 @@
       document.execCommand("copy"); document.body.removeChild(ta);
     }
     showToast(t("postCopiedToast"));
-    track("post_job_copy", { featured: $("post-featured").checked });
+    track("post_job_copy", { package: pkgKey });
   });
 
   $("controls-section").addEventListener("click", (ev) => {
