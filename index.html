@@ -215,6 +215,11 @@
     transition: background-color 0.14s ease, color 0.14s ease;
   }
   .util-btn:hover { background: #ebebeb; }
+  .util-btn-primary {
+    background: var(--color-ink);
+    color: var(--color-surface-alt);
+  }
+  .util-btn-primary:hover { background: #262626; }
 
   #lang-toggle {
     background: transparent;
@@ -323,11 +328,37 @@
     gap: 8px;
   }
 
-  .search-wrap {
-    position: relative;
-    flex: 1 1 260px;
+  .search-live-group {
+    flex: 1 1 320px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     min-width: 220px;
   }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .live-search-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-interactive);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+  .live-search-btn:hover { background: var(--color-canvas); border-color: #d4d4d4; }
 
   .search-icon {
     position: absolute;
@@ -668,6 +699,19 @@
     background: var(--color-ember);
   }
 
+  .label-live {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+  }
+  .label-live::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-ember);
+  }
+
   .skill {
     padding: 2px 9px;
     border-radius: var(--radius-interactive);
@@ -954,6 +998,7 @@
     #digest-modal-btn-text, #salary-modal-btn-text { display: none; }
     #digest-modal-btn::after { content: "Digest"; }
     #salary-modal-btn::after { content: "Pay"; }
+    .search-live-group { flex: 1 1 100%; min-width: 0; }
 
     .stat-num { font-size: 24px; }
     .styled-select { flex: 1 1 45%; min-width: 0; max-width: none; }
@@ -1205,6 +1250,74 @@
   @media (max-width: 760px) {
     .instant-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+
+  .post-job-callout {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-hairline);
+    font-size: 13px;
+    color: var(--color-ink-soft);
+  }
+  .post-job-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .post-job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .post-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .post-field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+  .post-field input,
+  .post-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .post-field input:focus,
+  .post-field textarea:focus {
+    outline: none;
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  .post-field textarea {
+    min-height: 84px;
+    resize: vertical;
+  }
+  .post-featured-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-ink);
+    user-select: none;
+  }
+  .post-featured-check input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--color-ink);
+  }
+  @media (max-width: 639px) {
+    .post-job-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -1225,6 +1338,9 @@
     </div>
 
     <div class="header-actions">
+      <button id="post-job-btn" class="util-btn util-btn-primary" type="button" aria-haspopup="dialog" aria-controls="post-job-dialog" aria-label="Post a job">
+        <span id="post-job-btn-text">Post a job</span>
+      </button>
       <button id="digest-modal-btn" class="util-btn" type="button" aria-haspopup="dialog" aria-controls="digest-dialog" aria-label="Open daily digest">
         <span id="digest-modal-btn-text">Daily Digest</span>
       </button>
@@ -1292,13 +1408,19 @@
 
   <div class="filter-bar" role="region" aria-label="Search and filters">
     <div class="filter-row-main">
-      <div class="search-wrap">
-        <label for="q" class="sr-only" id="label-q">Search jobs</label>
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="search" id="q" placeholder="Search title, company, skill..." autocomplete="off">
+      <div class="search-live-group">
+        <div class="search-wrap">
+          <label for="q" class="sr-only" id="label-q">Search jobs</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="q" placeholder="Search title, company, skill..." autocomplete="off">
+        </div>
+        <button type="button" id="live-search-btn" class="live-search-btn" aria-label="Live search jobs via Mindcase">
+          <span class="fresh-dot" aria-hidden="true"></span>
+          <span id="live-search-btn-text">Live search</span>
+        </button>
       </div>
       <label for="f-category" class="sr-only" id="label-category">Category</label>
       <select id="f-category" class="styled-select">
@@ -1476,6 +1598,57 @@
   <div class="dialog-body" id="salary-dialog-body"></div>
 </dialog>
 
+<dialog id="post-job-dialog" class="snapshot-dialog" aria-labelledby="post-job-dialog-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="post-job-dialog-title">Post a job</h2>
+      <p class="dialog-sub" id="post-job-dialog-sub">Submit your remote role by email — featured placement available.</p>
+    </div>
+    <button type="button" class="dialog-close" id="post-job-dialog-close" aria-label="Close post a job">×</button>
+  </div>
+  <div class="dialog-body">
+    <p class="post-job-callout" id="post-job-callout">Featured placement available for hiring teams. Send your role details below and we will reply by email.</p>
+    <form id="post-job-form" class="post-job-form">
+      <div class="post-job-grid">
+        <div class="post-field">
+          <label for="post-company" id="post-company-label">Company name</label>
+          <input type="text" id="post-company" required maxlength="100" placeholder="Acme Corp">
+        </div>
+        <div class="post-field">
+          <label for="post-email" id="post-email-label">Company email</label>
+          <input type="email" id="post-email" required maxlength="120" placeholder="hiring@company.com">
+        </div>
+      </div>
+      <div class="post-job-grid">
+        <div class="post-field">
+          <label for="post-title" id="post-title-label">Role title</label>
+          <input type="text" id="post-title" required maxlength="120" placeholder="Senior Backend Engineer">
+        </div>
+        <div class="post-field">
+          <label for="post-url" id="post-url-label">Application URL</label>
+          <input type="url" id="post-url" required maxlength="300" placeholder="https://company.com/careers/role">
+        </div>
+      </div>
+      <div class="post-field">
+        <label for="post-location" id="post-location-label">Location / timezone (optional)</label>
+        <input type="text" id="post-location" maxlength="120" placeholder="Worldwide / US / APAC">
+      </div>
+      <div class="post-field">
+        <label for="post-notes" id="post-notes-label">Role summary or notes (optional)</label>
+        <textarea id="post-notes" maxlength="1200" placeholder="Short description, stack, or timezone notes..."></textarea>
+      </div>
+      <label class="post-featured-check" for="post-featured">
+        <input type="checkbox" id="post-featured">
+        <span id="post-featured-label">Interested in featured placement</span>
+      </label>
+      <div class="digest-actions">
+        <button type="submit" class="digest-btn-primary" id="post-submit-btn">Open email draft</button>
+        <button type="button" class="digest-btn-secondary" id="post-copy-btn">Copy email details</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1572,6 +1745,34 @@
       headingNarrow: "Saring Detail",
       labelQ: "Cari loker",
       searchPlaceholder: "Cari jabatan, perusahaan, lokasi, atau skill...",
+      liveSearchBtn: "Cari live",
+      liveSearchLoading: "Mencari...",
+      liveSearchAria: "Cari loker live via Mindcase",
+      liveTag: "Live",
+      liveNeedQueryToast: "Ketik minimal 2 karakter untuk pencarian live.",
+      liveAddedToast: (added, total) => `${added} loker live ditambahkan (${total} hasil).`,
+      liveAllDupToast: (total) => `${total} loker live ditemukan, semua sudah ada di daftar.`,
+      liveEmptyToast: (kw) => `Tidak ada loker live baru untuk "${kw}".`,
+      liveUnavailableToast: "Pencarian live belum aktif saat ini.",
+      liveRateLimitToast: "Batas pencarian live tercapai. Coba lagi nanti.",
+      liveErrorToast: "Pencarian live gagal. Coba lagi nanti.",
+      postJobBtn: "Pasang loker",
+      postJobAria: "Buka form pasang loker perusahaan",
+      postJobTitle: "Pasang loker",
+      postJobSub: "Kirim lowongan remote perusahaan via email — featured placement available.",
+      postJobCloseAria: "Tutup form pasang loker",
+      postJobCallout: "Featured placement available untuk tim rekrutmen. Tanpa checkout atau pembayaran di muka — kirim detail lowongan di bawah dan kami akan membalas via email.",
+      postCompanyLabel: "Nama perusahaan",
+      postEmailLabel: "Email perusahaan",
+      postTitleLabel: "Judul posisi",
+      postUrlLabel: "URL pendaftaran",
+      postLocationLabel: "Lokasi / zona waktu (opsional)",
+      postNotesLabel: "Ringkasan atau catatan (opsional)",
+      postFeaturedLabel: "Tertarik dengan featured placement",
+      postSubmitBtn: "Buka draft email",
+      postCopyBtn: "Salin detail email",
+      postCopiedToast: "Detail email disalin. Kirim ke hello@remotejobradar.me.",
+      postMailOpenedToast: "Draft email dibuka.",
       shareLabel: "Bagikan",
       shareAria: "Salin tautan hasil pencarian",
       shareToast: "Tautan pencarian disalin.",
@@ -1731,6 +1932,34 @@
       headingNarrow: "Narrow Down",
       labelQ: "Search jobs",
       searchPlaceholder: "Search title, company, skill...",
+      liveSearchBtn: "Live search",
+      liveSearchLoading: "Searching...",
+      liveSearchAria: "Live search jobs via Mindcase",
+      liveTag: "Live",
+      liveNeedQueryToast: "Enter at least 2 characters for live search.",
+      liveAddedToast: (added, total) => `Added ${added} live jobs (${total} found).`,
+      liveAllDupToast: (total) => `Found ${total} live jobs; all are already in the list.`,
+      liveEmptyToast: (kw) => `No live jobs found for "${kw}".`,
+      liveUnavailableToast: "Live search is currently unavailable.",
+      liveRateLimitToast: "Live search limit reached. Please try again later.",
+      liveErrorToast: "Live search failed. Please try again later.",
+      postJobBtn: "Post a job",
+      postJobAria: "Open employer job posting form",
+      postJobTitle: "Post a job",
+      postJobSub: "Submit your remote role by email — featured placement available.",
+      postJobCloseAria: "Close post a job",
+      postJobCallout: "Featured placement available for hiring teams. Send your role details below and we will reply by email.",
+      postCompanyLabel: "Company name",
+      postEmailLabel: "Company email",
+      postTitleLabel: "Role title",
+      postUrlLabel: "Application URL",
+      postLocationLabel: "Location / timezone (optional)",
+      postNotesLabel: "Role summary or notes (optional)",
+      postFeaturedLabel: "Interested in featured placement",
+      postSubmitBtn: "Open email draft",
+      postCopyBtn: "Copy email details",
+      postCopiedToast: "Email details copied. Send to hello@remotejobradar.me.",
+      postMailOpenedToast: "Email draft opened.",
       shareLabel: "Share",
       shareAria: "Copy link to current search",
       shareToast: "Search link copied.",
@@ -2096,6 +2325,23 @@
     $("heading-narrow").textContent = t("headingNarrow");
     $("label-q").textContent = t("labelQ");
     $("q").placeholder = t("searchPlaceholder");
+    $("live-search-btn-text").textContent = liveSearchInFlight ? t("liveSearchLoading") : t("liveSearchBtn");
+    $("live-search-btn").setAttribute("aria-label", t("liveSearchAria"));
+    $("post-job-btn-text").textContent = t("postJobBtn");
+    $("post-job-btn").setAttribute("aria-label", t("postJobAria"));
+    $("post-job-dialog-title").textContent = t("postJobTitle");
+    $("post-job-dialog-sub").textContent = t("postJobSub");
+    $("post-job-dialog-close").setAttribute("aria-label", t("postJobCloseAria"));
+    $("post-job-callout").textContent = t("postJobCallout");
+    $("post-company-label").textContent = t("postCompanyLabel");
+    $("post-email-label").textContent = t("postEmailLabel");
+    $("post-title-label").textContent = t("postTitleLabel");
+    $("post-url-label").textContent = t("postUrlLabel");
+    $("post-location-label").textContent = t("postLocationLabel");
+    $("post-notes-label").textContent = t("postNotesLabel");
+    $("post-featured-label").textContent = t("postFeaturedLabel");
+    $("post-submit-btn").textContent = t("postSubmitBtn");
+    $("post-copy-btn").textContent = t("postCopyBtn");
     $("share-label").textContent = t("shareLabel");
     $("share").setAttribute("aria-label", t("shareAria"));
     $("id-ok-chip-label").textContent = t("idOkLabel");
@@ -2364,6 +2610,7 @@
           <div class="job-main">
             <div class="job-title-row">
               <h2 class="job-title"><button type="button" class="job-title-btn" data-detail-id="${esc(j.id)}">${esc(j.title)}</button></h2>
+              ${j._isLive ? `<span class="job-label label-live">${esc(t("liveTag"))}</span>` : ""}
               ${isNew ? `<span class="job-label label-new">${esc(t("newTag"))}</span>` : ""}
             </div>
             ${subParts.length ? `<p class="job-sub">${subParts.join('<span class="sub-sep" aria-hidden="true">&middot;</span>')}</p>` : ""}
@@ -2731,6 +2978,7 @@
     $("detail-dialog-sub").textContent = subParts.join(" · ");
 
     const badges = [];
+    if (j._isLive) badges.push(`<span class="job-label label-live">${esc(t("liveTag"))}</span>`);
     if (j.salary_text) badges.push(`<span class="job-salary-pill">${esc(j.salary_text)}</span>`);
     if (j._idEligible) badges.push(`<span class="job-label label-id-ok">${esc(idBadgeText(j._idEligible))}</span>`);
     if (j.yc_batch) badges.push(`<span class="job-label label-yc">YC ${esc(j.yc_batch)}</span>`);
@@ -2931,6 +3179,153 @@
     }
   }
 
+  let liveSearchInFlight = false;
+
+  function enrichJob(j, extra){
+    const s = (j.salary_text || "").trim();
+    return Object.assign({}, j, {
+      _region: classifyRegion(j),
+      _idEligible: classifyIdEligibility(j),
+      _hasSalary: s.length > 0,
+      _salaryUsd: parseSalaryMonthlyUsd(s),
+      _postedTs: parsePosted(j.posted),
+      _isLive: Boolean(j._isLive)
+    }, extra || {});
+  }
+
+  function normCompanyKey(name){
+    return String(name || "")
+      .toLowerCase()
+      .replace(/\b(inc|incorporated|llc|ltd|limited|corp|corporation|co|company|technologies|technology|tech|labs|lab|group|pte)\b\.?/gi, "")
+      .replace(/[^a-z0-9]+/g, "")
+      .trim();
+  }
+
+  function normTitleKey(title){
+    return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function mergeLiveJobs(incoming){
+    const seenIds = new Set();
+    const seenUrls = new Set();
+    const seenTc = new Set();
+    for (const j of ALL) {
+      if (j.id) seenIds.add(j.id);
+      if (j.url) seenUrls.add(j.url.split("?")[0].toLowerCase());
+      const nt = normTitleKey(j.title);
+      const nc = normCompanyKey(j.company);
+      if (nt) seenTc.add(nc ? `${nt}|${nc}` : `${nt}|${j.source || ""}`);
+    }
+    const added = [];
+    for (const raw of incoming) {
+      if (!raw || !raw.title) continue;
+      if (raw.id && seenIds.has(raw.id)) continue;
+      const ukey = raw.url ? raw.url.split("?")[0].toLowerCase() : "";
+      if (ukey && seenUrls.has(ukey)) continue;
+      const nt = normTitleKey(raw.title);
+      const nc = normCompanyKey(raw.company);
+      const tckey = nc ? `${nt}|${nc}` : `${nt}|${raw.source || ""}`;
+      if (nt && seenTc.has(tckey)) continue;
+      if (raw.id) seenIds.add(raw.id);
+      if (ukey) seenUrls.add(ukey);
+      if (nt) seenTc.add(tckey);
+      added.push(enrichJob(raw, { _isLive: true }));
+    }
+    if (added.length) {
+      ALL = added.concat(ALL);
+    }
+    return added.length;
+  }
+
+  async function runLiveSearch(){
+    if (liveSearchInFlight) return;
+    const keyword = $("q").value.trim();
+    if (keyword.length < 2) {
+      showToast(t("liveNeedQueryToast"));
+      $("q").focus();
+      return;
+    }
+
+    liveSearchInFlight = true;
+    const btn = $("live-search-btn");
+    btn.disabled = true;
+    $("live-search-btn-text").textContent = t("liveSearchLoading");
+    clearTimeout(searchTrackTimer);
+    searchMindcaseStarted = false;
+
+    mindcaseStart();
+    try {
+      const resp = await fetch(`/api/live-search?keyword=${encodeURIComponent(keyword)}`, {
+        headers: { Accept: "application/json" }
+      });
+      let payload = null;
+      try { payload = await resp.json(); } catch (_) {}
+
+      if (!resp.ok) {
+        if (resp.status === 503) showToast(t("liveUnavailableToast"));
+        else if (resp.status === 429) showToast(t("liveRateLimitToast"));
+        else showToast((payload && payload.error) || t("liveErrorToast"));
+        return;
+      }
+
+      const incoming = Array.isArray(payload && payload.jobs) ? payload.jobs : [];
+      if (!incoming.length) {
+        showToast(t("liveEmptyToast")(keyword));
+        track("live_search", { keyword_len: keyword.length, found: 0, added: 0, cached: Boolean(payload && payload.cached) });
+        return;
+      }
+
+      const added = mergeLiveJobs(incoming);
+      const curCat = $("f-category").value;
+      const curType = $("f-type").value;
+      populateCategoryOptions();
+      $("f-category").value = curCat;
+      populateTypeOptions();
+      $("f-type").value = curType;
+      renderRoleStrip();
+      updateChipCounts();
+      applyFilters(true, true);
+
+      showToast(added > 0 ? t("liveAddedToast")(added, incoming.length) : t("liveAllDupToast")(incoming.length));
+      track("live_search", { keyword_len: keyword.length, found: incoming.length, added, cached: Boolean(payload && payload.cached) });
+    } catch (_) {
+      showToast(t("liveErrorToast"));
+    } finally {
+      mindcaseFinish();
+      liveSearchInFlight = false;
+      btn.disabled = false;
+      $("live-search-btn-text").textContent = t("liveSearchBtn");
+    }
+  }
+
+  function buildPostJobEmailParts(){
+    const company = $("post-company").value.trim();
+    const email = $("post-email").value.trim();
+    const title = $("post-title").value.trim();
+    const url = $("post-url").value.trim();
+    const location = $("post-location").value.trim();
+    const notes = $("post-notes").value.trim();
+    const featured = $("post-featured").checked;
+    const subject = `[RemoteJobRadar] Job submission: ${title || "Remote Role"} — ${company || "Company"}`;
+    const body = [
+      `Company: ${company}`,
+      `Company email: ${email}`,
+      `Role title: ${title}`,
+      `Application URL: ${url}`,
+      location ? `Location / timezone: ${location}` : "",
+      `Featured placement inquiry: ${featured ? "Yes (featured placement available)" : "Standard listing"}`,
+      notes ? `\nNotes:\n${notes}` : ""
+    ].filter(Boolean).join("\n");
+    return { subject, body };
+  }
+
+  function openPostJobModal(){
+    const dlg = $("post-job-dialog");
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+    track("post_job_open", {});
+  }
+
   async function load(){
     applyI18n();
     $("grid").innerHTML = `<div class="state-box"><p>${esc(t("loading"))}</p></div>`;
@@ -2939,16 +3334,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       META_FETCHED_AT = data.meta && data.meta.fetched_at ? data.meta.fetched_at : null;
-      ALL = (data.jobs || []).map((j) => {
-        const s = (j.salary_text || "").trim();
-        return Object.assign({}, j, {
-          _region: classifyRegion(j),
-          _idEligible: classifyIdEligibility(j),
-          _hasSalary: s.length > 0,
-          _salaryUsd: parseSalaryMonthlyUsd(s),
-          _postedTs: parsePosted(j.posted)
-        });
-      });
+      ALL = (data.jobs || []).map((j) => enrichJob(j));
 
       populateCategoryOptions();
       renderRoleStrip();
@@ -3120,6 +3506,30 @@
   $("salary-modal-btn").addEventListener("click", openSalarySnapshot);
   $("salary-dialog-close").addEventListener("click", () => $("salary-dialog").close());
   $("salary-dialog").addEventListener("click", (ev) => { if (ev.target === $("salary-dialog")) $("salary-dialog").close(); });
+  $("live-search-btn").addEventListener("click", runLiveSearch);
+  $("post-job-btn").addEventListener("click", openPostJobModal);
+  $("post-job-dialog-close").addEventListener("click", () => $("post-job-dialog").close());
+  $("post-job-dialog").addEventListener("click", (ev) => { if (ev.target === $("post-job-dialog")) $("post-job-dialog").close(); });
+  $("post-job-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const { subject, body } = buildPostJobEmailParts();
+    track("post_job_submit", { featured: $("post-featured").checked });
+    window.location.href = `mailto:hello@remotejobradar.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    showToast(t("postMailOpenedToast"));
+  });
+  $("post-copy-btn").addEventListener("click", async () => {
+    if (!$("post-job-form").reportValidity()) return;
+    const { subject, body } = buildPostJobEmailParts();
+    const text = `To: hello@remotejobradar.me\nSubject: ${subject}\n\n${body}`;
+    try { await navigator.clipboard.writeText(text); }
+    catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    showToast(t("postCopiedToast"));
+    track("post_job_copy", { featured: $("post-featured").checked });
+  });
 
   $("controls-section").addEventListener("click", (ev) => {
     const detailTrigger = ev.target.closest("[data-detail-id]");
