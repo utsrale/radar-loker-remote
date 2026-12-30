@@ -1341,9 +1341,27 @@
     line-height: 1.4;
     color: var(--color-mid-gray);
   }
+  .post-packages-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .post-packages-head .post-section-label { margin-bottom: 0; }
+  .post-intro-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: var(--radius-interactive);
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-soft);
+    white-space: nowrap;
+  }
   .post-packages-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .post-pkg-card {
@@ -1727,24 +1745,38 @@
     </div>
 
     <div>
-      <h3 class="post-section-label" id="post-packages-heading">Sponsorship packages</h3>
+      <div class="post-packages-head">
+        <h3 class="post-section-label" id="post-packages-heading">Paid job packages</h3>
+        <span class="post-intro-badge" id="post-intro-badge">Intro pricing</span>
+      </div>
       <div class="post-packages-grid" role="group" aria-labelledby="post-packages-heading">
+        <button type="button" class="post-pkg-card" data-post-pkg="basic" aria-pressed="false">
+          <div class="post-pkg-head">
+            <span class="post-pkg-name" id="post-pkg-basic-name">Basic</span>
+            <span class="post-pkg-price" id="post-pkg-basic-price">$5 / 30 days</span>
+          </div>
+          <ul class="post-pkg-list" id="post-pkg-basic-list">
+            <li>Listed in the job board</li>
+            <li>Apply link to company page or recruiter contact</li>
+          </ul>
+        </button>
+
         <button type="button" class="post-pkg-card" data-post-pkg="featured" aria-pressed="true">
           <div class="post-pkg-head">
             <span class="post-pkg-name" id="post-pkg-featured-name">Featured Job</span>
-            <span class="post-pkg-price" id="post-pkg-featured-price">$29 / 30 days</span>
+            <span class="post-pkg-price" id="post-pkg-featured-price">$15 / 30 days</span>
           </div>
           <ul class="post-pkg-list" id="post-pkg-featured-list">
             <li>Pinned at top of the job list with a Featured badge</li>
             <li>Included in the Daily Digest</li>
-            <li>Direct apply link to your company careers page</li>
+            <li>Apply link to company page or recruiter contact</li>
           </ul>
         </button>
 
         <button type="button" class="post-pkg-card" data-post-pkg="sponsor" aria-pressed="false">
           <div class="post-pkg-head">
             <span class="post-pkg-name" id="post-pkg-sponsor-name">Sponsor Slot</span>
-            <span class="post-pkg-price" id="post-pkg-sponsor-price">$99 / 7 days</span>
+            <span class="post-pkg-price" id="post-pkg-sponsor-price">$49 / 7 days</span>
           </div>
           <ul class="post-pkg-list" id="post-pkg-sponsor-list">
             <li>Banner above the job list</li>
@@ -1761,27 +1793,27 @@
           <ul class="post-pkg-list" id="post-pkg-custom-list">
             <li>Category sponsorship</li>
             <li>Multi-role bundles</li>
-            <li>Longer campaign duration — contact us</li>
+            <li>Longer duration — contact us</li>
           </ul>
         </button>
       </div>
     </div>
 
     <div class="post-order-box">
-      <p id="post-order-howto"><strong>How to order:</strong> Email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role, apply URL, and chosen package — or use the form below.</p>
-      <p id="post-order-payment"><strong>Payment options:</strong> USDC via Solana, PayPal, or bank transfer. Payment details are sent by email after your order.</p>
-      <p id="post-order-policy">Listings go live within 24 hours after payment confirmation, and sponsored listings are clearly labeled.</p>
+      <p id="post-order-howto"><strong>How to order:</strong> Open to companies and individual recruiters. Email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role, apply URL or contact, and chosen package — or use the form below.</p>
+      <p id="post-order-payment"><strong>Review &amp; payment:</strong> All paid listings are reviewed first before publishing. Once approved, payment details (USDC via Solana, PayPal, or bank transfer) are sent by email.</p>
+      <p id="post-order-policy">Listings go live within 24 hours after payment confirmation and review, paid listings are clearly labeled, and applying is always free.</p>
     </div>
 
     <form id="post-job-form" class="post-job-form">
       <div class="post-job-grid">
         <div class="post-field">
-          <label for="post-company" id="post-company-label">Company name</label>
-          <input type="text" id="post-company" required maxlength="100" placeholder="Acme Corp">
+          <label for="post-company" id="post-company-label">Company / recruiter name</label>
+          <input type="text" id="post-company" required maxlength="100" placeholder="Acme Corp / Individual">
         </div>
         <div class="post-field">
-          <label for="post-email" id="post-email-label">Company email</label>
-          <input type="email" id="post-email" required maxlength="120" placeholder="hiring@company.com">
+          <label for="post-email" id="post-email-label">Contact email</label>
+          <input type="email" id="post-email" required maxlength="120" placeholder="you@company.com">
         </div>
       </div>
       <div class="post-job-grid">
@@ -1790,16 +1822,17 @@
           <input type="text" id="post-title" required maxlength="120" placeholder="Senior Backend Engineer">
         </div>
         <div class="post-field">
-          <label for="post-url" id="post-url-label">Application URL</label>
-          <input type="url" id="post-url" required maxlength="300" placeholder="https://company.com/careers/role">
+          <label for="post-url" id="post-url-label">Apply URL or recruiter contact</label>
+          <input type="text" id="post-url" required maxlength="300" placeholder="https://company.com/careers or contact">
         </div>
       </div>
       <div class="post-job-grid">
         <div class="post-field">
           <label for="post-package" id="post-package-label">Selected package</label>
           <select id="post-package">
-            <option value="featured">Featured Job ($29 / 30 days)</option>
-            <option value="sponsor">Sponsor Slot ($99 / 7 days)</option>
+            <option value="basic">Basic ($5 / 30 days)</option>
+            <option value="featured" selected>Featured Job ($15 / 30 days)</option>
+            <option value="sponsor">Sponsor Slot ($49 / 7 days)</option>
             <option value="custom">Custom (Contact us)</option>
           </select>
         </div>
@@ -1928,9 +1961,9 @@
       liveRateLimitToast: "Batas pencarian live tercapai. Coba lagi nanti.",
       liveErrorToast: "Pencarian live gagal. Coba lagi nanti.",
       postJobBtn: "Pasang loker",
-      postJobAria: "Buka paket iklan dan form pasang loker",
+      postJobAria: "Buka paket iklan berbayar dan form pasang loker",
       postJobTitle: "Pasang loker",
-      postJobSub: "Jangkau pencari kerja remote global dan Indonesia lewat paket sponsor.",
+      postJobSub: "Untuk perusahaan maupun perekrut perseorangan. Semua loker berbayar dan dicek dulu sebelum tayang.",
       postJobCloseAria: "Tutup form pasang loker",
       postProofHeading: "Bukti audiens",
       postProofUsersVal: "3.800+",
@@ -1939,16 +1972,23 @@
       postProofThreadsLbl: "Postingan peluncuran Threads · 4.396 klik link",
       postProofJobsVal: "400+ loker",
       postProofJobsLbl: "Loker remote aktif · 100+ bisa dari Indonesia",
-      postPackagesHeading: "Paket iklan perusahaan",
+      postPackagesHeading: "Paket iklan berbayar",
+      postIntroBadge: "Harga perkenalan",
+      postPkgBasicName: "Basic",
+      postPkgBasicPrice: "$5 / 30 hari",
+      postPkgBasicItems: [
+        "Tayang di daftar loker",
+        "Link apply ke halaman perusahaan atau kontak perekrut"
+      ],
       postPkgFeaturedName: "Featured Job",
-      postPkgFeaturedPrice: "$29 / 30 hari",
+      postPkgFeaturedPrice: "$15 / 30 hari",
       postPkgFeaturedItems: [
         "Pinned di atas daftar loker dengan badge Featured",
         "Masuk ke Daily Digest",
-        "Link apply langsung ke careers page perusahaan"
+        "Link apply ke halaman perusahaan atau kontak perekrut"
       ],
       postPkgSponsorName: "Sponsor Slot",
-      postPkgSponsorPrice: "$99 / 7 hari",
+      postPkgSponsorPrice: "$49 / 7 hari",
       postPkgSponsorItems: [
         "Banner di atas daftar loker",
         "Satu postingan sponsor di Threads @pncraura",
@@ -1961,14 +2001,15 @@
         "Multi-role sekaligus",
         "Durasi lebih lama — hubungi kami"
       ],
-      postOrderHowtoHtml: '<strong>Cara order:</strong> Email ke <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> berisi role, URL apply, dan paket pilihan — atau isi form di bawah.',
-      postOrderPaymentHtml: "<strong>Pilihan pembayaran:</strong> USDC via Solana, PayPal, atau transfer bank. Detail pembayaran dikirim lewat email setelah order.",
-      postOrderPolicy: "Listing tayang maksimal 24 jam setelah pembayaran terkonfirmasi dan listing sponsor diberi label.",
+      postOrderHowtoHtml: '<strong>Cara order:</strong> Untuk perusahaan maupun perekrut perseorangan. Email ke <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> berisi role, URL apply atau kontak, dan paket pilihan — atau isi form di bawah.',
+      postOrderPaymentHtml: "<strong>Pengecekan &amp; pembayaran:</strong> Semua loker dicek dulu sebelum tayang. Jika lolos pengecekan, detail pembayaran (USDC via Solana, PayPal, atau transfer bank) dikirim lewat email.",
+      postOrderPolicy: "Listing tayang maksimal 24 jam setelah pembayaran terkonfirmasi dan pengecekan selesai. Listing berbayar diberi label, dan melamar selalu gratis.",
       postPackageLabel: "Paket pilihan",
-      postCompanyLabel: "Nama perusahaan",
-      postEmailLabel: "Email perusahaan",
+      postCompanyLabel: "Nama perusahaan / perekrut",
+      postEmailLabel: "Email kontak",
       postTitleLabel: "Judul posisi",
-      postUrlLabel: "URL pendaftaran",
+      postUrlLabel: "URL apply atau kontak perekrut",
+      postUrlPlaceholder: "https://company.com/careers atau email / WhatsApp",
       postLocationLabel: "Lokasi / zona waktu (opsional)",
       postNotesLabel: "Ringkasan atau catatan (opsional)",
       postSubmitBtn: "Buka draft email",
@@ -2146,9 +2187,9 @@
       liveRateLimitToast: "Live search limit reached. Please try again later.",
       liveErrorToast: "Live search failed. Please try again later.",
       postJobBtn: "Post a job",
-      postJobAria: "Open employer sponsorship packages and job form",
+      postJobAria: "Open paid job packages and posting form",
       postJobTitle: "Post a job",
-      postJobSub: "Reach global and Indonesia-friendly remote talent with featured placement.",
+      postJobSub: "For companies and individual recruiters. All listings are paid and reviewed before publishing.",
       postJobCloseAria: "Close post a job",
       postProofHeading: "Audience reach",
       postProofUsersVal: "3,800+",
@@ -2157,16 +2198,23 @@
       postProofThreadsLbl: "Threads launch post · 4,396 link clicks",
       postProofJobsVal: "400+ roles",
       postProofJobsLbl: "Remote jobs · 100+ open to Indonesia",
-      postPackagesHeading: "Sponsorship packages",
+      postPackagesHeading: "Paid job packages",
+      postIntroBadge: "Intro pricing",
+      postPkgBasicName: "Basic",
+      postPkgBasicPrice: "$5 / 30 days",
+      postPkgBasicItems: [
+        "Listed in the job board",
+        "Apply link to company page or recruiter contact"
+      ],
       postPkgFeaturedName: "Featured Job",
-      postPkgFeaturedPrice: "$29 / 30 days",
+      postPkgFeaturedPrice: "$15 / 30 days",
       postPkgFeaturedItems: [
-        "Pinned at the top of the job list with a Featured badge",
+        "Pinned at top of the job list with a Featured badge",
         "Included in the Daily Digest",
-        "Direct apply link to your company careers page"
+        "Apply link to company page or recruiter contact"
       ],
       postPkgSponsorName: "Sponsor Slot",
-      postPkgSponsorPrice: "$99 / 7 days",
+      postPkgSponsorPrice: "$49 / 7 days",
       postPkgSponsorItems: [
         "Banner above the job list",
         "One sponsored post on Threads @pncraura",
@@ -2179,14 +2227,15 @@
         "Multi-role listings",
         "Longer duration — contact us"
       ],
-      postOrderHowtoHtml: '<strong>How to order:</strong> Email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role, apply URL, and chosen package — or use the form below.',
-      postOrderPaymentHtml: "<strong>Payment options:</strong> USDC via Solana, PayPal, or bank transfer. Payment details are sent by email after your order.",
-      postOrderPolicy: "Listings go live within 24 hours after payment confirmation, and sponsored listings are clearly labeled.",
+      postOrderHowtoHtml: '<strong>How to order:</strong> Open to companies and individual recruiters. Email <a href="mailto:hello@remotejobradar.me">hello@remotejobradar.me</a> with your role, apply URL or contact, and chosen package — or use the form below.',
+      postOrderPaymentHtml: "<strong>Review &amp; payment:</strong> All paid listings are reviewed first before publishing. Once approved, payment details (USDC via Solana, PayPal, or bank transfer) are sent by email.",
+      postOrderPolicy: "Listings go live within 24 hours after payment confirmation and review. Paid listings are labeled, and applying is always free.",
       postPackageLabel: "Selected package",
-      postCompanyLabel: "Company name",
-      postEmailLabel: "Company email",
+      postCompanyLabel: "Company / recruiter name",
+      postEmailLabel: "Contact email",
       postTitleLabel: "Role title",
-      postUrlLabel: "Application URL",
+      postUrlLabel: "Apply URL or recruiter contact",
+      postUrlPlaceholder: "https://company.com/careers or email / WhatsApp",
       postLocationLabel: "Location / timezone (optional)",
       postNotesLabel: "Role summary or notes (optional)",
       postSubmitBtn: "Open email draft",
@@ -2573,6 +2622,10 @@
     $("post-proof-jobs-val").textContent = t("postProofJobsVal");
     $("post-proof-jobs-lbl").textContent = t("postProofJobsLbl");
     $("post-packages-heading").textContent = t("postPackagesHeading");
+    $("post-intro-badge").textContent = t("postIntroBadge");
+    $("post-pkg-basic-name").textContent = t("postPkgBasicName");
+    $("post-pkg-basic-price").textContent = t("postPkgBasicPrice");
+    $("post-pkg-basic-list").innerHTML = t("postPkgBasicItems").map((x) => `<li>${esc(x)}</li>`).join("");
     $("post-pkg-featured-name").textContent = t("postPkgFeaturedName");
     $("post-pkg-featured-price").textContent = t("postPkgFeaturedPrice");
     $("post-pkg-featured-list").innerHTML = t("postPkgFeaturedItems").map((x) => `<li>${esc(x)}</li>`).join("");
@@ -2587,13 +2640,15 @@
     $("post-order-policy").textContent = t("postOrderPolicy");
     $("post-package-label").textContent = t("postPackageLabel");
     const pkgSel = $("post-package");
-    pkgSel.options[0].textContent = `${t("postPkgFeaturedName")} (${t("postPkgFeaturedPrice")})`;
-    pkgSel.options[1].textContent = `${t("postPkgSponsorName")} (${t("postPkgSponsorPrice")})`;
-    pkgSel.options[2].textContent = `${t("postPkgCustomName")} (${t("postPkgCustomPrice")})`;
+    pkgSel.options[0].textContent = `${t("postPkgBasicName")} (${t("postPkgBasicPrice")})`;
+    pkgSel.options[1].textContent = `${t("postPkgFeaturedName")} (${t("postPkgFeaturedPrice")})`;
+    pkgSel.options[2].textContent = `${t("postPkgSponsorName")} (${t("postPkgSponsorPrice")})`;
+    pkgSel.options[3].textContent = `${t("postPkgCustomName")} (${t("postPkgCustomPrice")})`;
     $("post-company-label").textContent = t("postCompanyLabel");
     $("post-email-label").textContent = t("postEmailLabel");
     $("post-title-label").textContent = t("postTitleLabel");
     $("post-url-label").textContent = t("postUrlLabel");
+    $("post-url").placeholder = t("postUrlPlaceholder");
     $("post-location-label").textContent = t("postLocationLabel");
     $("post-notes-label").textContent = t("postNotesLabel");
     $("post-submit-btn").textContent = t("postSubmitBtn");
@@ -3570,18 +3625,20 @@
     const location = $("post-location").value.trim();
     const notes = $("post-notes").value.trim();
     const pkgKey = $("post-package").value || "featured";
-    const pkgLabel = pkgKey === "sponsor"
-      ? "Sponsor Slot ($99 / 7 days)"
-      : pkgKey === "custom"
-        ? "Custom"
-        : "Featured Job ($29 / 30 days)";
-    const subject = `[RemoteJobRadar] ${pkgLabel}: ${title || "Remote Role"} — ${company || "Company"}`;
+    const pkgLabel = pkgKey === "basic"
+      ? "Basic ($5 / 30 days)"
+      : pkgKey === "sponsor"
+        ? "Sponsor Slot ($49 / 7 days)"
+        : pkgKey === "custom"
+          ? "Custom"
+          : "Featured Job ($15 / 30 days)";
+    const subject = `[RemoteJobRadar] ${pkgLabel}: ${title || "Remote Role"} — ${company || "Recruiter"}`;
     const body = [
       `Package: ${pkgLabel}`,
-      `Company: ${company}`,
-      `Company email: ${email}`,
+      `Company / recruiter: ${company}`,
+      `Contact email: ${email}`,
       `Role title: ${title}`,
-      `Application URL: ${url}`,
+      `Apply URL / contact: ${url}`,
       location ? `Location / timezone: ${location}` : "",
       notes ? `\nNotes:\n${notes}` : ""
     ].filter(Boolean).join("\n");
