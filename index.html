@@ -1187,7 +1187,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
   .instant-btn {
     min-height: 36px;
@@ -1217,50 +1217,6 @@
     opacity: 0.7;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
-  }
-  .role-strip-bar {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
-  }
-  #role-strip {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-  #role-strip::-webkit-scrollbar { display: none; }
-  .role-strip-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--color-mid-gray);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .role-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 34px;
-    padding: 4px 12px;
-    border-radius: var(--radius-interactive);
-    border: 1px solid var(--color-hairline);
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-  }
-  .role-pill:hover { background: var(--color-canvas); }
-  .role-pill[aria-pressed="true"] {
-    background: var(--color-ink-soft);
-    border-color: var(--color-ink-soft);
-    color: var(--color-surface-alt);
   }
   .role-insight-card {
     display: flex;
@@ -1585,10 +1541,6 @@
         <span class="instant-count" aria-hidden="true">↗</span>
       </button>
     </div>
-    <div class="role-strip-bar" id="role-strip-bar" role="group" aria-label="Pick your role">
-      <span class="role-strip-label" id="role-strip-label">Pick your role:</span>
-      <div class="pills-cluster" id="role-strip"></div>
-    </div>
   </div>
 
   <div class="filter-bar" role="region" aria-label="Search and filters">
@@ -1607,6 +1559,10 @@
           <span id="live-search-btn-text">Live search</span>
         </button>
       </div>
+      <label for="f-category" class="sr-only" id="label-category">Category</label>
+      <select id="f-category" class="styled-select">
+        <option value="">All roles</option>
+      </select>
       <label for="f-sort" class="sr-only" id="label-sort">Sort by</label>
       <select id="f-sort" class="styled-select">
         <option value="newest">Newest</option>
@@ -1622,10 +1578,6 @@
 
     <div class="filter-row-pills mobile-collapsed" id="filters-panel">
       <div class="filter-selects-row">
-        <label for="f-category" class="sr-only" id="label-category">Category</label>
-        <select id="f-category" class="styled-select">
-          <option value="">All categories</option>
-        </select>
         <label for="f-source" class="sr-only" id="label-source">Source</label>
         <select id="f-source" class="styled-select">
           <option value="">All sources</option>
@@ -2773,8 +2725,6 @@
     $("preset-id-ok-label").textContent = t("presetIdOk");
     $("preset-startup-label").textContent = t("presetStartup");
     $("preset-salary-snap-label").textContent = t("presetSalarySnap");
-    $("role-strip-label").textContent = t("roleStripLabel");
-    $("role-strip-bar").setAttribute("aria-label", t("roleStripAria"));
     $("role-share-x").textContent = t("shareOnX");
     $("role-clear-btn").textContent = t("roleClearBtn");
     $("lang-toggle-text").textContent = t("langToggleText");
@@ -2802,7 +2752,6 @@
     sortEl.value = curSort;
 
     if (ALL.length) {
-      renderRoleStrip();
       updateRoleInsight($("f-category").value);
     }
     updateMetaLine();
@@ -2818,9 +2767,15 @@
   }
 
   function populateCategoryOptions(){
-    const cats = [...new Set(ALL.map((j) => j.category))].sort();
-    $("f-category").innerHTML = `<option value="">${esc(t("allCategories"))}</option>` +
-      cats.map((c) => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join("");
+    const counts = new Map();
+    for (const j of ALL) {
+      if (!j.category) continue;
+      counts.set(j.category, (counts.get(j.category) || 0) + 1);
+    }
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const defaultLabel = ALL.length ? `${t("roleClearBtn")} (${ALL.length})` : t("allCategories");
+    $("f-category").innerHTML = `<option value="">${esc(defaultLabel)}</option>` +
+      sorted.map(([c, n]) => `<option value="${esc(c)}">${esc(catLabel(c))} (${n})</option>`).join("");
   }
 
   function populateTypeOptions(){
@@ -2837,21 +2792,6 @@
     return (location.origin && location.origin !== "null" && /^https?:/.test(location.origin))
       ? location.origin
       : "https://remotejobradar.me";
-  }
-
-  function renderRoleStrip(){
-    const counts = new Map();
-    for (const j of ALL) {
-      if (!j.category) continue;
-      counts.set(j.category, (counts.get(j.category) || 0) + 1);
-    }
-    const curCat = $("f-category").value;
-    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-    $("role-strip").innerHTML = sorted.map(([cat, count]) => `
-      <button type="button" class="role-pill" data-role-cat="${esc(cat)}" aria-pressed="${String(curCat === cat)}">
-        <span>${esc(catLabel(cat))}</span>
-        <span class="side-count">${count}</span>
-      </button>`).join("");
   }
 
   function updateRoleInsight(cat){
@@ -2947,10 +2887,6 @@
     $("preset-top-pay").setAttribute("aria-pressed", String(topPayActive));
     $("preset-id-ok").setAttribute("aria-pressed", String(ID_OK_ONLY));
     $("preset-startup").setAttribute("aria-pressed", String(STARTUP_ONLY));
-    const curCat = $("f-category").value;
-    $("role-strip").querySelectorAll("[data-role-cat]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-role-cat") === curCat));
-    });
   }
 
   function currentFilters(){
@@ -3687,7 +3623,6 @@
       $("f-category").value = curCat;
       populateTypeOptions();
       $("f-type").value = curType;
-      renderRoleStrip();
       updateChipCounts();
       applyFilters(true, true);
 
@@ -3760,7 +3695,6 @@
       ALL = (data.jobs || []).map((j) => enrichJob(j));
 
       populateCategoryOptions();
-      renderRoleStrip();
       populateTypeOptions();
       updateMetaLine();
       updateMetaDescription();
@@ -3861,14 +3795,6 @@
     track("preset_startup", { enabled: STARTUP_ONLY });
   });
   $("preset-salary-snap").addEventListener("click", openSalarySnapshot);
-  $("role-strip").addEventListener("click", (ev) => {
-    const btn = ev.target.closest("[data-role-cat]");
-    if (!btn) return;
-    const cat = btn.getAttribute("data-role-cat");
-    $("f-category").value = ($("f-category").value === cat) ? "" : cat;
-    withMindcase(() => applyFilters());
-    track("role_pill_click", { category: $("f-category").value });
-  });
   $("role-clear-btn").addEventListener("click", () => {
     $("f-category").value = "";
     withMindcase(() => applyFilters());
