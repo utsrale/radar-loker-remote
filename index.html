@@ -405,6 +405,7 @@
     max-width: 162px;
     transition: background-color 0.14s ease, border-color 0.14s ease;
   }
+  #f-category { max-width: 240px; }
   .styled-select:hover { background: #ebebeb; }
   .styled-select:focus {
     outline: none;
@@ -1048,14 +1049,18 @@
     .masthead { gap: 10px; }
     .masthead-sub { margin-top: 6px; font-size: 13px; }
     .stat-btn { padding: 2px 12px; }
+    .header-inner { gap: 8px; }
+    .brand-title { display: none; }
     .header-actions { gap: 4px; }
-    .util-btn { padding: 0 10px; font-size: 12px; min-height: 32px; }
+    .util-btn { padding: 0 9px; font-size: 12px; min-height: 32px; }
     #digest-modal-btn-text, #salary-modal-btn-text { display: none; }
     #digest-modal-btn::after { content: "Digest"; }
     #salary-modal-btn::after { content: "Pay"; }
     .filter-bar { padding: 12px; border-radius: 18px; }
     .search-live-group { flex: 1 1 100%; min-width: 0; }
-    .filter-row-main .styled-select { flex: 1 1 0; max-width: none; }
+    #f-category { flex: 1 1 130px; min-width: 0; max-width: none; }
+    #f-sort { flex: 0 1 auto; min-width: 0; max-width: none; }
+    #filters-toggle { flex: 0 0 auto; min-height: 38px; padding: 0 12px; }
 
     .stat-num { font-size: 22px; }
     .filter-selects-row .styled-select { flex: 1 1 45%; min-width: 0; max-width: none; }
@@ -1269,9 +1274,6 @@
     padding-top: 10px;
     border-top: 1px solid var(--color-hairline);
   }
-  @media (max-width: 760px) {
-    .instant-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 
   .post-job-callout {
     margin: 0;
@@ -1465,7 +1467,7 @@
 <header class="app-header">
   <div class="container header-inner">
     <div class="header-left">
-      <a class="brand" href="./">
+      <a class="brand" href="./" aria-label="RemoteJobRadar">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect width="32" height="32" rx="10" fill="#0a0a0a"/>
           <circle cx="16" cy="16" r="9" stroke="#fafafa" stroke-opacity="0.45" stroke-width="1.8"/>
