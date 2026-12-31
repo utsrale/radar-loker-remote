@@ -238,14 +238,14 @@
   /* ── Pure Typographic Masthead ────────────────────────────── */
   .masthead-band {
     background: var(--color-canvas);
-    padding-block: 36px 24px;
+    padding-block: 22px 14px;
   }
 
   .masthead {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
-    gap: 24px 32px;
+    gap: 16px 28px;
   }
 
   .masthead-title {
@@ -310,18 +310,18 @@
 
   /* ── Filter Card (24px Radius, Hairline Shadow) ───────────── */
   .filter-bar-wrap {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .filter-bar {
     background: var(--color-paper);
     border: 1px solid var(--color-hairline);
     border-radius: var(--radius-cards);
-    padding: 20px;
+    padding: 14px 16px;
     box-shadow: var(--shadow-subtle);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .filter-row-main {
@@ -412,7 +412,21 @@
     border-color: var(--color-ink);
   }
 
-  .mobile-filters-toggle { display: none; }
+  .mobile-filters-toggle {
+    display: inline-flex;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+  }
+  .mobile-filters-toggle:hover { background: var(--color-canvas); }
+  .filter-row-pills.mobile-collapsed { display: none; }
+
+  .filter-selects-row {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
 
   .filter-badge-count {
     display: inline-flex;
@@ -1016,20 +1030,35 @@
   }
 
   @media (max-width: 767px) {
-    .mobile-filters-toggle { display: inline-flex; }
-    .filter-row-pills.mobile-collapsed { display: none; }
+    .instant-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+    .instant-strip::-webkit-scrollbar { display: none; }
+    .instant-btn { flex: 0 0 auto; white-space: nowrap; }
   }
 
   @media (max-width: 639px) {
+    .masthead-band { padding-block: 14px 10px; }
+    .masthead { gap: 10px; }
+    .masthead-sub { margin-top: 6px; font-size: 13px; }
+    .stat-btn { padding: 2px 12px; }
     .header-actions { gap: 4px; }
     .util-btn { padding: 0 10px; font-size: 12px; min-height: 32px; }
     #digest-modal-btn-text, #salary-modal-btn-text { display: none; }
     #digest-modal-btn::after { content: "Digest"; }
     #salary-modal-btn::after { content: "Pay"; }
+    .filter-bar { padding: 12px; border-radius: 18px; }
     .search-live-group { flex: 1 1 100%; min-width: 0; }
+    .filter-row-main .styled-select { flex: 1 1 0; max-width: none; }
 
-    .stat-num { font-size: 24px; }
-    .styled-select { flex: 1 1 45%; min-width: 0; max-width: none; }
+    .stat-num { font-size: 22px; }
+    .filter-selects-row .styled-select { flex: 1 1 45%; min-width: 0; max-width: none; }
 
     .job-row {
       grid-template-columns: minmax(0, 1fr);
@@ -1153,21 +1182,21 @@
   }
 
   /* ── 1-Click Instant Presets & Role Insight Card ──────────── */
-  .instant-wrap { margin-bottom: 12px; }
+  .instant-wrap { margin-bottom: 10px; }
   .instant-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .instant-btn {
-    min-height: 44px;
-    padding: 8px 14px;
+    min-height: 36px;
+    padding: 6px 12px;
     border-radius: var(--radius-interactive);
     border: 1px solid var(--color-hairline);
     background: var(--color-paper);
     color: var(--color-ink);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -1191,10 +1220,19 @@
   }
   .role-strip-bar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 6px 8px;
+    gap: 8px;
+    overflow: hidden;
   }
+  #role-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  #role-strip::-webkit-scrollbar { display: none; }
   .role-strip-label {
     font-size: 12px;
     font-weight: 500;
@@ -1569,23 +1607,6 @@
           <span id="live-search-btn-text">Live search</span>
         </button>
       </div>
-      <label for="f-category" class="sr-only" id="label-category">Category</label>
-      <select id="f-category" class="styled-select">
-        <option value="">All categories</option>
-      </select>
-      <label for="f-source" class="sr-only" id="label-source">Source</label>
-      <select id="f-source" class="styled-select">
-        <option value="">All sources</option>
-        <option value="indeed">Indeed</option>
-        <option value="linkedin">LinkedIn</option>
-        <option value="upwork">Upwork</option>
-        <option value="greenhouse">Greenhouse</option>
-        <option value="glassdoor">Glassdoor</option>
-      </select>
-      <label for="f-type" class="sr-only" id="label-type">Job type</label>
-      <select id="f-type" class="styled-select">
-        <option value="">All types</option>
-      </select>
       <label for="f-sort" class="sr-only" id="label-sort">Sort by</label>
       <select id="f-sort" class="styled-select">
         <option value="newest">Newest</option>
@@ -1600,6 +1621,25 @@
     </div>
 
     <div class="filter-row-pills mobile-collapsed" id="filters-panel">
+      <div class="filter-selects-row">
+        <label for="f-category" class="sr-only" id="label-category">Category</label>
+        <select id="f-category" class="styled-select">
+          <option value="">All categories</option>
+        </select>
+        <label for="f-source" class="sr-only" id="label-source">Source</label>
+        <select id="f-source" class="styled-select">
+          <option value="">All sources</option>
+          <option value="indeed">Indeed</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="upwork">Upwork</option>
+          <option value="greenhouse">Greenhouse</option>
+          <option value="glassdoor">Glassdoor</option>
+        </select>
+        <label for="f-type" class="sr-only" id="label-type">Job type</label>
+        <select id="f-type" class="styled-select">
+          <option value="">All types</option>
+        </select>
+      </div>
       <div class="pills-cluster" id="views-group">
         <span class="sr-only" id="heading-views">Views</span>
         <span class="sr-only" id="heading-quick">Quick Filters</span>
