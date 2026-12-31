@@ -439,6 +439,31 @@
     border-top: 1px solid var(--color-hairline);
   }
 
+  .exclude-sources-row {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--color-hairline);
+  }
+
+  .exclude-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-mid-gray);
+    margin-right: 2px;
+    white-space: nowrap;
+  }
+
+  .exclude-pill[aria-pressed="true"] {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+    text-decoration: line-through;
+  }
+
   .pills-cluster {
     display: flex;
     flex-wrap: wrap;
@@ -1625,6 +1650,14 @@
         </div>
       </div>
       <button type="button" class="sidebar-reset-btn" id="sidebar-reset" hidden>Reset filters</button>
+      <div class="exclude-sources-row" id="exclude-source-group" role="group" aria-label="Hide sources">
+        <span class="exclude-label" id="exclude-source-label">Hide sources:</span>
+        <button type="button" class="filter-pill exclude-pill" data-exclude-source="upwork" aria-pressed="false">Upwork</button>
+        <button type="button" class="filter-pill exclude-pill" data-exclude-source="indeed" aria-pressed="false">Indeed</button>
+        <button type="button" class="filter-pill exclude-pill" data-exclude-source="linkedin" aria-pressed="false">LinkedIn</button>
+        <button type="button" class="filter-pill exclude-pill" data-exclude-source="greenhouse" aria-pressed="false">Greenhouse</button>
+        <button type="button" class="filter-pill exclude-pill" data-exclude-source="glassdoor" aria-pressed="false">Glassdoor</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1869,6 +1902,7 @@
   const NEW_THRESHOLD_MS = 3 * 86400e3;
   const SAVED_KEY = "rlr_saved_ids";
   const APPLIED_KEY = "rlr_applied_ids";
+  const EXCLUDED_SOURCES_KEY = "rlr_excluded_sources";
   const LANG_KEY = "rlr_lang";
 
   // Optional Umami Cloud dual-tracking
@@ -2102,6 +2136,9 @@
       sortOldest: "Terlama",
       sortTitle: "Judul (A-Z)",
       hasSalaryLabel: "Ada info gaji",
+      excludeSourceLabel: "Sembunyikan sumber:",
+      excludeSourceAria: "Sembunyikan sumber tertentu",
+      excludeSourceToast: (name, hidden) => hidden ? `Sumber ${name} disembunyikan.` : `Sumber ${name} ditampilkan kembali.`,
       salaryNote: "Urutan gaji memakai estimasi bulanan USD (kurs Rp16.000/USD). Angka gaji di setiap loker tetap apa adanya dari sumber.",
       loading: "Memuat daftar loker...",
       metaLoading: "Memuat data...",
@@ -2328,6 +2365,9 @@
       sortOldest: "Oldest",
       sortTitle: "Title (A-Z)",
       hasSalaryLabel: "Salary listed",
+      excludeSourceLabel: "Hide sources:",
+      excludeSourceAria: "Hide specific sources",
+      excludeSourceToast: (name, hidden) => hidden ? `${name} hidden from results.` : `${name} shown again.`,
       salaryNote: "Salary sorting uses an estimated monthly USD conversion (reference rate Rp16,000/USD). Displayed salary text stays verbatim.",
       loading: "Loading job listings...",
       metaLoading: "Loading data...",
@@ -2401,6 +2441,7 @@
   let DIGEST_SCOPE = "id_ok";
   let SAVED_IDS = loadIdSet(SAVED_KEY);
   let APPLIED_IDS = loadIdSet(APPLIED_KEY);
+  let EXCLUDED_SOURCES = loadIdSet(EXCLUDED_SOURCES_KEY);
   let toastTimer = null;
 
   const $ = (id) => document.getElementById(id);
@@ -2682,6 +2723,8 @@
     $("label-type").textContent = t("labelType");
     $("label-sort").textContent = t("labelSort");
     $("label-has-salary").textContent = t("hasSalaryLabel");
+    $("exclude-source-label").textContent = t("excludeSourceLabel");
+    $("exclude-source-group").setAttribute("aria-label", t("excludeSourceAria"));
     $("sidebar-reset").textContent = t("resetFilters");
     $("footer-attribution").innerHTML = t("footerAttributionHtml");
     $("footer-disclaimer").textContent = t("footerDisclaimer");
@@ -2839,6 +2882,7 @@
     if (f.applied) active++;
     if (f.sort !== "newest") active++;
     if (f.q) active++;
+    if (EXCLUDED_SOURCES.size > 0) active += EXCLUDED_SOURCES.size;
     return active;
   }
 
@@ -2849,6 +2893,10 @@
         ? isAllClean
         : (!SAVED_ONLY && !APPLIED_ONLY && btn.dataset.region === ACTIVE_REGION);
       btn.setAttribute("aria-pressed", String(pressed));
+    });
+    document.querySelectorAll("[data-exclude-source]").forEach((btn) => {
+      const src = btn.getAttribute("data-exclude-source");
+      btn.setAttribute("aria-pressed", String(EXCLUDED_SOURCES.has(src)));
     });
     $("f-id-ok").setAttribute("aria-pressed", String(ID_OK_ONLY));
     $("f-fresh").setAttribute("aria-pressed", String(FRESH_ONLY));
@@ -3056,6 +3104,7 @@
       if (f.startup && !(j.yc_batch || j.ai_lab_alumni)) return false;
       if (f.category && j.category !== f.category) return false;
       if (f.source && j.source !== f.source) return false;
+      if (EXCLUDED_SOURCES.has(j.source)) return false;
       if (f.type && (j.employment_type || "").toLowerCase() !== f.type) return false;
       if (f.hasSalary && !j._hasSalary) return false;
       if (f.q) {
@@ -3124,6 +3173,8 @@
     $("f-type").value = "";
     $("f-sort").value = "newest";
     $("f-has-salary").checked = false;
+    EXCLUDED_SOURCES.clear();
+    persistIdSet(EXCLUDED_SOURCES_KEY, EXCLUDED_SOURCES);
     syncChipPressed();
     applyFilters();
   }
@@ -3503,7 +3554,7 @@
       _hasSalary: s.length > 0,
       _salaryUsd: parseSalaryMonthlyUsd(s),
       _postedTs: parsePosted(j.posted),
-      _isLive: Boolean(j._isLive)
+      _isLive: Boolean(j._isLive || j.live_source)
     }, extra || {});
   }
 
@@ -3659,7 +3710,10 @@
     applyI18n();
     $("grid").innerHTML = `<div class="state-box"><p>${esc(t("loading"))}</p></div>`;
     try {
-      const res = await fetch("data/jobs.json", { cache: "no-cache" });
+      let res = await fetch("/api/jobs", { cache: "no-cache" }).catch(() => null);
+      if (!res || !res.ok) {
+        res = await fetch("data/jobs.json", { cache: "no-cache" });
+      }
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       META_FETCHED_AT = data.meta && data.meta.fetched_at ? data.meta.fetched_at : null;
@@ -3682,7 +3736,34 @@
 
   $("q").addEventListener("input", () => applyFilters());
   ["f-category", "f-source", "f-type", "f-sort", "f-has-salary"].forEach((id) => {
-    $(id).addEventListener("change", () => withMindcase(() => applyFilters()));
+    $(id).addEventListener("change", () => {
+      if (id === "f-source") {
+        const chosen = $("f-source").value;
+        if (chosen && EXCLUDED_SOURCES.has(chosen)) {
+          EXCLUDED_SOURCES.delete(chosen);
+          persistIdSet(EXCLUDED_SOURCES_KEY, EXCLUDED_SOURCES);
+        }
+      }
+      withMindcase(() => applyFilters());
+    });
+  });
+
+  document.querySelectorAll("[data-exclude-source]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.getAttribute("data-exclude-source");
+      if (!src) return;
+      const nowHidden = !EXCLUDED_SOURCES.has(src);
+      if (nowHidden) {
+        EXCLUDED_SOURCES.add(src);
+        if ($("f-source").value === src) $("f-source").value = "";
+      } else {
+        EXCLUDED_SOURCES.delete(src);
+      }
+      persistIdSet(EXCLUDED_SOURCES_KEY, EXCLUDED_SOURCES);
+      showToast(t("excludeSourceToast")(SOURCE_LABELS[src] || src, nowHidden));
+      withMindcase(() => applyFilters());
+      track("exclude_source_toggle", { source: src, hidden: nowHidden });
+    });
   });
 
   $("q").addEventListener("input", () => {

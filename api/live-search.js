@@ -1,6 +1,7 @@
 "use strict";
 
 const crypto = require("crypto");
+const { saveLiveJobs } = require("./_jobs-store");
 
 const API_BASE = "https://api.mindcase.co";
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
@@ -455,13 +456,23 @@ module.exports = async function handler(req, res) {
 
   try {
     const rows = await fetchMindcaseIndeed(keyword, apiKey);
-    const normalized = rows.map((r) => normalizeIndeedRow(r, keyword)).filter(Boolean);
+    const nowIso = new Date(nowMs).toISOString();
+    const normalized = rows
+      .map((r) => normalizeIndeedRow(r, keyword))
+      .filter(Boolean)
+      .map((j) => ({ ...j, live_source: true, saved_at: nowIso }));
     const jobs = dedupeJobs(normalized);
+    let persisted = false;
+    try {
+      const saveRes = await saveLiveJobs(jobs, nowMs);
+      persisted = Boolean(saveRes && saveRes.persisted);
+    } catch (_) {}
     const payload = {
       keyword,
       source: "indeed",
       cached: false,
-      fetched_at: new Date(nowMs).toISOString(),
+      persisted,
+      fetched_at: nowIso,
       count: jobs.length,
       jobs,
     };
